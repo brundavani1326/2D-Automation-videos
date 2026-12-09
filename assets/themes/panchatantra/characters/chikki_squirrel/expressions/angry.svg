@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="560" viewBox="0 0 520 560">
+  <defs>
+    <linearGradient id="chikkiFurGrad" x1="0.2" y1="0.05" x2="0.8" y2="0.95">
+      <stop offset="0%" stop-color="#C97E49" />
+      <stop offset="60%" stop-color="#A85E2F" />
+      <stop offset="100%" stop-color="#884720" />
+    </linearGradient>
+    <linearGradient id="chikkiTailGrad" gradientUnits="userSpaceOnUse" x1="100" y1="125" x2="210" y2="425">
+      <stop offset="0%" stop-color="#CE8550" />
+      <stop offset="55%" stop-color="#A85D2F" />
+      <stop offset="100%" stop-color="#85451E" />
+    </linearGradient>
+    <linearGradient id="chikkiBellyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBF0D9" />
+      <stop offset="100%" stop-color="#EED2A5" />
+    </linearGradient>
+  </defs>
+
+  <g id="ground_shadow">
+    <ellipse cx="265" cy="516" rx="108" ry="13" fill="#1F2937" opacity="0.14" />
+  </g>
+
+  <g id="chikki_squirrel_body">
+    
+    <g id="tail">
+      <path d="M214 422 C136 436 86 356 102 270 C118 242 156 238 176 266 C162 308 168 358 222 396 Z" fill="url(#chikkiTailGrad)" />
+      <path d="M214 422 C136 436 86 356 102 270" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" />
+      <path d="M176 266 C162 308 168 358 222 396" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" />
+      <path d="M132 394 C108 354 112 304 128 266" fill="none" stroke="#E9C897" stroke-width="8" stroke-linecap="round" opacity="0.72" />
+      <g id="tail_tip">
+        <path d="M102 276 C92 204 128 134 190 124 C220 120 226 154 202 184 C180 212 164 238 176 268 C154 282 118 286 102 276 Z" fill="url(#chikkiTailGrad)" />
+        <path d="M102 276 C92 204 128 134 190 124 C220 120 226 154 202 184 C180 212 164 238 176 268" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M128 266 C138 206 164 150 198 144" fill="none" stroke="#F0D7AE" stroke-width="8" stroke-linecap="round" opacity="0.75" />
+      </g>
+    </g>
+
+    
+    <g id="left_hindleg">
+      <path d="M276 410 C306 420 314 468 300 492 C314 494 338 498 338 510 C338 517 290 517 278 510 C270 494 264 446 276 410 Z" fill="#85451E" stroke="#2B2118" stroke-width="2.8" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="left_foreleg">
+      <path d="M300 294 C324 302 342 312 356 320 L346 336 C328 332 312 324 294 316 Z" fill="#874720" stroke="#2B2118" stroke-width="2.8" stroke-linejoin="round" />
+      <g id="left_paw">
+        <path d="M348 316 C364 312 376 318 374 328 C372 336 356 340 344 334 Z" fill="#9B552A" stroke="#2B2118" stroke-width="2.4" stroke-linejoin="round" />
+      </g>
+    </g>
+
+    
+    <g id="body">
+      <path d="M236 242 C264 234 298 240 310 268 C332 314 332 414 278 440 C226 458 196 418 202 362 C208 314 218 270 236 242 Z" fill="url(#chikkiFurGrad)" stroke="#2B2118" stroke-width="3" stroke-linejoin="round" />
+      
+      <path d="M266 248 C298 262 320 338 304 402 C292 432 264 432 252 400 C244 352 250 282 266 248 Z" fill="url(#chikkiBellyGrad)" />
+      
+      <path d="M222 292 C206 336 206 392 222 422" fill="none" stroke="#462614" stroke-width="6.5" stroke-linecap="round" />
+      <path d="M232 290 C218 336 218 390 232 420" fill="none" stroke="#EED4AA" stroke-width="4.5" stroke-linecap="round" />
+      <path d="M242 290 C230 336 230 388 242 418" fill="none" stroke="#462614" stroke-width="6" stroke-linecap="round" />
+      <path d="M250 292 C240 336 240 386 250 414" fill="none" stroke="#EED4AA" stroke-width="4" stroke-linecap="round" />
+      <path d="M258 296 C249 336 249 382 258 410" fill="none" stroke="#462614" stroke-width="5" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="right_hindleg">
+      <path d="M224 380 C258 372 276 418 264 466 C260 482 254 494 268 498 C288 500 302 504 302 512 C302 519 242 519 230 512 C218 504 202 456 206 420 C208 398 214 384 224 380 Z" fill="url(#chikkiFurGrad)" stroke="#2B2118" stroke-width="2.8" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="right_foreleg">
+      <path d="M256 300 C276 304 294 320 314 332 L302 350 C282 342 260 330 244 316 Z" fill="url(#chikkiFurGrad)" stroke="#2B2118" stroke-width="2.8" stroke-linejoin="round" />
+      <g id="right_paw">
+        <path d="M304 330 C324 326 338 334 338 344 C338 352 326 356 312 352 C304 350 298 342 304 330 Z" fill="#C67A45" stroke="#2B2118" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M328 334 L336 333 M330 341 L338 341 M326 348 L334 349" stroke="#2B2118" stroke-width="1.8" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g id="head">
+      
+      <g id="right_ear">
+        <ellipse cx="308" cy="126" rx="18" ry="26" transform="rotate(14 308 126)" fill="#995329" stroke="#2B2118" stroke-width="2.8" />
+        <ellipse cx="308" cy="130" rx="9" ry="15" transform="rotate(14 308 130)" fill="#E6B091" />
+      </g>
+
+      
+      <path d="M214 198 C206 144 248 112 296 122 C336 130 352 168 348 206 C346 238 320 260 280 260 C236 260 218 232 214 198 Z" fill="url(#chikkiFurGrad)" stroke="#2B2118" stroke-width="3" stroke-linejoin="round" />
+      
+      <path d="M240 218 C256 202 326 196 344 218 C340 246 312 258 278 258 C252 258 242 240 240 218 Z" fill="url(#chikkiBellyGrad)" />
+      
+      <ellipse cx="332" cy="198" rx="8" ry="6" fill="#D96B70" stroke="#2B2118" stroke-width="2.2" />
+
+      
+      <g id="left_ear">
+        <ellipse cx="232" cy="128" rx="19" ry="28" transform="rotate(-18 232 128)" fill="#B96E3C" stroke="#2B2118" stroke-width="2.8" />
+        <ellipse cx="234" cy="132" rx="10" ry="16" transform="rotate(-18 234 132)" fill="#EDBA9C" />
+      </g>
+
+      
+      <g id="eyebrows" stroke="#462614" stroke-width="4.5" stroke-linecap="round">
+        <path d="M 248.0 144.0 Q 262.0 144.0 274.0 160.0" fill="none" /><path d="M 298.0 158.0 Q 312.0 142.0 324.0 142.0" fill="none" /></g>
+
+      
+      <g id="eyes">
+        <g id="left_eye">
+          <ellipse cx="262" cy="176" rx="14" ry="18" fill="#FFFFFF" stroke="#2B2118" stroke-width="2.5" />
+          <ellipse cx="265" cy="177" rx="9" ry="12" fill="#4E2A14" />
+          <circle cx="266" cy="178" r="5" fill="#18120E" />
+          <circle cx="261" cy="170" r="3.6" fill="#FFFFFF" />
+          <circle cx="269" cy="183" r="1.8" fill="#FFFFFF" />
+        <line x1="247.0" y1="163.4" x2="277.0" y2="173.4" stroke="#462614" stroke-width="3.4" stroke-linecap="round" data-expr-overlay="1" /></g>
+        <g id="right_eye">
+          <ellipse cx="310" cy="174" rx="13" ry="17" fill="#FFFFFF" stroke="#2B2118" stroke-width="2.5" />
+          <ellipse cx="312" cy="175" rx="8.5" ry="11.5" fill="#4E2A14" />
+          <circle cx="313" cy="176" r="4.8" fill="#18120E" />
+          <circle cx="308" cy="168" r="3.4" fill="#FFFFFF" />
+          <circle cx="316" cy="181" r="1.6" fill="#FFFFFF" />
+        <line x1="295.0" y1="171.4" x2="325.0" y2="161.4" stroke="#462614" stroke-width="3.4" stroke-linecap="round" data-expr-overlay="1" /></g>
+      </g>
+
+      
+      <g id="mouth">
+        <path d="M 286.9 236.0 Q 304.0 224.0 321.1 236.0" fill="none" stroke="#2B2118" stroke-width="3.5" stroke-linecap="round" /></g>
+    </g>
+  </g>
+</svg>

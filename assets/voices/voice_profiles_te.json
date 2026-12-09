@@ -1,0 +1,30 @@
+{
+  "leo": {
+    "name": "Leo",
+    "voice": "te-IN-MohanNeural",
+    "rate": "+8%",
+    "pitch": "+15Hz",
+    "volume": "+0%"
+  },
+  "maya": {
+    "name": "Maya",
+    "voice": "te-IN-ShrutiNeural",
+    "rate": "+0%",
+    "pitch": "+5Hz",
+    "volume": "+0%"
+  },
+  "pip": {
+    "name": "Pip",
+    "voice": "te-IN-ShrutiNeural",
+    "rate": "+18%",
+    "pitch": "+25Hz",
+    "volume": "+0%"
+  },
+  "professor_oakley": {
+    "name": "Professor Oakley",
+    "voice": "te-IN-MohanNeural",
+    "rate": "-15%",
+    "pitch": "-20Hz",
+    "volume": "+0%"
+  }
+}

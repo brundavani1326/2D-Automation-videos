@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="170" viewBox="0 0 240 170">
+<defs><linearGradient id="stone_grad" x1="20%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#D6D3D1" /><stop offset="45%" stop-color="#A8A29E" /><stop offset="100%" stop-color="#78716C" /></linearGradient></defs>
+<g id="prop_root">
+<ellipse cx="120" cy="146" rx="82" ry="13" fill="#3B2E22" opacity="0.2" /><path d="M 46 134 C 38 104, 58 64, 96 52 C 138 40, 184 58, 196 102 C 202 124, 188 140, 152 142 L 78 142 C 56 142, 50 138, 46 134 Z" fill="url(#stone_grad)" stroke="#3B2E22" stroke-width="2.6" /><path d="M 76 68 Q 106 52 142 58" fill="none" stroke="#F5F5F4" stroke-width="5" stroke-linecap="round" opacity="0.65" /><path d="M 152 108 Q 170 116 178 128" fill="none" stroke="#57534E" stroke-width="2.4" stroke-linecap="round" opacity="0.6" /><path d="M 68 78 C 82 54, 118 44, 144 52 C 138 64, 118 68, 102 68 C 88 68, 78 78, 68 78 Z" fill="#5E9E52" stroke="#3B2E22" stroke-width="1.8" /><ellipse cx="192" cy="136" rx="14" ry="8" fill="#A8A29E" stroke="#3B2E22" stroke-width="2" /><ellipse cx="52" cy="138" rx="10" ry="6" fill="#9CA3AF" stroke="#3B2E22" stroke-width="1.8" />
+</g>
+</svg>

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+width="1920" height="1080" viewBox="0 0 960 540">
+
+  <defs>
+
+    <linearGradient id="sky_gradient"
+        x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8AD5FA"/>
+      <stop offset="100%" stop-color="#E5F7FF"/>
+    </linearGradient>
+
+    <g id="tree">
+      <rect x="-17" y="-120" width="34"
+            height="160" rx="10" fill="#89603C"/>
+
+      <circle cx="-48" cy="-125" r="51"
+              fill="#379A50"/>
+      <circle cx="48" cy="-125" r="51"
+              fill="#379A50"/>
+      <circle cx="0" cy="-168" r="65"
+              fill="#51B85C"/>
+      <circle cx="-28" cy="-151" r="40"
+              fill="#64C86A"/>
+    </g>
+
+    <g id="cloud" fill="#FFFFFF" opacity="0.9">
+      <ellipse cx="35" cy="87" rx="45" ry="20"/>
+      <ellipse cx="65" cy="72" rx="34" ry="29"/>
+      <ellipse cx="104" cy="88" rx="42" ry="18"/>
+    </g>
+
+    <g id="flower">
+      <path d="M0 15 V-5 M0 8 L-7 1
+               M0 8 L7 1"
+            fill="none" stroke="#398C40"
+            stroke-width="3"/>
+      <circle cy="-7" r="7" fill="#FFF2A6"/>
+      <circle cy="-7" r="3" fill="#E9A84F"/>
+    </g>
+
+  </defs>
+
+  <!-- Sky -->
+  <g id="sky">
+    <rect width="960" height="540"
+          fill="url(#sky_gradient)"/>
+    <circle cx="805" cy="95" r="48"
+            fill="#FFE08A"/>
+  </g>
+
+  <!-- Clouds -->
+  <g id="clouds">
+    <use href="#cloud" x="70"/>
+    <use href="#cloud" x="330"/>
+    <use href="#cloud" x="580"/>
+  </g>
+
+  <!-- Distant landscape -->
+  <g id="hills">
+
+    <path d="M0 260 Q150 125 330 252
+             Q490 125 650 254
+             Q820 150 960 235
+             V540 H0 Z"
+          fill="#9DD58A"/>
+
+    <path d="M0 295 Q190 220 450 300
+             Q740 230 960 285
+             V540 H0 Z"
+          fill="#7BC66C"/>
+
+  </g>
+
+  <!-- Grass -->
+  <g id="ground">
+    <rect y="350" width="960"
+          height="190" fill="#8CD45F"/>
+  </g>
+
+  <!-- Walking path -->
+  <g id="walking_path">
+    <path d="M465 350
+             Q590 405 810 540
+             H165
+             Q410 417 465 350 Z"
+          fill="#E8D2AE"/>
+  </g>
+
+  <!-- Trees -->
+  <g id="trees">
+
+    <use href="#tree"
+         transform="translate(285 278) scale(0.65)"/>
+
+    <use href="#tree"
+         transform="translate(690 276) scale(0.65)"/>
+
+    <use href="#tree"
+         transform="translate(100 285)"/>
+
+    <use href="#tree"
+         transform="translate(850 286) scale(1.05)"/>
+
+  </g>
+
+  <!-- Wooden bench -->
+  <g id="bench" transform="translate(140 325)">
+
+    <rect x="12" y="10" width="9" height="57"
+          fill="#48534C"/>
+
+    <rect x="133" y="10" width="9" height="57"
+          fill="#48534C"/>
+
+    <rect x="0" y="0" width="154" height="10"
+          rx="3" fill="#AD7546"/>
+
+    <rect x="0" y="13" width="154" height="10"
+          rx="3" fill="#AD7546"/>
+
+    <rect x="0" y="26" width="154" height="10"
+          rx="3" fill="#AD7546"/>
+
+    <rect x="-3" y="43" width="160" height="14"
+          rx="4" fill="#C28A52"/>
+
+  </g>
+
+  <!-- Flowers -->
+  <g id="flowers">
+    <use href="#flower" x="50" y="466"/>
+    <use href="#flower" x="105" y="410"/>
+    <use href="#flower" x="900" y="460"/>
+    <use href="#flower" x="825" y="410"/>
+    <use href="#flower" x="65" y="520"/>
+    <use href="#flower" x="890" y="520"/>
+  </g>
+
+</svg>

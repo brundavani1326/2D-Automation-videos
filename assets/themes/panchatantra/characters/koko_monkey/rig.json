@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.0",
+  "character_id": "koko_monkey",
+  "display_name": "Koko the Monkey",
+  "species": "Indian Rhesus Macaque",
+  "character_category": "small_mammal",
+  "rig_type": "small_mammal_curled_tail_svg",
+  "canvas_size": {
+    "width": 560,
+    "height": 580,
+    "view_box": "0 0 560 580"
+  },
+  "character_orientation": "three_quarter_right",
+  "ground_alignment": {
+    "anchor_x": 275,
+    "ground_y": 530
+  },
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "body_wrapper_id": "koko_monkey_body",
+  "source": "assets/themes/panchatantra/characters/koko_monkey/base.svg",
+  "body_part_groups": [
+    "ground_shadow",
+    "tail",
+    "tail_tip",
+    "left_hindleg",
+    "left_foreleg",
+    "left_paw",
+    "body",
+    "right_hindleg",
+    "right_foreleg",
+    "right_paw",
+    "head",
+    "right_ear",
+    "left_ear",
+    "eyebrows",
+    "eyes",
+    "mouth"
+  ],
+  "joint_pivots": {
+    "body": {
+      "x": 270,
+      "y": 360
+    },
+    "head": {
+      "x": 286,
+      "y": 248
+    },
+    "tail": {
+      "x": 214,
+      "y": 402
+    },
+    "tail_tip": {
+      "x": 114,
+      "y": 294
+    },
+    "left_foreleg": {
+      "x": 312,
+      "y": 286
+    },
+    "right_foreleg": {
+      "x": 254,
+      "y": 294
+    },
+    "left_paw": {
+      "x": 370,
+      "y": 334
+    },
+    "right_paw": {
+      "x": 320,
+      "y": 346
+    },
+    "left_hindleg": {
+      "x": 298,
+      "y": 414
+    },
+    "right_hindleg": {
+      "x": 236,
+      "y": 392
+    },
+    "left_ear": {
+      "x": 212,
+      "y": 182
+    },
+    "right_ear": {
+      "x": 352,
+      "y": 176
+    },
+    "eyes": {
+      "x": 295,
+      "y": 173
+    },
+    "mouth": {
+      "x": 308,
+      "y": 224
+    }
+  },
+  "parent_child_relationships": {
+    "koko_monkey_body": [
+      "tail",
+      "left_hindleg",
+      "left_foreleg",
+      "body",
+      "right_hindleg",
+      "right_foreleg",
+      "head"
+    ],
+    "tail": [
+      "tail_tip"
+    ],
+    "left_foreleg": [
+      "left_paw"
+    ],
+    "right_foreleg": [
+      "right_paw"
+    ],
+    "head": [
+      "right_ear",
+      "left_ear",
+      "eyebrows",
+      "eyes",
+      "mouth"
+    ]
+  },
+  "layer_order": [
+    "ground_shadow",
+    "tail",
+    "tail_tip",
+    "left_hindleg",
+    "left_foreleg",
+    "left_paw",
+    "body",
+    "right_hindleg",
+    "right_foreleg",
+    "right_paw",
+    "right_ear",
+    "head",
+    "left_ear",
+    "eyebrows",
+    "eyes",
+    "mouth"
+  ],
+  "supported_emotions": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry",
+    "surprised",
+    "scared",
+    "curious",
+    "excited"
+  ],
+  "supported_movements": [
+    "idle",
+    "blinking",
+    "talking",
+    "walking",
+    "jumping",
+    "climbing",
+    "plucking",
+    "happy_reaction"
+  ],
+  "rotation_limits": {
+    "head": {
+      "min_deg": -24,
+      "max_deg": 24
+    },
+    "tail": {
+      "min_deg": -28,
+      "max_deg": 28
+    },
+    "tail_tip": {
+      "min_deg": -30,
+      "max_deg": 30
+    },
+    "left_foreleg": {
+      "min_deg": -70,
+      "max_deg": 45
+    },
+    "right_foreleg": {
+      "min_deg": -70,
+      "max_deg": 45
+    },
+    "left_paw": {
+      "min_deg": -40,
+      "max_deg": 40
+    },
+    "right_paw": {
+      "min_deg": -40,
+      "max_deg": 40
+    },
+    "left_hindleg": {
+      "min_deg": -35,
+      "max_deg": 35
+    },
+    "right_hindleg": {
+      "min_deg": -35,
+      "max_deg": 35
+    },
+    "left_ear": {
+      "min_deg": -14,
+      "max_deg": 14
+    },
+    "right_ear": {
+      "min_deg": -14,
+      "max_deg": 14
+    }
+  },
+  "mouth_shapes": [
+    "neutral",
+    "closed",
+    "open",
+    "wide",
+    "rounded",
+    "narrow"
+  ],
+  "mouth_config": {
+    "cx": 308,
+    "cy": 224,
+    "width": 21,
+    "color": "#2B2118",
+    "lip_fill": "#8A353B",
+    "tongue_fill": "#E0757A",
+    "stroke_width": 3.2
+  },
+  "eye_config": {
+    "left_center": {
+      "x": 274,
+      "y": 174
+    },
+    "right_center": {
+      "x": 316,
+      "y": 172
+    },
+    "blink_pivot_y": 173,
+    "rx": 14,
+    "ry": 17,
+    "brow_color": "#462614"
+  },
+  "brow_config": {
+    "left_brow": [
+      258,
+      148,
+      272,
+      140,
+      286,
+      147
+    ],
+    "right_brow": [
+      304,
+      146,
+      318,
+      138,
+      332,
+      146
+    ],
+    "color": "#462614",
+    "stroke_width": 4.5
+  },
+  "appendages": {
+    "tail_segments": [
+      "tail",
+      "tail_tip"
+    ],
+    "paws": [
+      "left_paw",
+      "right_paw"
+    ],
+    "ears": [
+      "left_ear",
+      "right_ear"
+    ]
+  },
+  "voice_personality": "energetic_mischievous_expressive_warm",
+  "asset_version": "1.0",
+  "review_status": "approved",
+  "target_stage_height_px": 330
+}

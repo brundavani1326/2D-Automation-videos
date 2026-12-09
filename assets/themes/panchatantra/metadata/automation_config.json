@@ -1,0 +1,94 @@
+{
+  "schema_version": "2.0",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "target_languages": ["en", "te"],
+  "video_standards": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "video_codec": "libx264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 1,
+    "target_duration_seconds": [180.0, 240.0],
+    "maximum_duration_seconds": 300.0
+  },
+  "tts_policy": {
+    "provider": "google_gemini_tts",
+    "allow_edge_tts_fallback": false,
+    "primary_model": "gemini-3.8-flash-tts",
+    "allowed_models": [
+      "gemini-3.8-flash-tts",
+      "gemini-3.8-flash-lite-tts",
+      "gemini-3.1-flash-tts-preview",
+      "gemini-2.5-flash-preview-tts"
+    ],
+    "use_prebuilt_voices_only": true,
+    "prohibit_paid_voice_cloning": true,
+    "enable_multi_speaker_batching": true,
+    "cache_dir": "output/automation_cache/audio"
+  },
+  "gemini_voice_defaults": {
+    "narrator": "sulafat",
+    "gajju_elephant": "achird",
+    "chikki_squirrel": "leda",
+    "koko_monkey": "puck"
+  },
+  "management_priorities": {
+    "1_attractive_backgrounds": {
+      "prefer_layered_backgrounds": true,
+      "minimize_unnecessary_background_switches": true,
+      "approved_background_style": "clean_2d_bright_indian_forest"
+    },
+    "2_natural_animal_walking": {
+      "require_stride_bob_and_leg_cycle": true,
+      "note_koko_walking_cycle_needs_development": true
+    },
+    "3_natural_conversations": {
+      "conversation_driven_storytelling": true,
+      "pause_between_turns_sec": [0.25, 0.75]
+    },
+    "4_facing_and_eye_contact": {
+      "enforce_speaker_facing_partner_or_target": true,
+      "enable_iris_gaze_tracking": true,
+      "reject_away_facing_dialogue": true
+    },
+    "5_expressive_google_voices": {
+      "use_unspoken_speech_metadata_when_supported": true,
+      "never_read_stage_directions_aloud": true
+    },
+    "6_lip_sync_and_expressions": {
+      "rms_active_speaker_only": true,
+      "narrator_leaves_character_mouths_closed": true,
+      "match_facial_expression_to_beat_emotion": true
+    },
+    "7_interesting_stories": {
+      "age_range": [4, 12],
+      "clear_moral_and_character_arc": true
+    },
+    "8_minimum_complicated_actions": {
+      "prefer_simple_clear_gestures": true,
+      "avoid_continuous_idle_jitter": true
+    },
+    "9_minimum_unnecessary_props": {
+      "story_justified_props_only": true,
+      "enforce_exclusive_prop_continuity": true,
+      "ban_unrequested_background_clutter": true
+    },
+    "10_script_approval_gate": {
+      "require_script_approval_before_render": true,
+      "require_checksum_match": true
+    }
+  },
+  "workflow_gates": {
+    "require_script_approval_before_render": true,
+    "require_ffmpeg_mp4_validation": true,
+    "allow_auto_asset_approval": false
+  },
+  "character_rig_paths": {
+    "gajju_elephant": "assets/themes/panchatantra/characters/gajju_elephant/rig.json",
+    "chikki_squirrel": "assets/themes/panchatantra/characters/chikki_squirrel/rig.json",
+    "koko_monkey": "assets/themes/panchatantra/characters/koko_monkey/rig.json"
+  }
+}

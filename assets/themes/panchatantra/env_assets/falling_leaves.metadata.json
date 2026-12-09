@@ -1,0 +1,26 @@
+{
+  "asset_id": "falling_leaves",
+  "display_name": "Falling Forest Leaves",
+  "default_x": 960.0,
+  "default_y": 320.0,
+  "default_scale": 1.0,
+  "default_speed": 1.0,
+  "default_duration": 10.0,
+  "default_intensity": 0.75,
+  "width": 360,
+  "height": 280,
+  "recommended_depth": "midground",
+  "description": "Soft autumn-emerald leaves drifting downward with sinusoidal sway.",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "asset_path": "assets/themes/panchatantra/env_assets/falling_leaves.svg",
+  "configurable_params": [
+    "x",
+    "y",
+    "scale",
+    "speed",
+    "duration",
+    "intensity",
+    "visible"
+  ],
+  "approval_status": "pending_review"
+}

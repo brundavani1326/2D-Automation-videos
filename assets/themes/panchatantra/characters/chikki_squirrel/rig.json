@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.0",
+  "character_id": "chikki_squirrel",
+  "display_name": "Chikki the Palm Squirrel",
+  "species": "Indian Palm Squirrel",
+  "character_category": "small_mammal",
+  "rig_type": "small_mammal_striped_tail_svg",
+  "canvas_size": {
+    "width": 520,
+    "height": 560,
+    "view_box": "0 0 520 560"
+  },
+  "character_orientation": "three_quarter_right",
+  "ground_alignment": {
+    "anchor_x": 265,
+    "ground_y": 516
+  },
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "body_wrapper_id": "chikki_squirrel_body",
+  "source": "assets/themes/panchatantra/characters/chikki_squirrel/base.svg",
+  "body_part_groups": [
+    "tail",
+    "tail_tip",
+    "left_hindleg",
+    "left_foreleg",
+    "left_paw",
+    "body",
+    "right_hindleg",
+    "right_foreleg",
+    "right_paw",
+    "head",
+    "right_ear",
+    "left_ear",
+    "eyebrows",
+    "eyes",
+    "mouth"
+  ],
+  "joint_pivots": {
+    "chikki_squirrel_body": {
+      "x": 265,
+      "y": 516
+    },
+    "tail": {
+      "x": 208,
+      "y": 408
+    },
+    "tail_tip": {
+      "x": 140,
+      "y": 266
+    },
+    "left_hindleg": {
+      "x": 284,
+      "y": 420
+    },
+    "right_hindleg": {
+      "x": 236,
+      "y": 410
+    },
+    "left_foreleg": {
+      "x": 304,
+      "y": 310
+    },
+    "left_paw": {
+      "x": 355,
+      "y": 334
+    },
+    "right_foreleg": {
+      "x": 256,
+      "y": 310
+    },
+    "right_paw": {
+      "x": 308,
+      "y": 340
+    },
+    "head": {
+      "x": 274,
+      "y": 258
+    },
+    "left_ear": {
+      "x": 238,
+      "y": 146
+    },
+    "right_ear": {
+      "x": 302,
+      "y": 144
+    },
+    "eyes": {
+      "x": 286,
+      "y": 175
+    },
+    "mouth": {
+      "x": 304,
+      "y": 228
+    }
+  },
+  "parent_child_relationships": {
+    "chikki_squirrel_body": [
+      "tail",
+      "left_hindleg",
+      "left_foreleg",
+      "body",
+      "right_hindleg",
+      "right_foreleg",
+      "head"
+    ],
+    "tail": [
+      "tail_tip"
+    ],
+    "left_foreleg": [
+      "left_paw"
+    ],
+    "right_foreleg": [
+      "right_paw"
+    ],
+    "head": [
+      "right_ear",
+      "left_ear",
+      "eyebrows",
+      "eyes",
+      "mouth"
+    ]
+  },
+  "layer_order": [
+    "ground_shadow",
+    "tail",
+    "tail_tip",
+    "left_hindleg",
+    "left_foreleg",
+    "left_paw",
+    "body",
+    "right_hindleg",
+    "right_foreleg",
+    "right_paw",
+    "right_ear",
+    "head",
+    "left_ear",
+    "eyebrows",
+    "eyes",
+    "mouth"
+  ],
+  "supported_emotions": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry",
+    "surprised",
+    "scared",
+    "curious",
+    "excited"
+  ],
+  "supported_movements": [
+    "idle",
+    "blinking",
+    "talking",
+    "walking",
+    "running",
+    "jumping",
+    "thinking",
+    "paw_gestures",
+    "tail_movement",
+    "happy_reaction"
+  ],
+  "rotation_limits": {
+    "head": {
+      "min_deg": -20,
+      "max_deg": 20
+    },
+    "tail": {
+      "min_deg": -18,
+      "max_deg": 18
+    },
+    "tail_tip": {
+      "min_deg": -22,
+      "max_deg": 22
+    },
+    "left_foreleg": {
+      "min_deg": -45,
+      "max_deg": 35
+    },
+    "right_foreleg": {
+      "min_deg": -60,
+      "max_deg": 35
+    },
+    "left_paw": {
+      "min_deg": -35,
+      "max_deg": 35
+    },
+    "right_paw": {
+      "min_deg": -40,
+      "max_deg": 40
+    },
+    "left_hindleg": {
+      "min_deg": -28,
+      "max_deg": 28
+    },
+    "right_hindleg": {
+      "min_deg": -28,
+      "max_deg": 28
+    },
+    "left_ear": {
+      "min_deg": -12,
+      "max_deg": 12
+    },
+    "right_ear": {
+      "min_deg": -12,
+      "max_deg": 12
+    }
+  },
+  "mouth_shapes": [
+    "neutral",
+    "closed",
+    "open",
+    "wide",
+    "rounded",
+    "narrow"
+  ],
+  "mouth_config": {
+    "cx": 304,
+    "cy": 228,
+    "width": 18,
+    "color": "#2B2118",
+    "lip_fill": "#8A353B",
+    "tongue_fill": "#D96F75",
+    "stroke_width": 3.0
+  },
+  "eye_config": {
+    "left_center": {
+      "x": 262,
+      "y": 176
+    },
+    "right_center": {
+      "x": 310,
+      "y": 174
+    },
+    "blink_pivot_y": 175,
+    "rx": 14,
+    "ry": 18,
+    "brow_color": "#462614"
+  },
+  "brow_config": {
+    "left_brow": [
+      248,
+      148,
+      262,
+      140,
+      274,
+      148
+    ],
+    "right_brow": [
+      298,
+      146,
+      312,
+      138,
+      324,
+      146
+    ],
+    "color": "#462614",
+    "stroke_width": 4.5
+  },
+  "appendages": {
+    "tail_segments": [
+      "tail",
+      "tail_tip"
+    ],
+    "paws": [
+      "left_paw",
+      "right_paw"
+    ],
+    "ears": [
+      "left_ear",
+      "right_ear"
+    ]
+  },
+  "voice_personality": "cheerful_energetic_curious_bright",
+  "asset_version": "1.0",
+  "review_status": "pending_visual_review",
+  "target_stage_height_px": 270
+}

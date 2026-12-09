@@ -1,0 +1,1967 @@
+{
+  "schema_version": "1.0",
+  "isolated_from_production": true,
+  "production_characters_reserved": [
+    "leo",
+    "maya",
+    "pip",
+    "professor_oakley"
+  ],
+  "updated_at": "2026-12-04T10:59:03+00:00",
+  "characters": {
+    "raju": {
+      "character_id": "raju",
+      "name": "Raju",
+      "description": "Magnific AI experimental custom character (raster puppet in SVG)",
+      "workspace": "assets/characters/custom/raju",
+      "lifecycle_status": "experimental_rig_ready",
+      "segmentation_status": "preliminary_assessment_completed_manual_cleanup_required",
+      "rigging_status": "not_ready",
+      "rig_validated": true,
+      "rig_metadata": {
+        "schema_version": "1.0",
+        "character_id": "raju",
+        "character_name": "Raju",
+        "rig_type": "raster_puppet_in_svg",
+        "experimental": true,
+        "production_registered": false,
+        "base_svg": "assets/characters/custom/raju/rig/base.svg",
+        "source_image_dimensions": {
+          "width": 1280,
+          "height": 720
+        },
+        "cropped_character_dimensions": {
+          "width": 301,
+          "height": 646
+        },
+        "canvas_dimensions": {
+          "width": 560,
+          "height": 800,
+          "view_box": "0 0 560 800",
+          "character_offset_in_viewbox": {
+            "x": 130,
+            "y": 96
+          }
+        },
+        "ground_alignment": {
+          "anchor_x": 280,
+          "ground_y": 740
+        },
+        "required_groups": [
+          "head",
+          "eyes",
+          "mouth",
+          "torso",
+          "left_arm",
+          "right_arm",
+          "left_leg",
+          "right_leg"
+        ],
+        "body_parts": {
+          "neck": {
+            "group_id": "neck",
+            "source_file": "assets/characters/custom/raju/refined/parts/neck.png",
+            "anatomical_part": "neck",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "torso",
+            "z_order": 1,
+            "svg_bounds": {
+              "x": 250,
+              "y": 194,
+              "width": 61,
+              "height": 45
+            },
+            "refined_crop_offset": [
+              120,
+              98,
+              181,
+              143
+            ],
+            "original_image_offset": [
+              605,
+              136,
+              666,
+              181
+            ],
+            "pivot": {
+              "x": 280,
+              "y": 214
+            },
+            "rotation_limits": null
+          },
+          "left_leg": {
+            "group_id": "left_leg",
+            "source_file": "assets/characters/custom/raju/refined/parts/right_leg.png",
+            "anatomical_part": "right_leg",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left",
+            "parent": "raju_body",
+            "z_order": 2,
+            "svg_bounds": {
+              "x": 210,
+              "y": 385,
+              "width": 75,
+              "height": 301
+            },
+            "refined_crop_offset": [
+              80,
+              289,
+              155,
+              590
+            ],
+            "original_image_offset": [
+              565,
+              327,
+              640,
+              628
+            ],
+            "pivot": {
+              "x": 250,
+              "y": 427
+            },
+            "rotation_limits": {
+              "min_deg": -45,
+              "max_deg": 70
+            }
+          },
+          "left_shoe": {
+            "group_id": "left_shoe",
+            "source_file": "assets/characters/custom/raju/refined/parts/right_shoe.png",
+            "anatomical_part": "right_shoe",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left",
+            "parent": "left_leg",
+            "z_order": 3,
+            "svg_bounds": {
+              "x": 186,
+              "y": 682,
+              "width": 56,
+              "height": 58
+            },
+            "refined_crop_offset": [
+              56,
+              586,
+              112,
+              644
+            ],
+            "original_image_offset": [
+              541,
+              624,
+              597,
+              682
+            ],
+            "pivot": {
+              "x": 227,
+              "y": 680
+            },
+            "rotation_limits": {
+              "min_deg": -25,
+              "max_deg": 25
+            }
+          },
+          "right_leg": {
+            "group_id": "right_leg",
+            "source_file": "assets/characters/custom/raju/refined/parts/left_leg.png",
+            "anatomical_part": "left_leg",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right",
+            "parent": "raju_body",
+            "z_order": 2,
+            "svg_bounds": {
+              "x": 275,
+              "y": 385,
+              "width": 76,
+              "height": 301
+            },
+            "refined_crop_offset": [
+              145,
+              289,
+              221,
+              590
+            ],
+            "original_image_offset": [
+              630,
+              327,
+              706,
+              628
+            ],
+            "pivot": {
+              "x": 309,
+              "y": 427
+            },
+            "rotation_limits": {
+              "min_deg": -70,
+              "max_deg": 45
+            }
+          },
+          "right_shoe": {
+            "group_id": "right_shoe",
+            "source_file": "assets/characters/custom/raju/refined/parts/left_shoe.png",
+            "anatomical_part": "left_shoe",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right",
+            "parent": "right_leg",
+            "z_order": 3,
+            "svg_bounds": {
+              "x": 319,
+              "y": 682,
+              "width": 56,
+              "height": 58
+            },
+            "refined_crop_offset": [
+              189,
+              586,
+              245,
+              644
+            ],
+            "original_image_offset": [
+              674,
+              624,
+              730,
+              682
+            ],
+            "pivot": {
+              "x": 332,
+              "y": 680
+            },
+            "rotation_limits": {
+              "min_deg": -25,
+              "max_deg": 25
+            }
+          },
+          "left_arm": {
+            "group_id": "left_arm",
+            "source_file": "assets/characters/custom/raju/refined/parts/right_arm.png",
+            "anatomical_part": "right_arm",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left",
+            "parent": "raju_body",
+            "z_order": 4,
+            "svg_bounds": {
+              "x": 150,
+              "y": 231,
+              "width": 99,
+              "height": 182
+            },
+            "refined_crop_offset": [
+              20,
+              135,
+              119,
+              317
+            ],
+            "original_image_offset": [
+              505,
+              173,
+              604,
+              355
+            ],
+            "pivot": {
+              "x": 230,
+              "y": 262
+            },
+            "rotation_limits": {
+              "min_deg": -35,
+              "max_deg": 155
+            }
+          },
+          "left_hand": {
+            "group_id": "left_hand",
+            "source_file": "assets/characters/custom/raju/refined/parts/right_hand.png",
+            "anatomical_part": "right_hand",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left",
+            "parent": "left_arm",
+            "z_order": 5,
+            "svg_bounds": {
+              "x": 132,
+              "y": 404,
+              "width": 38,
+              "height": 67
+            },
+            "refined_crop_offset": [
+              2,
+              308,
+              40,
+              375
+            ],
+            "original_image_offset": [
+              487,
+              346,
+              525,
+              413
+            ],
+            "pivot": {
+              "x": 160,
+              "y": 406
+            },
+            "rotation_limits": {
+              "min_deg": -35,
+              "max_deg": 35
+            }
+          },
+          "right_arm": {
+            "group_id": "right_arm",
+            "source_file": "assets/characters/custom/raju/refined/parts/left_arm.png",
+            "anatomical_part": "left_arm",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right",
+            "parent": "raju_body",
+            "z_order": 4,
+            "svg_bounds": {
+              "x": 312,
+              "y": 232,
+              "width": 98,
+              "height": 181
+            },
+            "refined_crop_offset": [
+              182,
+              136,
+              280,
+              317
+            ],
+            "original_image_offset": [
+              667,
+              174,
+              765,
+              355
+            ],
+            "pivot": {
+              "x": 330,
+              "y": 262
+            },
+            "rotation_limits": {
+              "min_deg": -155,
+              "max_deg": 35
+            }
+          },
+          "right_hand": {
+            "group_id": "right_hand",
+            "source_file": "assets/characters/custom/raju/refined/parts/left_hand.png",
+            "anatomical_part": "left_hand",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right",
+            "parent": "right_arm",
+            "z_order": 5,
+            "svg_bounds": {
+              "x": 390,
+              "y": 404,
+              "width": 39,
+              "height": 67
+            },
+            "refined_crop_offset": [
+              260,
+              308,
+              299,
+              375
+            ],
+            "original_image_offset": [
+              745,
+              346,
+              784,
+              413
+            ],
+            "pivot": {
+              "x": 400,
+              "y": 406
+            },
+            "rotation_limits": {
+              "min_deg": -35,
+              "max_deg": 35
+            }
+          },
+          "torso": {
+            "group_id": "torso",
+            "source_file": "assets/characters/custom/raju/refined/parts/torso.png",
+            "anatomical_part": "torso",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "raju_body",
+            "z_order": 6,
+            "svg_bounds": {
+              "x": 226,
+              "y": 226,
+              "width": 109,
+              "height": 183
+            },
+            "refined_crop_offset": [
+              96,
+              130,
+              205,
+              313
+            ],
+            "original_image_offset": [
+              581,
+              168,
+              690,
+              351
+            ],
+            "pivot": null,
+            "rotation_limits": null
+          },
+          "head": {
+            "group_id": "head",
+            "source_file": "assets/characters/custom/raju/refined/parts/head.png",
+            "anatomical_part": "head",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "neck",
+            "z_order": 7,
+            "svg_bounds": {
+              "x": 236,
+              "y": 123,
+              "width": 88,
+              "height": 80
+            },
+            "refined_crop_offset": [
+              106,
+              27,
+              194,
+              107
+            ],
+            "original_image_offset": [
+              591,
+              65,
+              679,
+              145
+            ],
+            "pivot": {
+              "x": 280,
+              "y": 214
+            },
+            "rotation_limits": {
+              "min_deg": -15,
+              "max_deg": 15
+            }
+          },
+          "hair": {
+            "group_id": "hair",
+            "source_file": "assets/characters/custom/raju/refined/parts/hair.png",
+            "anatomical_part": "hair",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "head",
+            "z_order": 8,
+            "svg_bounds": {
+              "x": 238,
+              "y": 98,
+              "width": 85,
+              "height": 66
+            },
+            "refined_crop_offset": [
+              108,
+              2,
+              193,
+              68
+            ],
+            "original_image_offset": [
+              593,
+              40,
+              678,
+              106
+            ],
+            "pivot": null,
+            "rotation_limits": null
+          },
+          "eyebrows": {
+            "group_id": "eyebrows",
+            "source_file": "assets/characters/custom/raju/refined/expressions/eyebrows.png",
+            "anatomical_part": "eyebrows",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "head",
+            "z_order": 9,
+            "svg_bounds": {
+              "x": 243,
+              "y": 145,
+              "width": 75,
+              "height": 13
+            },
+            "refined_crop_offset": [
+              113,
+              49,
+              188,
+              62
+            ],
+            "original_image_offset": [
+              598,
+              87,
+              673,
+              100
+            ],
+            "pivot": null,
+            "rotation_limits": null
+          },
+          "eyes": {
+            "group_id": "eyes",
+            "source_file": [
+              "assets/characters/custom/raju/refined/expressions/right_eye.png",
+              "assets/characters/custom/raju/refined/expressions/left_eye.png"
+            ],
+            "anatomical_part": [
+              "right_eye",
+              "left_eye"
+            ],
+            "anatomical_side": "both",
+            "viewer_side": "both",
+            "parent": "head",
+            "z_order": 9,
+            "svg_bounds": {
+              "x": 253,
+              "y": 156,
+              "width": 54,
+              "height": 13
+            },
+            "refined_crop_offset": [
+              123,
+              60,
+              177,
+              73
+            ],
+            "original_image_offset": [
+              608,
+              98,
+              662,
+              111
+            ],
+            "pivot": {
+              "x": 280,
+              "y": 162
+            },
+            "rotation_limits": null
+          },
+          "mouth": {
+            "group_id": "mouth",
+            "source_file": "assets/characters/custom/raju/refined/expressions/mouth_neutral.png",
+            "anatomical_part": "mouth_neutral",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "head",
+            "z_order": 9,
+            "svg_bounds": {
+              "x": 256,
+              "y": 188,
+              "width": 49,
+              "height": 16
+            },
+            "refined_crop_offset": [
+              126,
+              92,
+              175,
+              108
+            ],
+            "original_image_offset": [
+              611,
+              130,
+              660,
+              146
+            ],
+            "pivot": null,
+            "rotation_limits": null
+          }
+        },
+        "pivots": {
+          "neck": {
+            "x": 280,
+            "y": 214
+          },
+          "head": {
+            "x": 280,
+            "y": 214
+          },
+          "left_arm": {
+            "x": 230,
+            "y": 262
+          },
+          "right_arm": {
+            "x": 330,
+            "y": 262
+          },
+          "left_elbow": {
+            "x": 194,
+            "y": 334
+          },
+          "right_elbow": {
+            "x": 364,
+            "y": 334
+          },
+          "left_hand": {
+            "x": 160,
+            "y": 406
+          },
+          "right_hand": {
+            "x": 400,
+            "y": 406
+          },
+          "left_leg": {
+            "x": 250,
+            "y": 427
+          },
+          "right_leg": {
+            "x": 309,
+            "y": 427
+          },
+          "left_knee": {
+            "x": 238,
+            "y": 554
+          },
+          "right_knee": {
+            "x": 321,
+            "y": 554
+          },
+          "left_shoe": {
+            "x": 227,
+            "y": 680
+          },
+          "right_shoe": {
+            "x": 332,
+            "y": 680
+          },
+          "eyes": {
+            "x": 280,
+            "y": 162
+          },
+          "ground": {
+            "x": 280,
+            "y": 740
+          }
+        },
+        "layer_order": [
+          "neck",
+          "left_leg",
+          "right_leg",
+          "left_shoe",
+          "right_shoe",
+          "left_arm",
+          "right_arm",
+          "left_hand",
+          "right_hand",
+          "torso",
+          "head",
+          "hair",
+          "eyebrows",
+          "eyes",
+          "mouth"
+        ],
+        "parent_child_relationships": {
+          "raju_body": [
+            "neck",
+            "left_leg",
+            "right_leg",
+            "left_arm",
+            "right_arm",
+            "torso",
+            "head"
+          ],
+          "left_leg": [
+            "left_shoe"
+          ],
+          "right_leg": [
+            "right_shoe"
+          ],
+          "left_arm": [
+            "left_hand"
+          ],
+          "right_arm": [
+            "right_hand"
+          ],
+          "head": [
+            "hair",
+            "eyebrows",
+            "eyes",
+            "mouth"
+          ],
+          "eyes": [
+            "left_eye",
+            "right_eye"
+          ]
+        },
+        "rotation_limits": {
+          "head": {
+            "min_deg": -15,
+            "max_deg": 15
+          },
+          "left_arm": {
+            "min_deg": -35,
+            "max_deg": 155
+          },
+          "right_arm": {
+            "min_deg": -155,
+            "max_deg": 35
+          },
+          "left_hand": {
+            "min_deg": -35,
+            "max_deg": 35
+          },
+          "right_hand": {
+            "min_deg": -35,
+            "max_deg": 35
+          },
+          "left_leg": {
+            "min_deg": -45,
+            "max_deg": 70
+          },
+          "right_leg": {
+            "min_deg": -70,
+            "max_deg": 45
+          },
+          "left_shoe": {
+            "min_deg": -25,
+            "max_deg": 25
+          },
+          "right_shoe": {
+            "min_deg": -25,
+            "max_deg": 25
+          }
+        },
+        "anatomical_to_viewer_mapping": {
+          "head": {
+            "part": "head",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          },
+          "hair": {
+            "part": "hair",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          },
+          "neck": {
+            "part": "neck",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          },
+          "torso": {
+            "part": "torso",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          },
+          "left_arm": {
+            "part": "right_arm",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left"
+          },
+          "right_arm": {
+            "part": "left_arm",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "left_hand": {
+            "part": "right_hand",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left"
+          },
+          "right_hand": {
+            "part": "left_hand",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "left_leg": {
+            "part": "right_leg",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left"
+          },
+          "right_leg": {
+            "part": "left_leg",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "left_shoe": {
+            "part": "right_shoe",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left"
+          },
+          "right_shoe": {
+            "part": "left_shoe",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "left_eye": {
+            "part": "right_eye",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left"
+          },
+          "right_eye": {
+            "part": "left_eye",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "eyes": {
+            "part": [
+              "right_eye",
+              "left_eye"
+            ],
+            "anatomical_side": "both",
+            "viewer_side": "both"
+          },
+          "eyebrows": {
+            "part": "eyebrows",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          },
+          "mouth": {
+            "part": "mouth_neutral",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          }
+        },
+        "facial_expression_assets": {
+          "eyebrows": {
+            "file": "assets/characters/custom/raju/refined/expressions/eyebrows.png",
+            "offset_in_refined": [
+              113,
+              49,
+              188,
+              62
+            ],
+            "dimensions": {
+              "width": 75,
+              "height": 13
+            }
+          },
+          "right_eye": {
+            "file": "assets/characters/custom/raju/refined/expressions/right_eye.png",
+            "offset_in_refined": [
+              123,
+              60,
+              142,
+              73
+            ],
+            "dimensions": {
+              "width": 19,
+              "height": 13
+            },
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left"
+          },
+          "left_eye": {
+            "file": "assets/characters/custom/raju/refined/expressions/left_eye.png",
+            "offset_in_refined": [
+              158,
+              61,
+              177,
+              73
+            ],
+            "dimensions": {
+              "width": 19,
+              "height": 12
+            },
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "mouth_neutral": {
+            "file": "assets/characters/custom/raju/refined/expressions/mouth_neutral.png",
+            "offset_in_refined": [
+              126,
+              92,
+              175,
+              108
+            ],
+            "dimensions": {
+              "width": 49,
+              "height": 16
+            }
+          },
+          "mouth_closed": {
+            "file": "assets/characters/custom/raju/refined/expressions/mouth_closed.png",
+            "offset_in_refined": [
+              125,
+              90,
+              176,
+              106
+            ],
+            "dimensions": {
+              "width": 51,
+              "height": 16
+            },
+            "generated_viseme": true
+          },
+          "mouth_open": {
+            "file": "assets/characters/custom/raju/refined/expressions/mouth_open.png",
+            "offset_in_refined": [
+              125,
+              90,
+              176,
+              106
+            ],
+            "dimensions": {
+              "width": 51,
+              "height": 16
+            },
+            "generated_viseme": true
+          },
+          "mouth_wide": {
+            "file": "assets/characters/custom/raju/refined/expressions/mouth_wide.png",
+            "offset_in_refined": [
+              125,
+              90,
+              176,
+              106
+            ],
+            "dimensions": {
+              "width": 51,
+              "height": 16
+            },
+            "generated_viseme": true
+          },
+          "mouth_rounded": {
+            "file": "assets/characters/custom/raju/refined/expressions/mouth_rounded.png",
+            "offset_in_refined": [
+              125,
+              90,
+              176,
+              106
+            ],
+            "dimensions": {
+              "width": 51,
+              "height": 16
+            },
+            "generated_viseme": true
+          },
+          "mouth_narrow": {
+            "file": "assets/characters/custom/raju/refined/expressions/mouth_narrow.png",
+            "offset_in_refined": [
+              125,
+              90,
+              176,
+              106
+            ],
+            "dimensions": {
+              "width": 51,
+              "height": 16
+            },
+            "generated_viseme": true
+          },
+          "right_eye_closed": {
+            "file": "assets/characters/custom/raju/refined/expressions/right_eye_closed.png",
+            "offset_in_refined": [
+              123,
+              60,
+              142,
+              73
+            ],
+            "dimensions": {
+              "width": 19,
+              "height": 13
+            },
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left",
+            "generated_blink_sprite": true
+          },
+          "left_eye_closed": {
+            "file": "assets/characters/custom/raju/refined/expressions/left_eye_closed.png",
+            "offset_in_refined": [
+              158,
+              61,
+              177,
+              73
+            ],
+            "dimensions": {
+              "width": 19,
+              "height": 12
+            },
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right",
+            "generated_blink_sprite": true
+          }
+        },
+        "supported_animations": [
+          "idle",
+          "blinking",
+          "head_movement",
+          "waving",
+          "talking",
+          "pointing",
+          "walking",
+          "jumping"
+        ],
+        "supported_mouth_shapes": [
+          "neutral",
+          "closed",
+          "open",
+          "wide",
+          "rounded",
+          "narrow"
+        ],
+        "rig_validation_status": "experimental_rig_ready",
+        "segmentation_data": {
+          "method": "raju_refined_hybrid_segmentation",
+          "part_count": 15,
+          "reconstructed_regions": {
+            "neck": [
+              "top_chin_overlap_cap",
+              "bottom_collar_overlap_cap"
+            ],
+            "right_leg": [
+              "rounded_denim_hip_cap",
+              "ankle_shoe_overlap"
+            ],
+            "left_leg": [
+              "rounded_denim_hip_cap",
+              "ankle_shoe_overlap"
+            ],
+            "right_shoe": [
+              "white_sneaker_alpha_fill"
+            ],
+            "left_shoe": [
+              "white_sneaker_alpha_fill"
+            ],
+            "right_arm": [
+              "rounded_green_shoulder_cap",
+              "rounded_wrist_cap"
+            ],
+            "left_arm": [
+              "rounded_green_shoulder_cap",
+              "rounded_wrist_cap"
+            ],
+            "right_hand": [
+              "wrist_overlap_2px"
+            ],
+            "left_hand": [
+              "wrist_overlap_2px"
+            ],
+            "torso": [
+              "collar_skin_cleared_to_neck_layer"
+            ],
+            "head": [
+              "forehead_hairline_5px_overlap_inpaint"
+            ]
+          },
+          "legacy_rig_json": "assets/characters/custom/raju/rig/rig.json",
+          "legacy_rig_manifest": "assets/characters/custom/raju/rig/rig_manifest.json",
+          "legacy_facial_layers": "assets/characters/custom/raju/refined/facial_layers.json"
+        }
+      },
+      "voice_languages": [
+        "en",
+        "te"
+      ],
+      "enabled": true,
+      "approved": false,
+      "production_registered": false,
+      "assets": {
+        "workspace": "assets/characters/custom/raju",
+        "original": "assets/characters/custom/raju/original/raju.png.png",
+        "normalized_source": null,
+        "transparent_png": "assets/characters/custom/raju/processed/raju_transparent.png",
+        "cropped_png": "assets/characters/custom/raju/processed/raju_cropped.png",
+        "coordinate_grid": "assets/characters/custom/raju/previews/raju_coordinate_grid.png",
+        "transparency_preview": "assets/characters/custom/raju/previews/raju_transparency_preview.png",
+        "base_svg": "assets/characters/custom/raju/rig/base.svg",
+        "rig_json": "assets/characters/custom/raju/rig/rig.json",
+        "manifest": "assets/characters/custom/raju/metadata/character_manifest.json"
+      },
+      "created_at": "2026-12-04T08:30:58+00:00",
+      "updated_at": "2026-12-04T08:33:02+00:00",
+      "experimental": true,
+      "rig_validation_status": "experimental_rig_ready"
+    },
+    "anjali": {
+      "character_id": "anjali",
+      "name": "Anjali",
+      "description": "2D cartoon Indian girl in symmetrical neutral A-pose (black ponytail, yellow T-shirt, purple trousers, blue shoes)",
+      "workspace": "assets/characters/custom/anjali",
+      "lifecycle_status": "analyzed",
+      "segmentation_status": "pending_review",
+      "rigging_status": "not_ready",
+      "rig_validated": true,
+      "rig_metadata": {
+        "schema_version": "1.0",
+        "character_id": "anjali",
+        "character_name": "Anjali (Unreviewed Experimental Draft)",
+        "rig_type": "raster_puppet_in_svg",
+        "experimental": true,
+        "production_registered": false,
+        "body_wrapper_id": "anjali_body",
+        "base_svg": "assets/characters/custom/anjali/rig/base.svg",
+        "source": "assets/characters/custom/anjali/rig/base.svg",
+        "view_box": "0 0 1484 1342",
+        "source_image_dimensions": {
+          "width": 806,
+          "height": 1100
+        },
+        "cropped_character_dimensions": {
+          "width": 806,
+          "height": 1100
+        },
+        "canvas_dimensions": {
+          "width": 1484,
+          "height": 1342,
+          "view_box": "0 0 1484 1342",
+          "character_offset_in_viewbox": {
+            "x": 339,
+            "y": 154
+          }
+        },
+        "ground_alignment": {
+          "anchor_x": 742,
+          "ground_y": 1250
+        },
+        "required_groups": [
+          "head",
+          "eyes",
+          "mouth",
+          "torso",
+          "left_arm",
+          "right_arm",
+          "left_leg",
+          "right_leg"
+        ],
+        "body_parts": {
+          "neck": {
+            "group_id": "neck",
+            "source_file": "assets/characters/custom/anjali/parts/neck.png",
+            "anatomical_part": "neck",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "anjali_body",
+            "z_order": 1,
+            "svg_bounds": {
+              "x": 689,
+              "y": 430,
+              "width": 109,
+              "height": 80
+            },
+            "crop_offset": [
+              350,
+              276,
+              459,
+              356
+            ],
+            "pivot": {
+              "x": 742.0,
+              "y": 449.0
+            },
+            "rotation_limits": null
+          },
+          "left_leg": {
+            "group_id": "left_leg",
+            "source_file": "assets/characters/custom/anjali/parts/left_leg.png",
+            "anatomical_part": "left_leg",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left",
+            "parent": "anjali_body",
+            "z_order": 2,
+            "svg_bounds": {
+              "x": 596,
+              "y": 764,
+              "width": 172,
+              "height": 419
+            },
+            "crop_offset": [
+              257,
+              610,
+              429,
+              1029
+            ],
+            "pivot": {
+              "x": 684.0,
+              "y": 794.0
+            },
+            "rotation_limits": {
+              "min_deg": -45.0,
+              "max_deg": 70.0
+            }
+          },
+          "right_leg": {
+            "group_id": "right_leg",
+            "source_file": "assets/characters/custom/anjali/parts/right_leg.png",
+            "anatomical_part": "right_leg",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right",
+            "parent": "anjali_body",
+            "z_order": 2,
+            "svg_bounds": {
+              "x": 717,
+              "y": 764,
+              "width": 172,
+              "height": 419
+            },
+            "crop_offset": [
+              378,
+              610,
+              550,
+              1029
+            ],
+            "pivot": {
+              "x": 800.0,
+              "y": 794.0
+            },
+            "rotation_limits": {
+              "min_deg": -70.0,
+              "max_deg": 45.0
+            }
+          },
+          "left_shoe": {
+            "group_id": "left_shoe",
+            "source_file": "assets/characters/custom/anjali/parts/left_shoe.png",
+            "anatomical_part": "left_shoe",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left",
+            "parent": "left_leg",
+            "z_order": 3,
+            "svg_bounds": {
+              "x": 534,
+              "y": 1166,
+              "width": 142,
+              "height": 88
+            },
+            "crop_offset": [
+              195,
+              1012,
+              337,
+              1100
+            ],
+            "pivot": {
+              "x": 637.0,
+              "y": 1171.0
+            },
+            "rotation_limits": {
+              "min_deg": -25.0,
+              "max_deg": 25.0
+            }
+          },
+          "right_shoe": {
+            "group_id": "right_shoe",
+            "source_file": "assets/characters/custom/anjali/parts/right_shoe.png",
+            "anatomical_part": "right_shoe",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right",
+            "parent": "right_leg",
+            "z_order": 3,
+            "svg_bounds": {
+              "x": 809,
+              "y": 1166,
+              "width": 142,
+              "height": 88
+            },
+            "crop_offset": [
+              470,
+              1012,
+              612,
+              1100
+            ],
+            "pivot": {
+              "x": 847.0,
+              "y": 1171.0
+            },
+            "rotation_limits": {
+              "min_deg": -25.0,
+              "max_deg": 25.0
+            }
+          },
+          "left_arm": {
+            "group_id": "left_arm",
+            "source_file": "assets/characters/custom/anjali/parts/left_arm.png",
+            "anatomical_part": "left_arm",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left",
+            "parent": "anjali_body",
+            "z_order": 4,
+            "svg_bounds": {
+              "x": 447,
+              "y": 497,
+              "width": 223,
+              "height": 224
+            },
+            "crop_offset": [
+              108,
+              343,
+              331,
+              567
+            ],
+            "pivot": {
+              "x": 645.0,
+              "y": 536.0
+            },
+            "rotation_limits": {
+              "min_deg": -35.0,
+              "max_deg": 155.0
+            }
+          },
+          "right_arm": {
+            "group_id": "right_arm",
+            "source_file": "assets/characters/custom/anjali/parts/right_arm.png",
+            "anatomical_part": "right_arm",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right",
+            "parent": "anjali_body",
+            "z_order": 4,
+            "svg_bounds": {
+              "x": 815,
+              "y": 496,
+              "width": 223,
+              "height": 226
+            },
+            "crop_offset": [
+              476,
+              342,
+              699,
+              568
+            ],
+            "pivot": {
+              "x": 839.0,
+              "y": 536.0
+            },
+            "rotation_limits": {
+              "min_deg": -155.0,
+              "max_deg": 35.0
+            }
+          },
+          "left_hand": {
+            "group_id": "left_hand",
+            "source_file": "assets/characters/custom/anjali/parts/left_hand.png",
+            "anatomical_part": "left_hand",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left",
+            "parent": "left_arm",
+            "z_order": 5,
+            "svg_bounds": {
+              "x": 339,
+              "y": 664,
+              "width": 125,
+              "height": 136
+            },
+            "crop_offset": [
+              0,
+              510,
+              125,
+              646
+            ],
+            "pivot": {
+              "x": 450.0,
+              "y": 703.0
+            },
+            "rotation_limits": {
+              "min_deg": -35.0,
+              "max_deg": 35.0
+            }
+          },
+          "right_hand": {
+            "group_id": "right_hand",
+            "source_file": "assets/characters/custom/anjali/parts/right_hand.png",
+            "anatomical_part": "right_hand",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right",
+            "parent": "right_arm",
+            "z_order": 5,
+            "svg_bounds": {
+              "x": 1021,
+              "y": 665,
+              "width": 124,
+              "height": 135
+            },
+            "crop_offset": [
+              682,
+              511,
+              806,
+              646
+            ],
+            "pivot": {
+              "x": 1032.0,
+              "y": 702.0
+            },
+            "rotation_limits": {
+              "min_deg": -35.0,
+              "max_deg": 35.0
+            }
+          },
+          "torso": {
+            "group_id": "torso",
+            "source_file": "assets/characters/custom/anjali/parts/torso.png",
+            "anatomical_part": "torso",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "anjali_body",
+            "z_order": 5,
+            "svg_bounds": {
+              "x": 597,
+              "y": 472,
+              "width": 291,
+              "height": 317
+            },
+            "crop_offset": [
+              258,
+              318,
+              549,
+              635
+            ],
+            "pivot": null,
+            "rotation_limits": null
+          },
+          "ponytail": {
+            "group_id": "ponytail",
+            "source_file": "assets/characters/custom/anjali/parts/ponytail.png",
+            "anatomical_part": "ponytail",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right",
+            "parent": "head",
+            "z_order": 6,
+            "svg_bounds": {
+              "x": 779,
+              "y": 399,
+              "width": 115,
+              "height": 124
+            },
+            "crop_offset": [
+              440,
+              245,
+              555,
+              369
+            ],
+            "pivot": null,
+            "rotation_limits": null
+          },
+          "head": {
+            "group_id": "head",
+            "source_file": "assets/characters/custom/anjali/parts/head.png",
+            "anatomical_part": "head",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "neck",
+            "z_order": 7,
+            "svg_bounds": {
+              "x": 602,
+              "y": 226,
+              "width": 281,
+              "height": 223
+            },
+            "crop_offset": [
+              263,
+              72,
+              544,
+              295
+            ],
+            "pivot": {
+              "x": 742.0,
+              "y": 449.0
+            },
+            "rotation_limits": {
+              "min_deg": -15.0,
+              "max_deg": 15.0
+            }
+          },
+          "hair": {
+            "group_id": "hair",
+            "source_file": "assets/characters/custom/anjali/parts/hair.png",
+            "anatomical_part": "hair",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "head",
+            "z_order": 8,
+            "svg_bounds": {
+              "x": 605,
+              "y": 154,
+              "width": 275,
+              "height": 179
+            },
+            "crop_offset": [
+              266,
+              0,
+              541,
+              179
+            ],
+            "pivot": null,
+            "rotation_limits": null
+          },
+          "eyes": {
+            "group_id": "eyes",
+            "source_file": [
+              "assets/characters/custom/anjali/expressions/left_eye.png",
+              "assets/characters/custom/anjali/expressions/right_eye.png"
+            ],
+            "anatomical_part": [
+              "left_eye",
+              "right_eye"
+            ],
+            "anatomical_side": "both",
+            "viewer_side": "both",
+            "parent": "head",
+            "z_order": 9,
+            "pivot": {
+              "x": 744.0,
+              "y": 327.0
+            },
+            "rotation_limits": null
+          },
+          "mouth": {
+            "group_id": "mouth",
+            "source_file": "assets/characters/custom/anjali/expressions/mouth_neutral.png",
+            "anatomical_part": "mouth",
+            "anatomical_side": "center",
+            "viewer_side": "center",
+            "parent": "head",
+            "z_order": 9,
+            "pivot": null,
+            "rotation_limits": null
+          }
+        },
+        "pivots": {
+          "neck": {
+            "x": 742.0,
+            "y": 449.0
+          },
+          "head": {
+            "x": 742.0,
+            "y": 449.0
+          },
+          "left_arm": {
+            "x": 645.0,
+            "y": 536.0
+          },
+          "right_arm": {
+            "x": 839.0,
+            "y": 536.0
+          },
+          "left_elbow": {
+            "x": 547.0,
+            "y": 619.0
+          },
+          "right_elbow": {
+            "x": 937.0,
+            "y": 619.0
+          },
+          "left_hand": {
+            "x": 450.0,
+            "y": 703.0
+          },
+          "right_hand": {
+            "x": 1032.0,
+            "y": 702.0
+          },
+          "left_leg": {
+            "x": 684.0,
+            "y": 794.0
+          },
+          "right_leg": {
+            "x": 800.0,
+            "y": 794.0
+          },
+          "left_knee": {
+            "x": 659.0,
+            "y": 981.0
+          },
+          "right_knee": {
+            "x": 825.0,
+            "y": 981.0
+          },
+          "left_shoe": {
+            "x": 637.0,
+            "y": 1171.0
+          },
+          "right_shoe": {
+            "x": 847.0,
+            "y": 1171.0
+          },
+          "eyes": {
+            "x": 744.0,
+            "y": 327.0
+          },
+          "ground": {
+            "x": 742.0,
+            "y": 1250.0
+          }
+        },
+        "layer_order": [
+          "neck",
+          "left_leg",
+          "right_leg",
+          "left_shoe",
+          "right_shoe",
+          "left_arm",
+          "right_arm",
+          "left_hand",
+          "right_hand",
+          "torso",
+          "ponytail",
+          "head",
+          "hair",
+          "eyes",
+          "mouth"
+        ],
+        "parent_child_relationships": {
+          "anjali_body": [
+            "neck",
+            "left_leg",
+            "right_leg",
+            "left_arm",
+            "right_arm",
+            "torso",
+            "head"
+          ],
+          "left_leg": [
+            "left_shoe"
+          ],
+          "right_leg": [
+            "right_shoe"
+          ],
+          "left_arm": [
+            "left_hand"
+          ],
+          "right_arm": [
+            "right_hand"
+          ],
+          "head": [
+            "ponytail",
+            "hair"
+          ]
+        },
+        "rotation_limits": {
+          "head": {
+            "min_deg": -15.0,
+            "max_deg": 15.0
+          },
+          "left_arm": {
+            "min_deg": -35.0,
+            "max_deg": 155.0
+          },
+          "right_arm": {
+            "min_deg": -155.0,
+            "max_deg": 35.0
+          },
+          "left_hand": {
+            "min_deg": -35.0,
+            "max_deg": 35.0
+          },
+          "right_hand": {
+            "min_deg": -35.0,
+            "max_deg": 35.0
+          },
+          "left_leg": {
+            "min_deg": -45.0,
+            "max_deg": 70.0
+          },
+          "right_leg": {
+            "min_deg": -70.0,
+            "max_deg": 45.0
+          },
+          "left_shoe": {
+            "min_deg": -25.0,
+            "max_deg": 25.0
+          },
+          "right_shoe": {
+            "min_deg": -25.0,
+            "max_deg": 25.0
+          }
+        },
+        "anatomical_to_viewer_mapping": {
+          "neck": {
+            "part": "neck",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          },
+          "left_leg": {
+            "part": "left_leg",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left"
+          },
+          "right_leg": {
+            "part": "right_leg",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "left_shoe": {
+            "part": "left_shoe",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left"
+          },
+          "right_shoe": {
+            "part": "right_shoe",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "left_arm": {
+            "part": "left_arm",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left"
+          },
+          "right_arm": {
+            "part": "right_arm",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "left_hand": {
+            "part": "left_hand",
+            "anatomical_side": "anatomical_right",
+            "viewer_side": "viewer_left"
+          },
+          "right_hand": {
+            "part": "right_hand",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "torso": {
+            "part": "torso",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          },
+          "ponytail": {
+            "part": "ponytail",
+            "anatomical_side": "anatomical_left",
+            "viewer_side": "viewer_right"
+          },
+          "head": {
+            "part": "head",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          },
+          "hair": {
+            "part": "hair",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          },
+          "eyes": {
+            "part": [
+              "left_eye",
+              "right_eye"
+            ],
+            "anatomical_side": "both",
+            "viewer_side": "both"
+          },
+          "mouth": {
+            "part": "mouth",
+            "anatomical_side": "center",
+            "viewer_side": "center"
+          }
+        },
+        "facial_expression_assets": {
+          "eyebrows": {
+            "file": "assets/characters/custom/anjali/expressions/eyebrows.png",
+            "bbox": [
+              332,
+              124,
+              478,
+              143
+            ],
+            "dimensions": {
+              "width": 146,
+              "height": 19
+            },
+            "source_type": "extracted",
+            "synthetic_approximation": false
+          },
+          "left_eye": {
+            "file": "assets/characters/custom/anjali/expressions/left_eye.png",
+            "bbox": [
+              333,
+              151,
+              381,
+              195
+            ],
+            "dimensions": {
+              "width": 48,
+              "height": 44
+            },
+            "source_type": "extracted",
+            "synthetic_approximation": false
+          },
+          "left_eye_closed": {
+            "file": "assets/characters/custom/anjali/expressions/left_eye_closed.png",
+            "bbox": [
+              333,
+              151,
+              381,
+              195
+            ],
+            "dimensions": {
+              "width": 48,
+              "height": 44
+            },
+            "source_type": "synthetic",
+            "synthetic_approximation": true
+          },
+          "right_eye": {
+            "file": "assets/characters/custom/anjali/expressions/right_eye.png",
+            "bbox": [
+              426,
+              151,
+              477,
+              195
+            ],
+            "dimensions": {
+              "width": 51,
+              "height": 44
+            },
+            "source_type": "extracted",
+            "synthetic_approximation": false
+          },
+          "right_eye_closed": {
+            "file": "assets/characters/custom/anjali/expressions/right_eye_closed.png",
+            "bbox": [
+              426,
+              151,
+              477,
+              195
+            ],
+            "dimensions": {
+              "width": 51,
+              "height": 44
+            },
+            "source_type": "synthetic",
+            "synthetic_approximation": true
+          },
+          "mouth_neutral": {
+            "file": "assets/characters/custom/anjali/expressions/mouth_neutral.png",
+            "bbox": [
+              374,
+              232,
+              434,
+              255
+            ],
+            "dimensions": {
+              "width": 60,
+              "height": 23
+            },
+            "source_type": "extracted",
+            "synthetic_approximation": false
+          },
+          "mouth_closed": {
+            "file": "assets/characters/custom/anjali/expressions/mouth_closed.png",
+            "bbox": [
+              374,
+              232,
+              434,
+              255
+            ],
+            "dimensions": {
+              "width": 60,
+              "height": 23
+            },
+            "source_type": "synthetic",
+            "synthetic_approximation": true
+          },
+          "mouth_open": {
+            "file": "assets/characters/custom/anjali/expressions/mouth_open.png",
+            "bbox": [
+              374,
+              232,
+              434,
+              255
+            ],
+            "dimensions": {
+              "width": 60,
+              "height": 23
+            },
+            "source_type": "synthetic",
+            "synthetic_approximation": true
+          },
+          "mouth_wide": {
+            "file": "assets/characters/custom/anjali/expressions/mouth_wide.png",
+            "bbox": [
+              374,
+              232,
+              434,
+              255
+            ],
+            "dimensions": {
+              "width": 60,
+              "height": 23
+            },
+            "source_type": "synthetic",
+            "synthetic_approximation": true
+          },
+          "mouth_rounded": {
+            "file": "assets/characters/custom/anjali/expressions/mouth_rounded.png",
+            "bbox": [
+              374,
+              232,
+              434,
+              255
+            ],
+            "dimensions": {
+              "width": 60,
+              "height": 23
+            },
+            "source_type": "synthetic",
+            "synthetic_approximation": true
+          },
+          "mouth_narrow": {
+            "file": "assets/characters/custom/anjali/expressions/mouth_narrow.png",
+            "bbox": [
+              374,
+              232,
+              434,
+              255
+            ],
+            "dimensions": {
+              "width": 60,
+              "height": 23
+            },
+            "source_type": "synthetic",
+            "synthetic_approximation": true
+          }
+        },
+        "facial_capabilities": {
+          "facial_animation_enabled": true,
+          "blinking_enabled": true,
+          "lip_sync_enabled": true
+        },
+        "articulation_capabilities": {
+          "elbow_left_independent": false,
+          "elbow_right_independent": false,
+          "knee_left_independent": false,
+          "knee_right_independent": false
+        },
+        "supported_animations": [
+          "idle",
+          "head_movement",
+          "blinking",
+          "waving",
+          "pointing",
+          "talking",
+          "walking",
+          "jumping"
+        ],
+        "supported_mouth_shapes": [
+          "neutral",
+          "closed",
+          "open",
+          "wide",
+          "rounded",
+          "narrow"
+        ],
+        "rig_validation_status": "pending_review",
+        "segmentation_data": {
+          "method": "generic_reviewed_segmentation",
+          "part_count": 13,
+          "manually_reviewed": false,
+          "reconstructed_regions": {
+            "facial": [
+              "head_skin_under_left_eye",
+              "head_skin_under_right_eye",
+              "head_skin_under_mouth",
+              "head_skin_under_eyebrows",
+              "synthetic_left_eye_closed",
+              "synthetic_right_eye_closed",
+              "synthetic_mouth_closed",
+              "synthetic_mouth_open",
+              "synthetic_mouth_wide",
+              "synthetic_mouth_rounded",
+              "synthetic_mouth_narrow"
+            ]
+          }
+        }
+      },
+      "voice_languages": [
+        "en",
+        "te"
+      ],
+      "enabled": true,
+      "approved": false,
+      "production_registered": false,
+      "assets": {
+        "workspace": "assets/characters/custom/anjali",
+        "original": "assets/characters/custom/anjali/original/anjali_2d_character_apose_final_1796381251833.jpg",
+        "normalized_source": "assets/characters/custom/anjali/processed/normalized_source.png",
+        "transparent_png": "assets/characters/custom/anjali/processed/character_transparent.png",
+        "cropped_png": "assets/characters/custom/anjali/processed/character_cropped.png",
+        "coordinate_grid": "assets/characters/custom/anjali/previews/coordinate_grid.png",
+        "transparency_preview": "assets/characters/custom/anjali/previews/transparency_preview.png",
+        "base_svg": "assets/characters/custom/anjali/rig/base.svg",
+        "rig_json": "assets/characters/custom/anjali/rig/rig.json",
+        "manifest": "assets/characters/custom/anjali/metadata/character_manifest.json"
+      },
+      "created_at": "2026-12-04T10:59:03+00:00",
+      "updated_at": "2026-12-04T10:59:03+00:00"
+    }
+  }
+}

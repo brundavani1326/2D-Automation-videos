@@ -1,0 +1,22 @@
+{
+  "sfx_id": "water_pouring",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "display_name": "Water Pouring",
+  "category": "water",
+  "tags": [
+    "water",
+    "pouring",
+    "watering_pot"
+  ],
+  "generation_method": "procedural_sound_synthesis_48khz",
+  "asset_path": "assets/themes/panchatantra/sound_effects/water_pouring.mp3",
+  "ffmpeg_verified": true,
+  "duration_seconds": 2.2,
+  "sample_rate": 48000,
+  "peak_linear": 0.8,
+  "rms_linear": 0.1882,
+  "file_size_bytes": 54188,
+  "source_attribution": "StoryToon Phase 2C Procedural Sound Effect",
+  "licensing_info": "Project Original Procedural Audio - Internal StoryToon License",
+  "approval_status": "pending_review"
+}

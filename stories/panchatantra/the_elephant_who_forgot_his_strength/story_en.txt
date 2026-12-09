@@ -1,0 +1,46 @@
+The Elephant Who Forgot His Strength
+====================================
+
+[Scene 1] Morning Boast in the Forest Clearing (enchanted_forest_clearing, morning)
+Narrator [curious]: Golden morning light wakes the banyan forest, where young Gajju thinks big muscles solve every single puzzle.
+Gajju [happy]: Watch closely, Chikki! One gentle nudge with my trunk rolls heavy boulders like little pebbles!
+Chikki [curious]: Whoa, Gajju, you really are mighty! Still, do big muscles help with tiny delicate treasures too?
+
+[Scene 2] Chikki's Sparkling Golden Seed (chikki_flower_garden, morning)
+Chikki [excited]: Come see my garden! Look at this glowing golden seed waiting for soft soil and cool water!
+Gajju [happy]: Leave the hard work to me! I will march to the trail, fetch water fast, and make it sprout!
+
+[Scene 3] A Fallen Branch Blocks the Way (forest_pathway, day)
+Narrator [surprised]: Halfway down the forest pathway, a crooked fallen branch stretched right across their road.
+Gajju [excited]: Stand back, little friend! Heave-ho, away goes this thorny log in a flash!
+Chikki [scared]: Careful, Gajju! Leaves went flying everywhere! Slow steps keep the forest safe.
+
+[Scene 4] Oops! Trouble in Chikki's Garden (chikki_flower_garden, day)
+Narrator [surprised]: Hurrying back with full speed, Gajju tripped near the garden rim and nudged a heavy stone onto Chikki's blossoms.
+Chikki [angry]: Oh no, Gajju! You hurried without looking, and now the heavy stone bent my blooming flowers!
+
+[Scene 5] Where Strength Alone Cannot Help (chikki_flower_garden, day)
+Gajju [sad]: I am truly sorry, Chikki... Whenever my thick trunk tugs this rock, tiny stems tremble beneath it.
+Gajju [scared]: My strength feels too clumsy right now. If I pull alone, I might bruise your golden seed too.
+
+[Scene 6] Chikki's Clever Gentle Plan (chikki_flower_garden, day)
+Chikki [curious]: Wait, Gajju! Do not fret! Together we can lift cleanly if your trunk holds the stone from above.
+Chikki [happy]: My tiny paws will tuck cool soft soil around each root with this smooth green leaf!
+Gajju [neutral]: That makes complete sense, Chikki. Steady strength guided by clever kindness will keep every stem safe.
+
+[Scene 7] Collecting Pure River Water (forest_riverbank, day)
+Narrator [happy]: Side by side by the singing stream, small paws balanced the copper pot while a gentle trunk lifted it full.
+Chikki [excited]: Not one splash on the mossy pebbles! Hurry gently back to the flowers, Gajju!
+
+[Scene 8] Kindness Restores the Garden (chikki_flower_garden, sunset)
+Gajju [curious]: Steady now... just a soft silver sprinkle like gentle spring rain... Look at the leaves drinking!
+Chikki [surprised]: Oh wow, Gajju! Our flowers are standing tall again, and the golden seed is already sprouting green!
+
+[Scene 9] Sharing Harvest & Joy in Sunset Glow (enchanted_forest_clearing, sunset)
+Chikki [happy]: Sweet forest mangoes for my strongest, kindest helper! Even a little squirrel's plan shines with a good friend.
+Gajju [excited]: Haha! Today I discovered something grander than moving rocks: thoughtful care makes strength truly shine!
+
+[Scene 10] The Moral — True Strength (chikki_flower_garden, sunset)
+Narrator [happy]: And so Gajju remembered forever: true strength comes from kindness, intelligence, and helping others together.
+
+Moral: True strength comes from kindness, intelligence and helping others.

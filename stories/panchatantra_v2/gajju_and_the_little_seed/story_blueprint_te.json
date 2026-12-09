@@ -1,0 +1,482 @@
+{
+  "story_id": "gajju_and_the_little_seed",
+  "version": "2.0",
+  "language": "te",
+  "title": "గజ్జూ మరియు చిట్టి విత్తనం",
+  "moral": "పెద్ద బలాన్ని ఓపిక, మృదుత్వంతో ఉపయోగిస్తేనే అందమైన ఫలితాలు వస్తాయి.",
+  "tts_provider": "google_gemini_tts",
+  "tts_model": "gemini-3.8-flash-tts",
+  "voices": {
+    "gajju_elephant": "achird",
+    "chikki_squirrel": "leda",
+    "narrator": "sulafat"
+  },
+  "target_duration_seconds": {
+    "min": 120.0,
+    "max": 180.0,
+    "hard_cap": 300.0
+  },
+  "total_estimated_duration_seconds": 148.0,
+  "scenes": [
+    {
+      "scene_id": "scene_01_discovery",
+      "title": "బంగారు విత్తనం దొరికింది",
+      "background_id": "enchanted_forest_clearing",
+      "music_track": "happy_forest_morning",
+      "ambience_track": "peaceful_forest",
+      "estimated_duration_seconds": 28.0,
+      "allowed_props": [
+        "golden_seed"
+      ],
+      "props": [
+        {
+          "instance_id": "golden_seed_ground",
+          "prop_id": "golden_seed",
+          "state": "glowing",
+          "location": "ground",
+          "x": 980,
+          "y": 828,
+          "scale": 1.15,
+          "visible_window": [
+            0.0,
+            28.0
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "start_x": 300,
+          "end_x": 540,
+          "y": 825,
+          "scale": 0.62,
+          "facing": "right",
+          "action": "walk_four_leg"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "start_x": 1220,
+          "end_x": 1140,
+          "y": 830,
+          "scale": 0.48,
+          "facing": "left",
+          "action": "point_discovery"
+        }
+      ],
+      "dialogue": [
+        {
+          "line_id": "s1_l1",
+          "speaker_id": "narrator",
+          "emotion": "neutral",
+          "intensity": 0.68,
+          "action_gajju": "walk_four_leg",
+          "action_chikki": "hop_and_walk",
+          "text": "పచ్చని పంచతంత్ర అడవిలో ఒక చల్లని ఉదయం, చిన్నారి చిక్కీ గడ్డిలో ఒక అద్భుతమైన విత్తనాన్ని చూసింది."
+        },
+        {
+          "line_id": "s1_l2",
+          "speaker_id": "chikki_squirrel",
+          "emotion": "excited",
+          "intensity": 0.88,
+          "action_gajju": "stop_and_look_partner",
+          "action_chikki": "point_discovery",
+          "target_x": 980,
+          "text": "గజ్జూ, గజ్జూ! ఇటు చూడు! ఈ చిన్న బంగారు విత్తనం ఎంత అందంగా మెరుస్తుందో!"
+        },
+        {
+          "line_id": "s1_l3",
+          "speaker_id": "gajju_elephant",
+          "emotion": "curious",
+          "intensity": 0.78,
+          "action_gajju": "curious_lean_inspect",
+          "action_chikki": "listening_attentive",
+          "target_x": 980,
+          "text": "వావ్ చిక్కీ! ఇది చాలా అరుదైన విత్తనంలా ఉంది. మనం దీన్ని నీ తోటలో నాటి పెంచుదామా?"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_02_planting",
+      "title": "తోటలో నాటడం",
+      "background_id": "chikki_flower_garden",
+      "music_track": "curious_adventure",
+      "ambience_track": "forest_garden_ambience",
+      "estimated_duration_seconds": 30.0,
+      "allowed_props": [
+        "golden_seed",
+        "soil_pile"
+      ],
+      "props": [
+        {
+          "instance_id": "soil_bed_main",
+          "prop_id": "soil_pile",
+          "state": "normal",
+          "location": "ground",
+          "x": 960,
+          "y": 842,
+          "scale": 1.05,
+          "visible_window": [
+            0.0,
+            30.0
+          ]
+        },
+        {
+          "instance_id": "golden_seed_ground",
+          "prop_id": "golden_seed",
+          "state": "glowing",
+          "location": "ground",
+          "x": 1030,
+          "y": 825,
+          "scale": 1.05,
+          "visible_window": [
+            0.0,
+            7.0
+          ]
+        },
+        {
+          "instance_id": "golden_seed_held",
+          "prop_id": "golden_seed",
+          "state": "normal",
+          "location": "chikki_paw",
+          "attached_character": "chikki_squirrel",
+          "attached_joint": "left_paw",
+          "scale": 0.92,
+          "visible_window": [
+            7.0,
+            18.0
+          ]
+        },
+        {
+          "instance_id": "golden_seed_planted",
+          "prop_id": "golden_seed",
+          "state": "planted",
+          "location": "soil_bed",
+          "x": 960,
+          "y": 830,
+          "scale": 0.95,
+          "visible_window": [
+            18.0,
+            30.0
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "start_x": 520,
+          "end_x": 540,
+          "y": 825,
+          "scale": 0.62,
+          "facing": "right",
+          "action": "listening_attentive"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "start_x": 1160,
+          "end_x": 1100,
+          "y": 832,
+          "scale": 0.48,
+          "facing": "left",
+          "action": "bend_and_pick_seed"
+        }
+      ],
+      "dialogue": [
+        {
+          "line_id": "s2_l1",
+          "speaker_id": "chikki_squirrel",
+          "emotion": "happy",
+          "intensity": 0.8,
+          "action_gajju": "curious_lean_inspect",
+          "action_chikki": "bend_and_pick_seed",
+          "target_x": 960,
+          "text": "నేను ఈ చిట్టి విత్తనాన్ని మెత్తని మట్టిలో జాగ్రత్తగా పెడతాను!"
+        },
+        {
+          "line_id": "s2_l2",
+          "speaker_id": "chikki_squirrel",
+          "emotion": "happy",
+          "intensity": 0.76,
+          "action_gajju": "listening_attentive",
+          "action_chikki": "plant_and_pat_soil",
+          "target_x": 960,
+          "text": "థాప్ థాప్! మట్టితో మెత్తగా కప్పేశాను. ఇప్పుడు దీనికి కొంచెం నీళ్లు కావాలి గజ్జూ!"
+        },
+        {
+          "line_id": "s2_l3",
+          "speaker_id": "gajju_elephant",
+          "emotion": "excited",
+          "intensity": 0.86,
+          "action_gajju": "talking_warm",
+          "action_chikki": "listening_attentive",
+          "text": "ఆ పని నాకు వదిలెయ్ చిక్కీ! నేను ఇప్పుడే నది దగ్గర నుండి మంచి నీళ్లు తెస్తాను!"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_03_river_splash",
+      "title": "ఉత్సాహంతో జరిగిన పొరపాటు",
+      "background_id": "chikki_flower_garden",
+      "music_track": "light_suspense",
+      "ambience_track": "forest_garden_ambience",
+      "estimated_duration_seconds": 32.0,
+      "allowed_props": [
+        "soil_pile",
+        "watering_pot"
+      ],
+      "props": [
+        {
+          "instance_id": "soil_bed_main",
+          "prop_id": "soil_pile",
+          "state": "normal",
+          "location": "ground",
+          "x": 960,
+          "y": 842,
+          "scale": 1.05,
+          "visible_window": [
+            0.0,
+            32.0
+          ]
+        },
+        {
+          "instance_id": "watering_pot_side",
+          "prop_id": "watering_pot",
+          "state": "standing",
+          "location": "ground",
+          "x": 1350,
+          "y": 845,
+          "scale": 0.9,
+          "visible_window": [
+            0.0,
+            32.0
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "start_x": 500,
+          "end_x": 580,
+          "y": 825,
+          "scale": 0.62,
+          "facing": "right",
+          "action": "trunk_reach_and_water"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "start_x": 1130,
+          "end_x": 1160,
+          "y": 832,
+          "scale": 0.48,
+          "facing": "left",
+          "action": "scold_controlled_angry"
+        }
+      ],
+      "dialogue": [
+        {
+          "line_id": "s3_l1",
+          "speaker_id": "gajju_elephant",
+          "emotion": "excited",
+          "intensity": 0.85,
+          "action_gajju": "trunk_reach_and_water",
+          "action_chikki": "scold_controlled_angry",
+          "target_x": 960,
+          "text": "ఇదిగో నీళ్లు వస్తున్నాయి! మన విత్తనం ఇప్పుడే పెద్ద మొక్క అయిపోవాలి!"
+        },
+        {
+          "line_id": "s3_l2",
+          "speaker_id": "chikki_squirrel",
+          "emotion": "angry",
+          "intensity": 0.78,
+          "action_gajju": "bend_head_apologetic",
+          "action_chikki": "scold_controlled_angry",
+          "text": "అయ్యో గజ్జూ, ఆగు! అంత గట్టిగా నీళ్లు కొడితే చిన్న విత్తనం కొట్టుకుపోతుంది!"
+        },
+        {
+          "line_id": "s3_l3",
+          "speaker_id": "gajju_elephant",
+          "emotion": "sad",
+          "intensity": 0.75,
+          "action_gajju": "bend_head_apologetic",
+          "action_chikki": "sad_worried_watch",
+          "text": "అయ్యో, నన్ను క్షమించు చిక్కీ... నేను తొందరపడ్డాను. బలం కన్నా ఓపిక ముఖ్యం కదా!"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_04_patient_days",
+      "title": "సహనంతో ఎదురుచూపు",
+      "background_id": "chikki_flower_garden",
+      "music_track": "gentle_sadness",
+      "ambience_track": "peaceful_forest",
+      "estimated_duration_seconds": 30.0,
+      "time_passage_caption": "మూడు ఓపికైన ఉదయాలు గడిచాక...",
+      "allowed_props": [
+        "soil_pile",
+        "watering_pot",
+        "growing_plant"
+      ],
+      "props": [
+        {
+          "instance_id": "soil_bed_main",
+          "prop_id": "soil_pile",
+          "state": "normal",
+          "location": "ground",
+          "x": 960,
+          "y": 842,
+          "scale": 1.05,
+          "visible_window": [
+            0.0,
+            30.0
+          ]
+        },
+        {
+          "instance_id": "watering_pot_pour",
+          "prop_id": "watering_pot",
+          "state": "pouring_water",
+          "location": "ground",
+          "x": 850,
+          "y": 830,
+          "scale": 0.9,
+          "visible_window": [
+            4.0,
+            14.0
+          ]
+        },
+        {
+          "instance_id": "sprout_seedling",
+          "prop_id": "growing_plant",
+          "state": "seedling",
+          "location": "soil_bed",
+          "x": 960,
+          "y": 835,
+          "scale": 1.0,
+          "visible_window": [
+            18.0,
+            30.0
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "start_x": 540,
+          "end_x": 540,
+          "y": 825,
+          "scale": 0.62,
+          "facing": "right",
+          "action": "curious_lean_inspect"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "start_x": 1140,
+          "end_x": 1140,
+          "y": 832,
+          "scale": 0.48,
+          "facing": "left",
+          "action": "talking_lively"
+        }
+      ],
+      "dialogue": [
+        {
+          "line_id": "s4_l1",
+          "speaker_id": "chikki_squirrel",
+          "emotion": "happy",
+          "intensity": 0.72,
+          "action_gajju": "listening_attentive",
+          "action_chikki": "talking_lively",
+          "text": "ఫర్వాలేదు గజ్జూ! మనం ఈ చిన్న నీళ్ల డబ్బాతో మెల్లగా చుక్క చుక్క పోసి ఎదురుచూద్దాం."
+        },
+        {
+          "line_id": "s4_l2",
+          "speaker_id": "narrator",
+          "emotion": "neutral",
+          "intensity": 0.7,
+          "action_gajju": "curious_lean_inspect",
+          "action_chikki": "listening_attentive",
+          "text": "మూడు రోజుల వెచ్చని ఎండ, చిక్కీ గజ్జూల మృదువైన ప్రేమతో, మట్టిలో నుండి ఒక చిట్టి ఆకుపచ్చ మొలక తొంగి చూసింది!"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_05_bloom_moral",
+      "title": "పువ్వుల చిరునవ్వు",
+      "background_id": "chikki_flower_garden",
+      "music_track": "friendship_happy_ending",
+      "ambience_track": "forest_garden_ambience",
+      "estimated_duration_seconds": 28.0,
+      "time_passage_caption": "కొన్ని వారాల ఆప్యాయత తర్వాత...",
+      "allowed_props": [
+        "soil_pile",
+        "growing_plant"
+      ],
+      "props": [
+        {
+          "instance_id": "soil_bed_main",
+          "prop_id": "soil_pile",
+          "state": "normal",
+          "location": "ground",
+          "x": 960,
+          "y": 842,
+          "scale": 1.05,
+          "visible_window": [
+            0.0,
+            28.0
+          ]
+        },
+        {
+          "instance_id": "sprout_bloom",
+          "prop_id": "growing_plant",
+          "state": "fully_grown",
+          "location": "soil_bed",
+          "x": 960,
+          "y": 835,
+          "scale": 1.15,
+          "visible_window": [
+            0.0,
+            28.0
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "start_x": 540,
+          "end_x": 540,
+          "y": 825,
+          "scale": 0.62,
+          "facing": "right",
+          "action": "excited_celebrate"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "start_x": 1140,
+          "end_x": 1140,
+          "y": 832,
+          "scale": 0.48,
+          "facing": "left",
+          "action": "joyful_celebrate_hop"
+        }
+      ],
+      "dialogue": [
+        {
+          "line_id": "s5_l1",
+          "speaker_id": "chikki_squirrel",
+          "emotion": "excited",
+          "intensity": 0.9,
+          "action_gajju": "excited_celebrate",
+          "action_chikki": "joyful_celebrate_hop",
+          "text": "చూడు గజ్జూ! మన చిట్టి విత్తనం ఎంత అందమైన బంగారు పువ్వులుగా వికసించిందో!"
+        },
+        {
+          "line_id": "s5_l2",
+          "speaker_id": "gajju_elephant",
+          "emotion": "happy",
+          "intensity": 0.85,
+          "action_gajju": "excited_celebrate",
+          "action_chikki": "joyful_celebrate_hop",
+          "text": "నిజమే చిక్కీ! ప్రేమ, ఓపికతో చేసిన చిన్న సహాయం కూడా అద్భుతాలు సృష్టిస్తుంది!"
+        }
+      ]
+    }
+  ]
+}

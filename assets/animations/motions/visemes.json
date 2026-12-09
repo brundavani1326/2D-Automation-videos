@@ -1,0 +1,26 @@
+{
+  "closed": {
+    "width": 1.0,
+    "openness": 0.0
+  },
+  "open": {
+    "width": 1.0,
+    "openness": 1.0
+  },
+  "wide": {
+    "width": 1.3,
+    "openness": 0.45
+  },
+  "rounded": {
+    "width": 0.65,
+    "openness": 0.85
+  },
+  "narrow": {
+    "width": 0.5,
+    "openness": 0.4
+  },
+  "teeth": {
+    "width": 1.1,
+    "openness": 0.3
+  }
+}

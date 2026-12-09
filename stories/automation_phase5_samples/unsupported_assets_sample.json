@@ -1,0 +1,30 @@
+{
+  "story_id": "sky_deer_unsupported_test",
+  "title": "Maya the Deer and the Floating Castle",
+  "language": "en",
+  "moral": "Verify capability boundaries honestly before production.",
+  "scenes": [
+    {
+      "scene_title": "Flight to the Cloud Castle",
+      "background": "cloud_castle_sky",
+      "props": [
+        "golden_chalice",
+        "enchanted_mirror"
+      ],
+      "dialogue": [
+        {
+          "speaker": "Maya",
+          "text": "Look, I am flying toward the shining clouds!",
+          "action": "flying",
+          "emotion": "excited"
+        },
+        {
+          "speaker": "Gajju",
+          "text": "Be careful! I will watch calmly from below.",
+          "action": "backflip",
+          "emotion": "curious"
+        }
+      ]
+    }
+  ]
+}

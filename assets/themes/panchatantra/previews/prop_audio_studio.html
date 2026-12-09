@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>StoryToon Panchatantra Phase 2C — Prop &amp; Audio Studio</title>
+<style>
+  :root {
+    --bg: #FFFBF2;
+    --panel: #FFFFFF;
+    --border: #E5D5BE;
+    --ink: #2B2118;
+    --muted: #6E5D4F;
+    --accent: #D97706;
+    --accent2: #15803D;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 20px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  h1, h2, h3 { margin: 0 0 10px; }
+  .subhead { color: var(--muted); margin-bottom: 18px; font-size: 14px; }
+  .layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .panel {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(59, 46, 34, 0.06);
+  }
+  .stage-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #E2E8F0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #CBD5E1;
+  }
+  .stage-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .stage-layer {
+    position: absolute;
+    pointer-events: none;
+    transform-origin: center center;
+  }
+  #stageCharWrap {
+    width: 28%;
+    bottom: 6%;
+    left: 22%;
+  }
+  #stageCharWrap img { width: 100%; height: auto; display: block; }
+  #stagePropWrap {
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #stagePropWrap svg { width: 100%; height: 100%; }
+  #stageEnvWrap {
+    width: 240px;
+    height: 200px;
+    left: 58%;
+    top: 30%;
+  }
+  #stageEnvWrap svg { width: 100%; height: 100%; }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+  select, input[type="range"] { width: 100%; }
+  select {
+    padding: 7px 9px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: #FFFDF8;
+    font-size: 13px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  button {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+  }
+  button.secondary { background: #475569; }
+  button.green { background: var(--accent2); }
+  .audio-mixer-box {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background: #FFFDF7;
+    border: 1.5px solid var(--border);
+  }
+  .audio-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .audio-status { font-size: 11px; color: #0F766E; margin-top: 4px; min-height: 15px; }
+  .audio-status.error { color: #DC2626; font-weight: 700; }
+  .audition-section { margin-top: 22px; }
+  .audio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .audio-card {
+    background: var(--panel);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .audio-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .pill {
+    background: #FEF3C7;
+    color: #92400E;
+    border-radius: 999px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  audio { width: 100%; height: 34px; }
+</style>
+</head>
+<body>
+  <h1>StoryToon — Panchatantra Phase 2C Prop &amp; Audio Studio</h1>
+  <div class="subhead">Interactive staging, character joint attachment, environmental effects, and multi-track MP3 playback audit (all Phase 2C assets initially <code>pending_review</code>).</div>
+
+  <div class="layout">
+    <div class="panel">
+      <div class="stage-wrap" id="sceneStage">
+        <img id="stageBgImg" class="stage-bg" src="../backgrounds/chikki_flower_garden/base.svg" alt="Panchatantra scene background" />
+        <div id="stageCharWrap" class="stage-layer"></div>
+        <div id="stagePropWrap" class="stage-layer"></div>
+        <div id="stageEnvWrap" class="stage-layer"></div>
+      </div>
+      <div class="btn-row" style="margin-top:12px;">
+        <button onclick="runPropAnim('idle')">Preview Idle</button>
+        <button onclick="runPropAnim('pickup')">Pick Up</button>
+        <button onclick="runPropAnim('water')" class="green">Watering Pour</button>
+        <button onclick="runPropAnim('restore')" class="green">Restore Glow</button>
+        <button onclick="attachToCharacter()" class="secondary">Attach to Joint</button>
+        <button onclick="placeOnGround()" class="secondary">Place on Ground</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Prop, Character &amp; Environment Controls</h3>
+      <div class="controls-grid">
+        <div>
+          <label for="bgSelect">Background</label>
+          <select id="bgSelect" onchange="updateStage()"></select>
+        </div>
+        <div>
+          <label for="charSelect">Character Preview</label>
+          <select id="charSelect" onchange="updateStage()">
+            <option value="none">None (Standalone Prop)</option>
+            <option value="gajju_elephant" selected>Gajju Elephant</option>
+            <option value="chikki_squirrel">Chikki Squirrel</option>
+          </select>
+        </div>
+        <div>
+          <label for="propSelect">Story Prop (10)</label>
+          <select id="propSelect" onchange="onPropChange()"></select>
+        </div>
+        <div>
+          <label for="propStateSelect">Prop State</label>
+          <select id="propStateSelect" onchange="renderActiveProp()"></select>
+        </div>
+        <div>
+          <label for="envSelect">Environmental Effect (6)</label>
+          <select id="envSelect" onchange="renderActiveEnv()"></select>
+        </div>
+        <div>
+          <label><input type="checkbox" id="envVisible" checked onchange="renderActiveEnv()" /> Show Env Effect</label>
+        </div>
+      </div>
+      <div class="controls-grid">
+        <div>
+          <label>Prop X: <span id="propXVal">56%</span></label>
+          <input type="range" id="propXSlider" min="5" max="90" value="56" oninput="positionProp()" />
+        </div>
+        <div>
+          <label>Prop Y: <span id="propYVal">64%</span></label>
+          <input type="range" id="propYSlider" min="10" max="88" value="64" oninput="positionProp()" />
+        </div>
+        <div>
+          <label>Prop Scale: <span id="propScaleVal">1.0x</span></label>
+          <input type="range" id="propScaleSlider" min="0.4" max="2.0" step="0.05" value="1.0" oninput="positionProp()" />
+        </div>
+        <div>
+          <label>Env Intensity: <span id="envIntVal">0.9</span></label>
+          <input type="range" id="envIntSlider" min="0.1" max="1.0" step="0.05" value="0.9" oninput="renderActiveEnv()" />
+        </div>
+      </div>
+
+      <div class="audio-mixer-box">
+        <h3>Audio Mixer Preview</h3>
+        <div class="audio-row">
+          <label>Music Track</label>
+          <select id="musicSelect" onchange="loadSelectedAudio('music')"></select>
+        </div>
+        <audio id="player_music" controls preload="metadata" loop></audio>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button onclick="playChannel('music')">Play Music</button>
+          <button class="secondary" onclick="pauseChannel('music')">Pause</button>
+          <button class="secondary" onclick="restartChannel('music')">Restart</button>
+          <label style="display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="loop_music" checked onchange="toggleLoop('music')" /> Loop</label>
+          <label style="display:inline-flex;align-items:center;gap:6px;">Vol <input type="range" id="vol_music" min="0" max="1" step="0.05" value="0.35" oninput="setVol('music')" style="width:90px;" /></label>
+        </div>
+        <div class="audio-status" id="status_music"></div>
+
+        <div class="audio-row" style="margin-top:10px;">
+          <label>Ambience Track</label>
+          <select id="ambienceSelect" onchange="loadSelectedAudio('ambience')"></select>
+        </div>
+        <audio id="player_ambience" controls preload="metadata" loop></audio>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button onclick="playChannel('ambience')">Play Ambience</button>
+          <button class="secondary" onclick="pauseChannel('ambience')">Pause</button>
+          <button class="secondary" onclick="restartChannel('ambience')">Restart</button>
+          <label style="display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="loop_ambience" checked onchange="toggleLoop('ambience')" /> Loop</label>
+          <label style="display:inline-flex;align-items:center;gap:6px;">Vol <input type="range" id="vol_ambience" min="0" max="1" step="0.05" value="0.25" oninput="setVol('ambience')" style="width:90px;" /></label>
+        </div>
+        <div class="audio-status" id="status_ambience"></div>
+
+        <div class="audio-row" style="margin-top:10px;">
+          <label>Sound Effect</label>
+          <select id="sfxSelect" onchange="loadSelectedAudio('sfx')"></select>
+        </div>
+        <audio id="player_sfx" controls preload="metadata"></audio>
+        <div class="btn-row">
+          <button onclick="playChannel('sfx')">Trigger SFX</button>
+          <button class="secondary" onclick="restartChannel('sfx')">Restart</button>
+          <label style="display:inline-flex;align-items:center;gap:4px;"><input type="checkbox" id="loop_sfx" onchange="toggleLoop('sfx')" /> Loop</label>
+          <label style="display:inline-flex;align-items:center;gap:6px;">Vol <input type="range" id="vol_sfx" min="0" max="1" step="0.05" value="0.7" oninput="setVol('sfx')" style="width:90px;" /></label>
+        </div>
+        <div class="audio-status" id="status_sfx"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="audition-section">
+    <h2>Background Music Library (5 Tracks)</h2>
+    <div class="audio-grid"><div class="audio-card" data-group="music" data-id="happy_forest_morning"><div class="audio-card-head"><strong>Happy Forest Morning</strong><span class="pill">happy</span></div><audio id="aud_music_happy_forest_morning" class="track-audio" controls preload="metadata"><source src="../music/happy_forest_morning.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_music_happy_forest_morning">Loading metadata...</div></div><div class="audio-card" data-group="music" data-id="curious_adventure"><div class="audio-card-head"><strong>Curious Forest Adventure</strong><span class="pill">curious</span></div><audio id="aud_music_curious_adventure" class="track-audio" controls preload="metadata"><source src="../music/curious_adventure.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_music_curious_adventure">Loading metadata...</div></div><div class="audio-card" data-group="music" data-id="gentle_sadness"><div class="audio-card-head"><strong>Gentle Sadness</strong><span class="pill">sad</span></div><audio id="aud_music_gentle_sadness" class="track-audio" controls preload="metadata"><source src="../music/gentle_sadness.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_music_gentle_sadness">Loading metadata...</div></div><div class="audio-card" data-group="music" data-id="light_suspense"><div class="audio-card-head"><strong>Light Woodland Suspense</strong><span class="pill">suspense</span></div><audio id="aud_music_light_suspense" class="track-audio" controls preload="metadata"><source src="../music/light_suspense.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_music_light_suspense">Loading metadata...</div></div><div class="audio-card" data-group="music" data-id="friendship_happy_ending"><div class="audio-card-head"><strong>Friendship Happy Ending</strong><span class="pill">uplifting</span></div><audio id="aud_music_friendship_happy_ending" class="track-audio" controls preload="metadata"><source src="../music/friendship_happy_ending.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_music_friendship_happy_ending">Loading metadata...</div></div></div>
+  </div>
+  <div class="audition-section">
+    <h2>Sound Effects Library (12 Effects)</h2>
+    <div class="audio-grid"><div class="audio-card" data-group="sfx" data-id="elephant_footsteps"><div class="audio-card-head"><strong>Elephant Footsteps</strong><span class="pill">movement</span></div><audio id="aud_sfx_elephant_footsteps" class="track-audio" controls preload="metadata"><source src="../sound_effects/elephant_footsteps.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_elephant_footsteps">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="squirrel_footsteps"><div class="audio-card-head"><strong>Squirrel Footsteps</strong><span class="pill">movement</span></div><audio id="aud_sfx_squirrel_footsteps" class="track-audio" controls preload="metadata"><source src="../sound_effects/squirrel_footsteps.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_squirrel_footsteps">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="squirrel_jumping"><div class="audio-card-head"><strong>Squirrel Jumping</strong><span class="pill">movement</span></div><audio id="aud_sfx_squirrel_jumping" class="track-audio" controls preload="metadata"><source src="../sound_effects/squirrel_jumping.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_squirrel_jumping">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="soft_object_drop"><div class="audio-card-head"><strong>Soft Object Drop</strong><span class="pill">prop</span></div><audio id="aud_sfx_soft_object_drop" class="track-audio" controls preload="metadata"><source src="../sound_effects/soft_object_drop.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_soft_object_drop">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="branch_movement"><div class="audio-card-head"><strong>Branch Movement</strong><span class="pill">prop</span></div><audio id="aud_sfx_branch_movement" class="track-audio" controls preload="metadata"><source src="../sound_effects/branch_movement.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_branch_movement">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="leaf_rustling"><div class="audio-card-head"><strong>Leaf Rustling</strong><span class="pill">nature</span></div><audio id="aud_sfx_leaf_rustling" class="track-audio" controls preload="metadata"><source src="../sound_effects/leaf_rustling.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_leaf_rustling">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="water_splash"><div class="audio-card-head"><strong>Water Splash</strong><span class="pill">water</span></div><audio id="aud_sfx_water_splash" class="track-audio" controls preload="metadata"><source src="../sound_effects/water_splash.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_water_splash">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="water_pouring"><div class="audio-card-head"><strong>Water Pouring</strong><span class="pill">water</span></div><audio id="aud_sfx_water_pouring" class="track-audio" controls preload="metadata"><source src="../sound_effects/water_pouring.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_water_pouring">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="flower_restoration_chime"><div class="audio-card-head"><strong>Flower Restoration Chime</strong><span class="pill">magic</span></div><audio id="aud_sfx_flower_restoration_chime" class="track-audio" controls preload="metadata"><source src="../sound_effects/flower_restoration_chime.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_flower_restoration_chime">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="magical_discovery_chime"><div class="audio-card-head"><strong>Magical Discovery Chime</strong><span class="pill">magic</span></div><audio id="aud_sfx_magical_discovery_chime" class="track-audio" controls preload="metadata"><source src="../sound_effects/magical_discovery_chime.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_magical_discovery_chime">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="gentle_surprise_effect"><div class="audio-card-head"><strong>Gentle Surprise Effect</strong><span class="pill">emotion</span></div><audio id="aud_sfx_gentle_surprise_effect" class="track-audio" controls preload="metadata"><source src="../sound_effects/gentle_surprise_effect.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_gentle_surprise_effect">Loading metadata...</div></div><div class="audio-card" data-group="sfx" data-id="happy_achievement_effect"><div class="audio-card-head"><strong>Happy Achievement Effect</strong><span class="pill">emotion</span></div><audio id="aud_sfx_happy_achievement_effect" class="track-audio" controls preload="metadata"><source src="../sound_effects/happy_achievement_effect.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_sfx_happy_achievement_effect">Loading metadata...</div></div></div>
+  </div>
+  <div class="audition-section">
+    <h2>Environmental Ambience Library (4 Tracks)</h2>
+    <div class="audio-grid"><div class="audio-card" data-group="ambience" data-id="peaceful_forest"><div class="audio-card-head"><strong>Peaceful Forest Ambience</strong><span class="pill">16.0s loop</span></div><audio id="aud_ambience_peaceful_forest" class="track-audio" controls preload="metadata"><source src="../audio/ambience/peaceful_forest.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_ambience_peaceful_forest">Loading metadata...</div></div><div class="audio-card" data-group="ambience" data-id="flowing_river"><div class="audio-card-head"><strong>Flowing River Ambience</strong><span class="pill">16.0s loop</span></div><audio id="aud_ambience_flowing_river" class="track-audio" controls preload="metadata"><source src="../audio/ambience/flowing_river.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_ambience_flowing_river">Loading metadata...</div></div><div class="audio-card" data-group="ambience" data-id="gentle_wind_leaves"><div class="audio-card-head"><strong>Gentle Wind and Leaves</strong><span class="pill">16.0s loop</span></div><audio id="aud_ambience_gentle_wind_leaves" class="track-audio" controls preload="metadata"><source src="../audio/ambience/gentle_wind_leaves.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_ambience_gentle_wind_leaves">Loading metadata...</div></div><div class="audio-card" data-group="ambience" data-id="forest_garden_ambience"><div class="audio-card-head"><strong>Forest Garden Ambience</strong><span class="pill">16.0s loop</span></div><audio id="aud_ambience_forest_garden_ambience" class="track-audio" controls preload="metadata"><source src="../audio/ambience/forest_garden_ambience.mp3" type="audio/mpeg" /></audio><div class="audio-status" id="st_ambience_forest_garden_ambience">Loading metadata...</div></div></div>
+  </div>
+
+<script>
+const STUDIO_DATA = {"backgrounds": [{"background_id": "chikki_flower_garden", "rel_path": "../backgrounds/chikki_flower_garden/base.svg"}, {"background_id": "enchanted_forest_clearing", "rel_path": "../backgrounds/enchanted_forest_clearing/base.svg"}, {"background_id": "forest_riverbank", "rel_path": "../backgrounds/forest_riverbank/base.svg"}, {"background_id": "forest_pathway", "rel_path": "../backgrounds/forest_pathway/base.svg"}], "characters": {"gajju_elephant": {"display_name": "Gajju the Elephant", "svg_url": "../characters/gajju_elephant/base.svg", "viewbox_width": 760, "viewbox_height": 720, "ground_y": 668, "anchor_x": 355, "joints": {"trunk_tip": {"x": 636.0, "y": 386.0, "pivot_x": 596.0, "pivot_y": 386.0}, "ground_front": {"x": 565.0, "y": 668.0}}}, "chikki_squirrel": {"display_name": "Chikki the Squirrel", "svg_url": "../characters/chikki_squirrel/base.svg", "viewbox_width": 520, "viewbox_height": 560, "ground_y": 516, "anchor_x": 265, "joints": {"right_paw": {"x": 328.0, "y": 342.0, "pivot_x": 308.0, "pivot_y": 340.0}, "left_paw": {"x": 364.0, "y": 326.0, "pivot_x": 346.0, "pivot_y": 326.0}, "ground_front": {"x": 392.0, "y": 516.0}}}}, "props": [{"prop_id": "colorful_flower_plant", "display_name": "Colorful Flower Plant", "category": "botanical", "width": 240, "height": 240, "default_state": "healthy", "states": ["healthy", "damaged", "restored"], "ground_anchor": {"x": 120, "y": 212}, "hold_anchor": {"x": 120, "y": 156}, "supported_interactions": ["place", "damage", "water", "restore", "glow", "reveal"], "state_svgs": {"healthy": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"240\" viewBox=\"0 0 240 240\">\n<defs><radialGradient id=\"flower_glow\" cx=\"50%\" cy=\"45%\" r=\"52%\"><stop offset=\"0%\" stop-color=\"#FDE68A\" stop-opacity=\"0.72\" /><stop offset=\"65%\" stop-color=\"#FBBF24\" stop-opacity=\"0.22\" /><stop offset=\"100%\" stop-color=\"#FBBF24\" stop-opacity=\"0\" /></radialGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"120\" cy=\"212\" rx=\"70\" ry=\"15\" fill=\"#3F8E46\" stroke=\"#2B2118\" stroke-width=\"2\" /><ellipse cx=\"120\" cy=\"208\" rx=\"56\" ry=\"10\" fill=\"#52AD57\" opacity=\"0.85\" /><path d=\"M 74 208 Q 62 182 54 172 Q 70 184 80 207 Z\" fill=\"#3F8E46\" stroke=\"#2B2118\" stroke-width=\"1.3\" /><path d=\"M 164 208 Q 178 182 186 172 Q 170 184 158 207 Z\" fill=\"#3F8E46\" stroke=\"#2B2118\" stroke-width=\"1.3\" /><g class=\"flower-stem\"><path d=\"M 92.0 206.0 Q 89.9 160.0 74.0 114.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 87.5 174.7 Q 65.5 158.7 61.5 173.7 Q 76.5 180.7 87.5 174.7\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(74.0 114.0)\"><ellipse cx=\"13.2\" cy=\"0.0\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(0.0 13.2 0.0)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"6.6\" cy=\"11.5\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(60.0 6.6 11.5)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.6\" cy=\"11.5\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(120.0 -6.6 11.5)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-13.2\" cy=\"0.0\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(180.0 -13.2 0.0)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.6\" cy=\"-11.5\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(240.0 -6.6 -11.5)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"6.6\" cy=\"-11.5\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(300.0 6.6 -11.5)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"7.0\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.4\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g><g class=\"flower-stem\"><path d=\"M 150.0 206.0 Q 153.0 162.0 170.0 118.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 155.0 176.1 Q 177.0 160.1 181.0 175.1 Q 166.0 182.1 155.0 176.1\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(170.0 118.0)\"><ellipse cx=\"12.6\" cy=\"0.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(0.0 12.6 0.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"6.3\" cy=\"11.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(60.0 6.3 11.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.3\" cy=\"11.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(120.0 -6.3 11.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-12.6\" cy=\"0.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(180.0 -12.6 0.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.3\" cy=\"-11.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(240.0 -6.3 -11.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"6.3\" cy=\"-11.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(300.0 6.3 -11.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"6.8\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.4\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g><g class=\"flower-stem\"><path d=\"M 120.0 205.0 Q 126.0 146.0 120.0 87.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 120.0 164.9 Q 98.0 148.9 94.0 163.9 Q 109.0 170.9 120.0 164.9\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(120.0 87.0)\"><ellipse cx=\"14.9\" cy=\"0.0\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(0.0 14.9 0.0)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"7.5\" cy=\"12.9\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(60.0 7.5 12.9)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-7.5\" cy=\"12.9\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(120.0 -7.5 12.9)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-14.9\" cy=\"0.0\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(180.0 -14.9 0.0)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-7.5\" cy=\"-12.9\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(240.0 -7.5 -12.9)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"7.5\" cy=\"-12.9\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(300.0 7.5 -12.9)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"8.0\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.8\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g>\n</g>\n</svg>\n", "damaged": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"240\" viewBox=\"0 0 240 240\">\n<defs><radialGradient id=\"flower_glow\" cx=\"50%\" cy=\"45%\" r=\"52%\"><stop offset=\"0%\" stop-color=\"#FDE68A\" stop-opacity=\"0.72\" /><stop offset=\"65%\" stop-color=\"#FBBF24\" stop-opacity=\"0.22\" /><stop offset=\"100%\" stop-color=\"#FBBF24\" stop-opacity=\"0\" /></radialGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"120\" cy=\"212\" rx=\"68\" ry=\"15\" fill=\"#7C5836\" stroke=\"#3B2E22\" stroke-width=\"2\" /><ellipse cx=\"120\" cy=\"208\" rx=\"54\" ry=\"9\" fill=\"#926A43\" opacity=\"0.7\" /><ellipse cx=\"78\" cy=\"216\" rx=\"8\" ry=\"4\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.3\" transform=\"rotate(-18 78 216)\" /><ellipse cx=\"154\" cy=\"218\" rx=\"8.5\" ry=\"4.2\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.3\" transform=\"rotate(22 154 218)\" /><ellipse cx=\"116\" cy=\"221\" rx=\"7.5\" ry=\"3.8\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.3\" transform=\"rotate(8 116 221)\" /><path d=\"M 88 206 Q 74 188 68 196 M 120 205 Q 134 186 144 195\" fill=\"none\" stroke=\"#6B7C3B\" stroke-width=\"2.6\" stroke-linecap=\"round\" /><g class=\"flower-stem\"><path d=\"M 92.0 206.0 Q 82.7 175.0 58.0 144.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 83.5 184.9 Q 61.5 168.9 57.5 183.9 Q 72.5 190.9 83.5 184.9\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(58.0 144.0) rotate(55.0)\"><ellipse cx=\"6.3\" cy=\"8.9\" rx=\"8.1\" ry=\"5.2\" transform=\"rotate(55.0 6.3 8.9)\" fill=\"#D889A8\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.3\" cy=\"-8.9\" rx=\"8.1\" ry=\"5.2\" transform=\"rotate(235.0 -6.3 -8.9)\" fill=\"#D889A8\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"4.6\" cy=\"-9.9\" rx=\"8.1\" ry=\"5.2\" transform=\"rotate(295.0 4.6 -9.9)\" fill=\"#D889A8\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"6.0\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.1\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g><g class=\"flower-stem\"><path d=\"M 120.0 205.0 Q 123.9 162.0 142.0 119.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 125.5 175.8 Q 147.5 159.8 151.5 174.8 Q 136.5 181.8 125.5 175.8\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(142.0 119.0) rotate(68.0)\"><ellipse cx=\"4.5\" cy=\"11.2\" rx=\"8.9\" ry=\"5.8\" transform=\"rotate(68.0 4.5 11.2)\" fill=\"#D8A657\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-4.5\" cy=\"-11.2\" rx=\"8.9\" ry=\"5.8\" transform=\"rotate(248.0 -4.5 -11.2)\" fill=\"#D8A657\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"7.4\" cy=\"-9.5\" rx=\"8.9\" ry=\"5.8\" transform=\"rotate(308.0 7.4 -9.5)\" fill=\"#D8A657\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"6.4\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.2\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g><g class=\"flower-stem\"><path d=\"M 148.0 207.0 Q 158.2 179.0 184.0 151.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 157.0 188.0 Q 179.0 172.0 183.0 187.0 Q 168.0 194.0 157.0 188.0\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(184.0 151.0) rotate(72.0)\"><ellipse cx=\"3.3\" cy=\"10.1\" rx=\"7.8\" ry=\"5.1\" transform=\"rotate(72.0 3.3 10.1)\" fill=\"#D67A89\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-3.3\" cy=\"-10.1\" rx=\"7.8\" ry=\"5.1\" transform=\"rotate(252.0 -3.3 -10.1)\" fill=\"#D67A89\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"7.1\" cy=\"-7.9\" rx=\"7.8\" ry=\"5.1\" transform=\"rotate(312.0 7.1 -7.9)\" fill=\"#D67A89\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"5.8\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.0\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g>\n</g>\n</svg>\n", "restored": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"240\" viewBox=\"0 0 240 240\">\n<defs><radialGradient id=\"flower_glow\" cx=\"50%\" cy=\"45%\" r=\"52%\"><stop offset=\"0%\" stop-color=\"#FDE68A\" stop-opacity=\"0.72\" /><stop offset=\"65%\" stop-color=\"#FBBF24\" stop-opacity=\"0.22\" /><stop offset=\"100%\" stop-color=\"#FBBF24\" stop-opacity=\"0\" /></radialGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"120\" cy=\"118\" rx=\"92\" ry=\"86\" fill=\"url(#flower_glow)\" /><ellipse cx=\"120\" cy=\"212\" rx=\"70\" ry=\"15\" fill=\"#3F8E46\" stroke=\"#2B2118\" stroke-width=\"2\" /><ellipse cx=\"120\" cy=\"208\" rx=\"56\" ry=\"10\" fill=\"#52AD57\" opacity=\"0.85\" /><path d=\"M 74 208 Q 62 182 54 172 Q 70 184 80 207 Z\" fill=\"#3F8E46\" stroke=\"#2B2118\" stroke-width=\"1.3\" /><path d=\"M 164 208 Q 178 182 186 172 Q 170 184 158 207 Z\" fill=\"#3F8E46\" stroke=\"#2B2118\" stroke-width=\"1.3\" /><g class=\"flower-stem\"><path d=\"M 92.0 206.0 Q 89.9 160.0 74.0 114.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 87.5 174.7 Q 65.5 158.7 61.5 173.7 Q 76.5 180.7 87.5 174.7\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(74.0 114.0)\"><ellipse cx=\"13.2\" cy=\"0.0\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(0.0 13.2 0.0)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"6.6\" cy=\"11.5\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(60.0 6.6 11.5)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.6\" cy=\"11.5\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(120.0 -6.6 11.5)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-13.2\" cy=\"0.0\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(180.0 -13.2 0.0)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.6\" cy=\"-11.5\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(240.0 -6.6 -11.5)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"6.6\" cy=\"-11.5\" rx=\"11.5\" ry=\"8.3\" transform=\"rotate(300.0 6.6 -11.5)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"7.0\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.4\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g><g class=\"flower-stem\"><path d=\"M 150.0 206.0 Q 153.0 162.0 170.0 118.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 155.0 176.1 Q 177.0 160.1 181.0 175.1 Q 166.0 182.1 155.0 176.1\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(170.0 118.0)\"><ellipse cx=\"12.6\" cy=\"0.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(0.0 12.6 0.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"6.3\" cy=\"11.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(60.0 6.3 11.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.3\" cy=\"11.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(120.0 -6.3 11.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-12.6\" cy=\"0.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(180.0 -12.6 0.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.3\" cy=\"-11.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(240.0 -6.3 -11.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"6.3\" cy=\"-11.0\" rx=\"11.0\" ry=\"7.9\" transform=\"rotate(300.0 6.3 -11.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"6.8\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.4\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g><g class=\"flower-stem\"><path d=\"M 120.0 205.0 Q 126.0 146.0 120.0 87.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 120.0 164.9 Q 98.0 148.9 94.0 163.9 Q 109.0 170.9 120.0 164.9\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(120.0 87.0)\"><ellipse cx=\"14.9\" cy=\"0.0\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(0.0 14.9 0.0)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"7.5\" cy=\"12.9\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(60.0 7.5 12.9)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-7.5\" cy=\"12.9\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(120.0 -7.5 12.9)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-14.9\" cy=\"0.0\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(180.0 -14.9 0.0)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-7.5\" cy=\"-12.9\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(240.0 -7.5 -12.9)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"7.5\" cy=\"-12.9\" rx=\"13.0\" ry=\"9.4\" transform=\"rotate(300.0 7.5 -12.9)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"8.0\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.8\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g><g fill=\"#FEF08A\" stroke=\"#D97706\" stroke-width=\"1\"><path d=\"M 50 74 L 53 82 L 61 85 L 53 88 L 50 96 L 47 88 L 39 85 L 47 82 Z\" /><path d=\"M 188 68 L 191 75 L 198 78 L 191 81 L 188 88 L 185 81 L 178 78 L 185 75 Z\" /><circle cx=\"120\" cy=\"40\" r=\"4\" /><circle cx=\"78\" cy=\"52\" r=\"3.2\" /><circle cx=\"164\" cy=\"50\" r=\"3.5\" /></g>\n</g>\n</svg>\n"}}, {"prop_id": "golden_seed", "display_name": "Golden Seed", "category": "magical_item", "width": 180, "height": 180, "default_state": "normal", "states": ["normal", "glowing", "planted"], "ground_anchor": {"x": 90, "y": 150}, "hold_anchor": {"x": 90, "y": 90}, "supported_interactions": ["pick_up", "carry", "drop", "place", "plant", "glow", "reveal"], "state_svgs": {"normal": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"180\" height=\"180\" viewBox=\"0 0 180 180\">\n<defs><linearGradient id=\"seed_gold\" x1=\"25%\" y1=\"15%\" x2=\"80%\" y2=\"85%\"><stop offset=\"0%\" stop-color=\"#FEF08A\" /><stop offset=\"48%\" stop-color=\"#FBBF24\" /><stop offset=\"100%\" stop-color=\"#B45309\" /></linearGradient><radialGradient id=\"seed_aura\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0%\" stop-color=\"#FEF9C3\" stop-opacity=\"0.92\" /><stop offset=\"55%\" stop-color=\"#FBBF24\" stop-opacity=\"0.38\" /><stop offset=\"100%\" stop-color=\"#FBBF24\" stop-opacity=\"0\" /></radialGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"90\" cy=\"150\" rx=\"32\" ry=\"8\" fill=\"#5D4037\" opacity=\"0.22\" /><g id=\"golden_seed_body\"><path d=\"M 90 38 C 118 62, 130 96, 114 124 C 103 140, 77 140, 66 124 C 50 96, 62 62, 90 38 Z\" fill=\"url(#seed_gold)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><path d=\"M 90 47 C 102 64, 108 92, 98 118\" fill=\"none\" stroke=\"#92400E\" stroke-width=\"1.8\" opacity=\"0.55\" /><path d=\"M 76 74 C 70 86, 70 100, 76 112\" fill=\"none\" stroke=\"#FEF9C3\" stroke-width=\"3.2\" stroke-linecap=\"round\" opacity=\"0.88\" /><path d=\"M 90 38 Q 95 24 106 24 Q 98 34 90 38 Z\" fill=\"#65A30D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /></g>\n</g>\n</svg>\n", "glowing": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"180\" height=\"180\" viewBox=\"0 0 180 180\">\n<defs><linearGradient id=\"seed_gold\" x1=\"25%\" y1=\"15%\" x2=\"80%\" y2=\"85%\"><stop offset=\"0%\" stop-color=\"#FEF08A\" /><stop offset=\"48%\" stop-color=\"#FBBF24\" /><stop offset=\"100%\" stop-color=\"#B45309\" /></linearGradient><radialGradient id=\"seed_aura\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0%\" stop-color=\"#FEF9C3\" stop-opacity=\"0.92\" /><stop offset=\"55%\" stop-color=\"#FBBF24\" stop-opacity=\"0.38\" /><stop offset=\"100%\" stop-color=\"#FBBF24\" stop-opacity=\"0\" /></radialGradient></defs>\n<g id=\"prop_root\">\n<circle cx=\"90\" cy=\"92\" r=\"74\" fill=\"url(#seed_aura)\" /><ellipse cx=\"90\" cy=\"150\" rx=\"34\" ry=\"8\" fill=\"#5D4037\" opacity=\"0.18\" /><g id=\"golden_seed_body\"><path d=\"M 90 38 C 118 62, 130 96, 114 124 C 103 140, 77 140, 66 124 C 50 96, 62 62, 90 38 Z\" fill=\"url(#seed_gold)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><path d=\"M 90 47 C 102 64, 108 92, 98 118\" fill=\"none\" stroke=\"#92400E\" stroke-width=\"1.8\" opacity=\"0.55\" /><path d=\"M 76 74 C 70 86, 70 100, 76 112\" fill=\"none\" stroke=\"#FEF9C3\" stroke-width=\"3.2\" stroke-linecap=\"round\" opacity=\"0.88\" /><path d=\"M 90 38 Q 95 24 106 24 Q 98 34 90 38 Z\" fill=\"#65A30D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /></g><g fill=\"#FEF08A\" stroke=\"#D97706\" stroke-width=\"1\"><path d=\"M 36 62 L 39 70 L 47 73 L 39 76 L 36 84 L 33 76 L 25 73 L 33 70 Z\" /><path d=\"M 142 54 L 145 61 L 152 64 L 145 67 L 142 74 L 139 67 L 132 64 L 139 61 Z\" /><circle cx=\"136\" cy=\"122\" r=\"4.5\" /><circle cx=\"44\" cy=\"116\" r=\"3.8\" /></g>\n</g>\n</svg>\n", "planted": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"180\" height=\"180\" viewBox=\"0 0 180 180\">\n<defs><linearGradient id=\"seed_gold\" x1=\"25%\" y1=\"15%\" x2=\"80%\" y2=\"85%\"><stop offset=\"0%\" stop-color=\"#FEF08A\" /><stop offset=\"48%\" stop-color=\"#FBBF24\" /><stop offset=\"100%\" stop-color=\"#B45309\" /></linearGradient><radialGradient id=\"seed_aura\" cx=\"50%\" cy=\"50%\" r=\"50%\"><stop offset=\"0%\" stop-color=\"#FEF9C3\" stop-opacity=\"0.92\" /><stop offset=\"55%\" stop-color=\"#FBBF24\" stop-opacity=\"0.38\" /><stop offset=\"100%\" stop-color=\"#FBBF24\" stop-opacity=\"0\" /></radialGradient></defs>\n<g id=\"prop_root\">\n<circle cx=\"90\" cy=\"108\" r=\"56\" fill=\"url(#seed_aura)\" opacity=\"0.65\" /><ellipse cx=\"90\" cy=\"136\" rx=\"58\" ry=\"18\" fill=\"#6D4C41\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><defs><clipPath id=\"soil_clip\"><rect x=\"0\" y=\"0\" width=\"180\" height=\"134\" /></clipPath></defs><g clip-path=\"url(#soil_clip)\" transform=\"translate(0 18)\"><g id=\"golden_seed_body\"><path d=\"M 90 38 C 118 62, 130 96, 114 124 C 103 140, 77 140, 66 124 C 50 96, 62 62, 90 38 Z\" fill=\"url(#seed_gold)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><path d=\"M 90 47 C 102 64, 108 92, 98 118\" fill=\"none\" stroke=\"#92400E\" stroke-width=\"1.8\" opacity=\"0.55\" /><path d=\"M 76 74 C 70 86, 70 100, 76 112\" fill=\"none\" stroke=\"#FEF9C3\" stroke-width=\"3.2\" stroke-linecap=\"round\" opacity=\"0.88\" /><path d=\"M 90 38 Q 95 24 106 24 Q 98 34 90 38 Z\" fill=\"#65A30D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /></g></g><path d=\"M 32 138 Q 90 122 148 138 Q 140 158 90 158 Q 40 158 32 138 Z\" fill=\"#8D6E63\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><circle cx=\"64\" cy=\"144\" r=\"3.5\" fill=\"#5D4037\" /><circle cx=\"114\" cy=\"146\" r=\"4\" fill=\"#5D4037\" />\n</g>\n</svg>\n"}}, {"prop_id": "wooden_basket", "display_name": "Wooden Basket", "category": "container", "width": 260, "height": 220, "default_state": "filled", "states": ["empty", "filled", "tilted"], "ground_anchor": {"x": 130, "y": 198}, "hold_anchor": {"x": 130, "y": 54}, "supported_interactions": ["pick_up", "carry", "drop", "place", "push"], "state_svgs": {"empty": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"220\" viewBox=\"0 0 260 220\">\n<defs><linearGradient id=\"basket_wood\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#D99B52\" /><stop offset=\"55%\" stop-color=\"#B87633\" /><stop offset=\"100%\" stop-color=\"#8A521E\" /></linearGradient><linearGradient id=\"basket_rim\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#A66729\" /><stop offset=\"50%\" stop-color=\"#E2A863\" /><stop offset=\"100%\" stop-color=\"#9A5D22\" /></linearGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"130\" cy=\"198\" rx=\"72\" ry=\"12\" fill=\"#3B2E22\" opacity=\"0.18\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#8A521E\" stroke-width=\"14\" stroke-linecap=\"round\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#3B2E22\" stroke-width=\"17\" stroke-linecap=\"round\" opacity=\"0.25\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#D99B52\" stroke-width=\"8\" stroke-linecap=\"round\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><ellipse cx=\"130\" cy=\"112\" rx=\"76\" ry=\"18\" fill=\"#5E3512\" stroke=\"#3B2E22\" stroke-width=\"2.4\" /><path d=\"M 52 114 L 70 184 Q 130 202 190 184 L 208 114 Q 130 132 52 114 Z\" fill=\"url(#basket_wood)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><path d=\"M 60 138 Q 130 156 200 138\" fill=\"none\" stroke=\"#5E3512\" stroke-width=\"2.4\" /><path d=\"M 66 162 Q 130 179 194 162\" fill=\"none\" stroke=\"#5E3512\" stroke-width=\"2.4\" /><path d=\"M 92 121 L 98 190 M 130 124 L 130 193 M 168 121 L 162 190\" fill=\"none\" stroke=\"#5E3512\" stroke-width=\"2.2\" opacity=\"0.7\" /><path d=\"M 48 114 Q 130 134 212 114 Q 214 123 206 126 Q 130 144 54 126 Q 46 123 48 114 Z\" fill=\"url(#basket_rim)\" stroke=\"#3B2E22\" stroke-width=\"2.4\" />\n</g>\n</svg>\n", "filled": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"220\" viewBox=\"0 0 260 220\">\n<defs><linearGradient id=\"basket_wood\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#D99B52\" /><stop offset=\"55%\" stop-color=\"#B87633\" /><stop offset=\"100%\" stop-color=\"#8A521E\" /></linearGradient><linearGradient id=\"basket_rim\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#A66729\" /><stop offset=\"50%\" stop-color=\"#E2A863\" /><stop offset=\"100%\" stop-color=\"#9A5D22\" /></linearGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"130\" cy=\"198\" rx=\"72\" ry=\"12\" fill=\"#3B2E22\" opacity=\"0.18\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#8A521E\" stroke-width=\"14\" stroke-linecap=\"round\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#3B2E22\" stroke-width=\"17\" stroke-linecap=\"round\" opacity=\"0.25\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#D99B52\" stroke-width=\"8\" stroke-linecap=\"round\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><ellipse cx=\"130\" cy=\"112\" rx=\"76\" ry=\"18\" fill=\"#5E3512\" stroke=\"#3B2E22\" stroke-width=\"2.4\" /><g id=\"basket_contents\"><ellipse cx=\"102\" cy=\"105\" rx=\"21\" ry=\"16\" transform=\"rotate(-18 102 105)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"2\" /><ellipse cx=\"96\" cy=\"100\" rx=\"9\" ry=\"6\" fill=\"#EF4444\" opacity=\"0.45\" /><ellipse cx=\"134\" cy=\"100\" rx=\"22\" ry=\"17\" transform=\"rotate(8 134 100)\" fill=\"#F59E0B\" stroke=\"#3B2E22\" stroke-width=\"2\" /><ellipse cx=\"158\" cy=\"107\" rx=\"19\" ry=\"14\" transform=\"rotate(24 158 107)\" fill=\"#FCD34D\" stroke=\"#3B2E22\" stroke-width=\"2\" /><path d=\"M 86 96 Q 74 82 88 78 Q 98 84 86 96 Z\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.5\" /><circle cx=\"116\" cy=\"91\" r=\"9\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><circle cx=\"116\" cy=\"91\" r=\"3.5\" fill=\"#FBBF24\" /></g><path d=\"M 52 114 L 70 184 Q 130 202 190 184 L 208 114 Q 130 132 52 114 Z\" fill=\"url(#basket_wood)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><path d=\"M 60 138 Q 130 156 200 138\" fill=\"none\" stroke=\"#5E3512\" stroke-width=\"2.4\" /><path d=\"M 66 162 Q 130 179 194 162\" fill=\"none\" stroke=\"#5E3512\" stroke-width=\"2.4\" /><path d=\"M 92 121 L 98 190 M 130 124 L 130 193 M 168 121 L 162 190\" fill=\"none\" stroke=\"#5E3512\" stroke-width=\"2.2\" opacity=\"0.7\" /><path d=\"M 48 114 Q 130 134 212 114 Q 214 123 206 126 Q 130 144 54 126 Q 46 123 48 114 Z\" fill=\"url(#basket_rim)\" stroke=\"#3B2E22\" stroke-width=\"2.4\" />\n</g>\n</svg>\n", "tilted": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"260\" height=\"220\" viewBox=\"0 0 260 220\">\n<defs><linearGradient id=\"basket_wood\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#D99B52\" /><stop offset=\"55%\" stop-color=\"#B87633\" /><stop offset=\"100%\" stop-color=\"#8A521E\" /></linearGradient><linearGradient id=\"basket_rim\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#A66729\" /><stop offset=\"50%\" stop-color=\"#E2A863\" /><stop offset=\"100%\" stop-color=\"#9A5D22\" /></linearGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"136\" cy=\"200\" rx=\"76\" ry=\"12\" fill=\"#3B2E22\" opacity=\"0.16\" /><g transform=\"rotate(26 130 152)\"><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#8A521E\" stroke-width=\"14\" stroke-linecap=\"round\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#3B2E22\" stroke-width=\"17\" stroke-linecap=\"round\" opacity=\"0.25\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#D99B52\" stroke-width=\"8\" stroke-linecap=\"round\" /><path d=\"M 64 114 C 66 36, 194 36, 196 114\" fill=\"none\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><ellipse cx=\"130\" cy=\"112\" rx=\"76\" ry=\"18\" fill=\"#5E3512\" stroke=\"#3B2E22\" stroke-width=\"2.4\" /><g id=\"basket_contents\"><ellipse cx=\"102\" cy=\"105\" rx=\"21\" ry=\"16\" transform=\"rotate(-18 102 105)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"2\" /><ellipse cx=\"96\" cy=\"100\" rx=\"9\" ry=\"6\" fill=\"#EF4444\" opacity=\"0.45\" /><ellipse cx=\"134\" cy=\"100\" rx=\"22\" ry=\"17\" transform=\"rotate(8 134 100)\" fill=\"#F59E0B\" stroke=\"#3B2E22\" stroke-width=\"2\" /><ellipse cx=\"158\" cy=\"107\" rx=\"19\" ry=\"14\" transform=\"rotate(24 158 107)\" fill=\"#FCD34D\" stroke=\"#3B2E22\" stroke-width=\"2\" /><path d=\"M 86 96 Q 74 82 88 78 Q 98 84 86 96 Z\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.5\" /><circle cx=\"116\" cy=\"91\" r=\"9\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><circle cx=\"116\" cy=\"91\" r=\"3.5\" fill=\"#FBBF24\" /></g><path d=\"M 52 114 L 70 184 Q 130 202 190 184 L 208 114 Q 130 132 52 114 Z\" fill=\"url(#basket_wood)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><path d=\"M 60 138 Q 130 156 200 138\" fill=\"none\" stroke=\"#5E3512\" stroke-width=\"2.4\" /><path d=\"M 66 162 Q 130 179 194 162\" fill=\"none\" stroke=\"#5E3512\" stroke-width=\"2.4\" /><path d=\"M 92 121 L 98 190 M 130 124 L 130 193 M 168 121 L 162 190\" fill=\"none\" stroke=\"#5E3512\" stroke-width=\"2.2\" opacity=\"0.7\" /><path d=\"M 48 114 Q 130 134 212 114 Q 214 123 206 126 Q 130 144 54 126 Q 46 123 48 114 Z\" fill=\"url(#basket_rim)\" stroke=\"#3B2E22\" stroke-width=\"2.4\" /></g><g transform=\"translate(206 184) rotate(22)\"><ellipse cx=\"0\" cy=\"0\" rx=\"18\" ry=\"13\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"2\" /><ellipse cx=\"-4\" cy=\"-3\" rx=\"7\" ry=\"4\" fill=\"#FEF3C7\" opacity=\"0.6\" /></g>\n</g>\n</svg>\n"}}, {"prop_id": "mango_fruit", "display_name": "Mango Fruit", "category": "food", "width": 160, "height": 160, "default_state": "normal", "states": ["normal"], "ground_anchor": {"x": 80, "y": 136}, "hold_anchor": {"x": 80, "y": 76}, "supported_interactions": ["pick_up", "carry", "drop", "place", "reveal"], "state_svgs": {"normal": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"160\" viewBox=\"0 0 160 160\">\n<defs><radialGradient id=\"mango_grad\" cx=\"35%\" cy=\"30%\" r=\"72%\"><stop offset=\"0%\" stop-color=\"#FEF08A\" /><stop offset=\"45%\" stop-color=\"#FBBF24\" /><stop offset=\"82%\" stop-color=\"#EA580C\" /><stop offset=\"100%\" stop-color=\"#C2410C\" /></radialGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"80\" cy=\"136\" rx=\"40\" ry=\"9\" fill=\"#3B2E22\" opacity=\"0.18\" /><path d=\"M 86 38 C 118 36, 134 68, 122 98 C 112 122, 86 134, 62 126 C 42 119, 36 96, 48 76 C 58 60, 62 40, 86 38 Z\" fill=\"url(#mango_grad)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><path d=\"M 60 66 C 55 78, 56 90, 62 100\" fill=\"none\" stroke=\"#FEF9C3\" stroke-width=\"4.2\" stroke-linecap=\"round\" opacity=\"0.72\" /><path d=\"M 86 38 Q 84 24 92 20\" fill=\"none\" stroke=\"#5E3512\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 86 30 Q 112 18 124 32 Q 104 42 86 30 Z\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><path d=\"M 88 30 Q 106 28 119 31\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"1.3\" />\n</g>\n</svg>\n"}}, {"prop_id": "fallen_branch", "display_name": "Fallen Branch", "category": "forest_object", "width": 320, "height": 160, "default_state": "normal", "states": ["normal"], "ground_anchor": {"x": 160, "y": 128}, "hold_anchor": {"x": 160, "y": 94}, "supported_interactions": ["pick_up", "carry", "drop", "place", "push"], "state_svgs": {"normal": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"160\" viewBox=\"0 0 320 160\">\n<defs><linearGradient id=\"bark_grad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#A16A3F\" /><stop offset=\"55%\" stop-color=\"#7C4E2B\" /><stop offset=\"100%\" stop-color=\"#58341B\" /></linearGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"160\" cy=\"128\" rx=\"116\" ry=\"12\" fill=\"#3B2E22\" opacity=\"0.18\" /><path d=\"M 28 102 Q 95 84 166 90 Q 228 94 288 76 Q 294 82 288 92 Q 234 112 168 108 Q 96 104 34 118 Q 22 112 28 102 Z\" fill=\"url(#bark_grad)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><path d=\"M 184 91 Q 204 62 232 50 Q 237 56 232 63 Q 209 73 196 93 Z\" fill=\"url(#bark_grad)\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><path d=\"M 102 90 Q 86 68 68 62 Q 66 69 72 74 Q 87 80 96 93 Z\" fill=\"url(#bark_grad)\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><path d=\"M 56 104 Q 102 95 144 98 M 162 101 Q 214 102 260 88\" fill=\"none\" stroke=\"#4A2B15\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.7\" /><ellipse cx=\"148\" cy=\"98\" rx=\"8\" ry=\"4.5\" fill=\"#58341B\" stroke=\"#3B2E22\" stroke-width=\"1.4\" /><path d=\"M 232 50 Q 254 34 268 46 Q 252 60 232 50 Z\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><path d=\"M 224 54 Q 232 32 248 28 Q 246 48 224 54 Z\" fill=\"#5EAD61\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><path d=\"M 68 62 Q 44 48 38 62 Q 56 72 68 62 Z\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.8\" />\n</g>\n</svg>\n"}}, {"prop_id": "forest_stone", "display_name": "Forest Stone", "category": "terrain", "width": 240, "height": 170, "default_state": "normal", "states": ["normal"], "ground_anchor": {"x": 120, "y": 146}, "hold_anchor": {"x": 120, "y": 98}, "supported_interactions": ["place", "push", "pick_up"], "state_svgs": {"normal": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"170\" viewBox=\"0 0 240 170\">\n<defs><linearGradient id=\"stone_grad\" x1=\"20%\" y1=\"10%\" x2=\"85%\" y2=\"90%\"><stop offset=\"0%\" stop-color=\"#D6D3D1\" /><stop offset=\"45%\" stop-color=\"#A8A29E\" /><stop offset=\"100%\" stop-color=\"#78716C\" /></linearGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"120\" cy=\"146\" rx=\"82\" ry=\"13\" fill=\"#3B2E22\" opacity=\"0.2\" /><path d=\"M 46 134 C 38 104, 58 64, 96 52 C 138 40, 184 58, 196 102 C 202 124, 188 140, 152 142 L 78 142 C 56 142, 50 138, 46 134 Z\" fill=\"url(#stone_grad)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><path d=\"M 76 68 Q 106 52 142 58\" fill=\"none\" stroke=\"#F5F5F4\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.65\" /><path d=\"M 152 108 Q 170 116 178 128\" fill=\"none\" stroke=\"#57534E\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.6\" /><path d=\"M 68 78 C 82 54, 118 44, 144 52 C 138 64, 118 68, 102 68 C 88 68, 78 78, 68 78 Z\" fill=\"#5E9E52\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"192\" cy=\"136\" rx=\"14\" ry=\"8\" fill=\"#A8A29E\" stroke=\"#3B2E22\" stroke-width=\"2\" /><ellipse cx=\"52\" cy=\"138\" rx=\"10\" ry=\"6\" fill=\"#9CA3AF\" stroke=\"#3B2E22\" stroke-width=\"1.8\" />\n</g>\n</svg>\n"}}, {"prop_id": "large_green_leaf", "display_name": "Large Green Leaf", "category": "botanical", "width": 220, "height": 180, "default_state": "normal", "states": ["normal"], "ground_anchor": {"x": 118, "y": 146}, "hold_anchor": {"x": 44, "y": 122}, "supported_interactions": ["pick_up", "carry", "drop", "place", "reveal"], "state_svgs": {"normal": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"220\" height=\"180\" viewBox=\"0 0 220 180\">\n<defs><linearGradient id=\"leaf_grad\" x1=\"15%\" y1=\"20%\" x2=\"88%\" y2=\"82%\"><stop offset=\"0%\" stop-color=\"#86EFAC\" /><stop offset=\"42%\" stop-color=\"#4ADE80\" /><stop offset=\"100%\" stop-color=\"#15803D\" /></linearGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"118\" cy=\"146\" rx=\"70\" ry=\"10\" fill=\"#3B2E22\" opacity=\"0.16\" /><path d=\"M 28 134 Q 44 124 62 114\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"6.5\" stroke-linecap=\"round\" /><path d=\"M 54 118 C 66 56, 134 36, 192 66 C 174 116, 126 148, 54 118 Z\" fill=\"url(#leaf_grad)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><path d=\"M 56 116 Q 124 88 186 68\" fill=\"none\" stroke=\"#166534\" stroke-width=\"3\" stroke-linecap=\"round\" /><path d=\"M 92 102 Q 100 76 118 64 M 126 88 Q 134 68 152 62 M 98 100 Q 118 112 138 112 M 132 86 Q 150 94 166 90\" fill=\"none\" stroke=\"#166534\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.72\" /><ellipse cx=\"122\" cy=\"74\" rx=\"5.5\" ry=\"3.8\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"1.2\" opacity=\"0.9\" />\n</g>\n</svg>\n"}}, {"prop_id": "watering_pot", "display_name": "Watering Pot", "category": "tool", "width": 240, "height": 220, "default_state": "standing", "states": ["standing", "tilted", "pouring_water"], "ground_anchor": {"x": 118, "y": 196}, "hold_anchor": {"x": 62, "y": 112}, "supported_interactions": ["pick_up", "carry", "drop", "place", "water"], "state_svgs": {"standing": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"220\" viewBox=\"0 0 240 220\">\n<defs><linearGradient id=\"pot_copper\" x1=\"15%\" y1=\"10%\" x2=\"88%\" y2=\"85%\"><stop offset=\"0%\" stop-color=\"#FDBA74\" /><stop offset=\"48%\" stop-color=\"#EA580C\" /><stop offset=\"100%\" stop-color=\"#9A3412\" /></linearGradient><linearGradient id=\"brass_band\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#D97706\" /><stop offset=\"50%\" stop-color=\"#FDE047\" /><stop offset=\"100%\" stop-color=\"#B45309\" /></linearGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"118\" cy=\"196\" rx=\"50\" ry=\"10\" fill=\"#3B2E22\" opacity=\"0.18\" /><path d=\"M 86 92 C 42 86, 40 162, 84 162\" fill=\"none\" stroke=\"#3B2E22\" stroke-width=\"14\" stroke-linecap=\"round\" /><path d=\"M 86 92 C 42 86, 40 162, 84 162\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"9\" stroke-linecap=\"round\" /><path d=\"M 148 134 L 194 82 L 204 92 L 154 150 Z\" fill=\"url(#pot_copper)\" stroke=\"#3B2E22\" stroke-width=\"2.4\" /><ellipse cx=\"200\" cy=\"86\" rx=\"8\" ry=\"12\" transform=\"rotate(-38 200 86)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><path d=\"M 92 78 C 80 100, 68 134, 78 168 C 86 188, 150 188, 158 168 C 168 134, 156 100, 144 78 Z\" fill=\"url(#pot_copper)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><ellipse cx=\"118\" cy=\"78\" rx=\"28\" ry=\"9\" fill=\"#9A3412\" stroke=\"#3B2E22\" stroke-width=\"2.4\" /><ellipse cx=\"118\" cy=\"78\" rx=\"20\" ry=\"5.5\" fill=\"#431407\" /><path d=\"M 86 112 Q 118 122 150 112 L 152 122 Q 118 132 84 122 Z\" fill=\"url(#brass_band)\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><path d=\"M 90 132 C 86 146, 88 160, 96 170\" fill=\"none\" stroke=\"#FFEDD5\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.65\" />\n</g>\n</svg>\n", "tilted": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"220\" viewBox=\"0 0 240 220\">\n<defs><linearGradient id=\"pot_copper\" x1=\"15%\" y1=\"10%\" x2=\"88%\" y2=\"85%\"><stop offset=\"0%\" stop-color=\"#FDBA74\" /><stop offset=\"48%\" stop-color=\"#EA580C\" /><stop offset=\"100%\" stop-color=\"#9A3412\" /></linearGradient><linearGradient id=\"brass_band\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#D97706\" /><stop offset=\"50%\" stop-color=\"#FDE047\" /><stop offset=\"100%\" stop-color=\"#B45309\" /></linearGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"116\" cy=\"198\" rx=\"54\" ry=\"10\" fill=\"#3B2E22\" opacity=\"0.16\" /><g transform=\"rotate(28 118 132)\"><path d=\"M 86 92 C 42 86, 40 162, 84 162\" fill=\"none\" stroke=\"#3B2E22\" stroke-width=\"14\" stroke-linecap=\"round\" /><path d=\"M 86 92 C 42 86, 40 162, 84 162\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"9\" stroke-linecap=\"round\" /><path d=\"M 148 134 L 194 82 L 204 92 L 154 150 Z\" fill=\"url(#pot_copper)\" stroke=\"#3B2E22\" stroke-width=\"2.4\" /><ellipse cx=\"200\" cy=\"86\" rx=\"8\" ry=\"12\" transform=\"rotate(-38 200 86)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><path d=\"M 92 78 C 80 100, 68 134, 78 168 C 86 188, 150 188, 158 168 C 168 134, 156 100, 144 78 Z\" fill=\"url(#pot_copper)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><ellipse cx=\"118\" cy=\"78\" rx=\"28\" ry=\"9\" fill=\"#9A3412\" stroke=\"#3B2E22\" stroke-width=\"2.4\" /><ellipse cx=\"118\" cy=\"78\" rx=\"20\" ry=\"5.5\" fill=\"#431407\" /><path d=\"M 86 112 Q 118 122 150 112 L 152 122 Q 118 132 84 122 Z\" fill=\"url(#brass_band)\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><path d=\"M 90 132 C 86 146, 88 160, 96 170\" fill=\"none\" stroke=\"#FFEDD5\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.65\" /></g>\n</g>\n</svg>\n", "pouring_water": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"220\" viewBox=\"0 0 240 220\">\n<defs><linearGradient id=\"pot_copper\" x1=\"15%\" y1=\"10%\" x2=\"88%\" y2=\"85%\"><stop offset=\"0%\" stop-color=\"#FDBA74\" /><stop offset=\"48%\" stop-color=\"#EA580C\" /><stop offset=\"100%\" stop-color=\"#9A3412\" /></linearGradient><linearGradient id=\"brass_band\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#D97706\" /><stop offset=\"50%\" stop-color=\"#FDE047\" /><stop offset=\"100%\" stop-color=\"#B45309\" /></linearGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"112\" cy=\"198\" rx=\"54\" ry=\"10\" fill=\"#3B2E22\" opacity=\"0.16\" /><g transform=\"rotate(34 114 128)\"><path d=\"M 86 92 C 42 86, 40 162, 84 162\" fill=\"none\" stroke=\"#3B2E22\" stroke-width=\"14\" stroke-linecap=\"round\" /><path d=\"M 86 92 C 42 86, 40 162, 84 162\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"9\" stroke-linecap=\"round\" /><path d=\"M 148 134 L 194 82 L 204 92 L 154 150 Z\" fill=\"url(#pot_copper)\" stroke=\"#3B2E22\" stroke-width=\"2.4\" /><ellipse cx=\"200\" cy=\"86\" rx=\"8\" ry=\"12\" transform=\"rotate(-38 200 86)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><path d=\"M 92 78 C 80 100, 68 134, 78 168 C 86 188, 150 188, 158 168 C 168 134, 156 100, 144 78 Z\" fill=\"url(#pot_copper)\" stroke=\"#3B2E22\" stroke-width=\"2.6\" /><ellipse cx=\"118\" cy=\"78\" rx=\"28\" ry=\"9\" fill=\"#9A3412\" stroke=\"#3B2E22\" stroke-width=\"2.4\" /><ellipse cx=\"118\" cy=\"78\" rx=\"20\" ry=\"5.5\" fill=\"#431407\" /><path d=\"M 86 112 Q 118 122 150 112 L 152 122 Q 118 132 84 122 Z\" fill=\"url(#brass_band)\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><path d=\"M 90 132 C 86 146, 88 160, 96 170\" fill=\"none\" stroke=\"#FFEDD5\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.65\" /></g><g id=\"pouring_water_stream\" fill=\"#38BDF8\" stroke=\"#0284C7\" stroke-width=\"1.4\"><path d=\"M 190 120 Q 214 142 216 186\" fill=\"none\" stroke=\"#7DD3FC\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\"0.7\" /><path d=\"M 186 126 Q 204 152 204 194\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.8\" /><path d=\"M 195 144 C 199 152, 198 158, 194 158 C 190 158, 189 152, 195 144 Z\" /><path d=\"M 212 162 C 216 170, 215 176, 211 176 C 207 176, 206 170, 212 162 Z\" /><path d=\"M 200 178 C 204 186, 203 192, 199 192 C 195 192, 194 186, 200 178 Z\" /><ellipse cx=\"206\" cy=\"202\" rx=\"18\" ry=\"5\" fill=\"#BAE6FD\" stroke=\"#0284C7\" stroke-width=\"1.3\" opacity=\"0.85\" /></g>\n</g>\n</svg>\n"}}, {"prop_id": "growing_plant", "display_name": "Growing Plant", "category": "botanical", "width": 220, "height": 240, "default_state": "growing", "states": ["seedling", "growing", "fully_grown"], "ground_anchor": {"x": 110, "y": 212}, "hold_anchor": {"x": 110, "y": 160}, "supported_interactions": ["place", "water", "plant", "restore", "reveal"], "state_svgs": {"seedling": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"220\" height=\"240\" viewBox=\"0 0 220 240\">\n\n<g id=\"prop_root\">\n<ellipse cx=\"110\" cy=\"212\" rx=\"64\" ry=\"15\" fill=\"#7C5836\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><ellipse cx=\"110\" cy=\"208\" rx=\"48\" ry=\"9\" fill=\"#926A43\" opacity=\"0.7\" /><path d=\"M 110 206 Q 108 176 110 156\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"5\" stroke-linecap=\"round\" /><path d=\"M 110 162 Q 86 142 74 154 Q 90 172 110 162 Z\" fill=\"#86EFAC\" stroke=\"#3B2E22\" stroke-width=\"2\" /><path d=\"M 110 158 Q 134 138 146 150 Q 130 168 110 158 Z\" fill=\"#4ADE80\" stroke=\"#3B2E22\" stroke-width=\"2\" />\n</g>\n</svg>\n", "growing": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"220\" height=\"240\" viewBox=\"0 0 220 240\">\n\n<g id=\"prop_root\">\n<ellipse cx=\"110\" cy=\"212\" rx=\"64\" ry=\"15\" fill=\"#7C5836\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><ellipse cx=\"110\" cy=\"208\" rx=\"48\" ry=\"9\" fill=\"#926A43\" opacity=\"0.7\" /><path d=\"M 110 206 Q 106 154 112 112\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"5.5\" stroke-linecap=\"round\" /><path d=\"M 109 174 Q 76 152 68 164 Q 88 182 109 174 Z\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.9\" /><path d=\"M 110 154 Q 146 132 154 144 Q 134 164 110 154 Z\" fill=\"#5EAD61\" stroke=\"#3B2E22\" stroke-width=\"1.9\" /><path d=\"M 111 128 Q 86 104 76 116 Q 94 134 111 128 Z\" fill=\"#86EFAC\" stroke=\"#3B2E22\" stroke-width=\"1.9\" /><path d=\"M 112 114 Q 124 92 134 98 Q 126 118 112 114 Z\" fill=\"#4ADE80\" stroke=\"#3B2E22\" stroke-width=\"1.9\" /><circle cx=\"112\" cy=\"108\" r=\"7\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.6\" />\n</g>\n</svg>\n", "fully_grown": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"220\" height=\"240\" viewBox=\"0 0 220 240\">\n\n<g id=\"prop_root\">\n<ellipse cx=\"110\" cy=\"212\" rx=\"64\" ry=\"15\" fill=\"#7C5836\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><ellipse cx=\"110\" cy=\"208\" rx=\"48\" ry=\"9\" fill=\"#926A43\" opacity=\"0.7\" /><path d=\"M 110 206 Q 104 148 110 92\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"6.5\" stroke-linecap=\"round\" /><path d=\"M 109 170 Q 74 144 60 120\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.5\" stroke-linecap=\"round\" /><path d=\"M 110 156 Q 146 132 162 110\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.5\" stroke-linecap=\"round\" /><path d=\"M 108 176 Q 68 176 62 158 Q 84 156 108 176 Z\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><path d=\"M 112 168 Q 152 168 158 150 Q 136 148 112 168 Z\" fill=\"#5EAD61\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><g class=\"flower-stem\"><path d=\"M 110.0 96.0 Q 116.0 83.0 110.0 70.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 110.0 87.2 Q 88.0 71.2 84.0 86.2 Q 99.0 93.2 110.0 87.2\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(110.0 70.0)\"><ellipse cx=\"13.8\" cy=\"0.0\" rx=\"12.0\" ry=\"8.6\" transform=\"rotate(0.0 13.8 0.0)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"6.9\" cy=\"12.0\" rx=\"12.0\" ry=\"8.6\" transform=\"rotate(60.0 6.9 12.0)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.9\" cy=\"12.0\" rx=\"12.0\" ry=\"8.6\" transform=\"rotate(120.0 -6.9 12.0)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-13.8\" cy=\"0.0\" rx=\"12.0\" ry=\"8.6\" transform=\"rotate(180.0 -13.8 0.0)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-6.9\" cy=\"-12.0\" rx=\"12.0\" ry=\"8.6\" transform=\"rotate(240.0 -6.9 -12.0)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"6.9\" cy=\"-12.0\" rx=\"12.0\" ry=\"8.6\" transform=\"rotate(300.0 6.9 -12.0)\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"7.2\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.5\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g><g class=\"flower-stem\"><path d=\"M 60.0 122.0 Q 63.3 113.0 54.0 104.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 58.5 115.9 Q 36.5 99.9 32.5 114.9 Q 47.5 121.9 58.5 115.9\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(54.0 104.0)\"><ellipse cx=\"11.3\" cy=\"0.0\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(0.0 11.3 0.0)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"5.6\" cy=\"9.8\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(60.0 5.6 9.8)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-5.6\" cy=\"9.8\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(120.0 -5.6 9.8)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-11.3\" cy=\"0.0\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(180.0 -11.3 0.0)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-5.6\" cy=\"-9.8\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(240.0 -5.6 -9.8)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"5.6\" cy=\"-9.8\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(300.0 5.6 -9.8)\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"6.0\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.1\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g><g class=\"flower-stem\"><path d=\"M 162.0 112.0 Q 158.7 103.0 168.0 94.0\" fill=\"none\" stroke=\"#2D6A3E\" stroke-width=\"4.2\" stroke-linecap=\"round\" /><path d=\"M 163.5 105.9 Q 185.5 89.9 189.5 104.9 Q 174.5 111.9 163.5 105.9\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /><g transform=\"translate(168.0 94.0)\"><ellipse cx=\"11.3\" cy=\"0.0\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(0.0 11.3 0.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"5.6\" cy=\"9.8\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(60.0 5.6 9.8)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-5.6\" cy=\"9.8\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(120.0 -5.6 9.8)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-11.3\" cy=\"0.0\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(180.0 -11.3 0.0)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"-5.6\" cy=\"-9.8\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(240.0 -5.6 -9.8)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><ellipse cx=\"5.6\" cy=\"-9.8\" rx=\"9.8\" ry=\"7.1\" transform=\"rotate(300.0 5.6 -9.8)\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"0\" cy=\"0\" r=\"6.0\" fill=\"#F4B942\" stroke=\"#3B2E22\" stroke-width=\"1.8\" /><circle cx=\"-2\" cy=\"-2\" r=\"2.1\" fill=\"#FEF3C7\" opacity=\"0.8\" /></g></g>\n</g>\n</svg>\n"}}, {"prop_id": "soil_pile", "display_name": "Soil Pile", "category": "terrain", "width": 240, "height": 150, "default_state": "normal", "states": ["normal"], "ground_anchor": {"x": 120, "y": 128}, "hold_anchor": {"x": 120, "y": 92}, "supported_interactions": ["place", "plant"], "state_svgs": {"normal": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"150\" viewBox=\"0 0 240 150\">\n<defs><linearGradient id=\"soil_grad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#A67C52\" /><stop offset=\"55%\" stop-color=\"#7C5836\" /><stop offset=\"100%\" stop-color=\"#583C22\" /></linearGradient></defs>\n<g id=\"prop_root\">\n<ellipse cx=\"120\" cy=\"128\" rx=\"94\" ry=\"14\" fill=\"#3B2E22\" opacity=\"0.18\" /><path d=\"M 32 124 C 46 84, 82 54, 120 56 C 158 54, 194 84, 208 124 Q 120 138 32 124 Z\" fill=\"url(#soil_grad)\" stroke=\"#3B2E22\" stroke-width=\"2.5\" /><ellipse cx=\"120\" cy=\"64\" rx=\"26\" ry=\"7\" fill=\"#4E341D\" opacity=\"0.65\" /><circle cx=\"74\" cy=\"112\" r=\"6\" fill=\"#583C22\" stroke=\"#3B2E22\" stroke-width=\"1.4\" /><circle cx=\"158\" cy=\"108\" r=\"7\" fill=\"#583C22\" stroke=\"#3B2E22\" stroke-width=\"1.4\" /><circle cx=\"108\" cy=\"96\" r=\"4.5\" fill=\"#926A43\" /><circle cx=\"136\" cy=\"114\" r=\"5\" fill=\"#926A43\" /><path d=\"M 48 124 Q 42 108 36 112 Q 44 120 48 124 Z M 192 124 Q 200 108 206 112 Q 198 120 192 124 Z\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.3\" />\n</g>\n</svg>\n"}}], "env_assets": [{"asset_id": "butterfly", "display_name": "Forest Butterfly", "default_x": 960.0, "default_y": 540.0, "svg": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"160\" height=\"140\" viewBox=\"0 0 160 140\">\n<g transform=\"translate(80.0 70.0) rotate(13.3)\"><g transform=\"scale(0.685 1)\"><path d=\"M -4 -2 C -32 -38, -56 -24, -42 2 C -52 16, -28 32, -4 10 Z\" fill=\"#FB923C\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><circle cx=\"-26\" cy=\"-12\" r=\"6\" fill=\"#FEF08A\" opacity=\"0.9\" /><path d=\"M 4 -2 C 32 -38, 56 -24, 42 2 C 52 16, 28 32, 4 10 Z\" fill=\"#F59E0B\" stroke=\"#3B2E22\" stroke-width=\"2.2\" /><circle cx=\"26\" cy=\"-12\" r=\"6\" fill=\"#FEF08A\" opacity=\"0.9\" /></g><ellipse cx=\"0\" cy=\"4\" rx=\"4.5\" ry=\"18\" fill=\"#3B2E22\" /><path d=\"M -2 -12 Q -10 -24 -16 -22 M 2 -12 Q 10 -24 16 -22\" fill=\"none\" stroke=\"#3B2E22\" stroke-width=\"1.8\" stroke-linecap=\"round\" /></g>\n</svg>\n"}, {"asset_id": "falling_leaves", "display_name": "Falling Forest Leaves", "default_x": 960.0, "default_y": 320.0, "svg": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"360\" height=\"280\" viewBox=\"0 0 360 280\">\n<g transform=\"translate(89.3 80.8) rotate(35.0) scale(0.72)\" opacity=\"0.35\"><path d=\"M -14 0 Q 0 -14 16 0 Q 0 12 -14 0 Z\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /></g><g transform=\"translate(87.1 100.9) rotate(-23.8) scale(0.90)\" opacity=\"0.46\"><path d=\"M -14 0 Q 0 -14 16 0 Q 0 12 -14 0 Z\" fill=\"#65A30D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /></g><g transform=\"translate(129.9 120.9) rotate(-4.4) scale(1.08)\" opacity=\"0.73\"><path d=\"M -14 0 Q 0 -14 16 0 Q 0 12 -14 0 Z\" fill=\"#D97706\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /></g><g transform=\"translate(181.1 141.0) rotate(29.5) scale(0.72)\" opacity=\"0.85\"><path d=\"M -14 0 Q 0 -14 16 0 Q 0 12 -14 0 Z\" fill=\"#84CC16\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /></g><g transform=\"translate(176.6 161.0) rotate(-33.4) scale(0.90)\" opacity=\"0.80\"><path d=\"M -14 0 Q 0 -14 16 0 Q 0 12 -14 0 Z\" fill=\"#4A8F4D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /></g><g transform=\"translate(235.2 181.1) rotate(13.4) scale(1.08)\" opacity=\"0.59\"><path d=\"M -14 0 Q 0 -14 16 0 Q 0 12 -14 0 Z\" fill=\"#65A30D\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /></g><g transform=\"translate(268.5 201.2) rotate(16.2) scale(0.72)\" opacity=\"0.35\"><path d=\"M -14 0 Q 0 -14 16 0 Q 0 12 -14 0 Z\" fill=\"#D97706\" stroke=\"#3B2E22\" stroke-width=\"1.6\" /></g>\n</svg>\n"}, {"asset_id": "water_droplets", "display_name": "Water Droplets", "default_x": 980.0, "default_y": 720.0, "svg": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"220\" height=\"220\" viewBox=\"0 0 220 220\">\n<g transform=\"translate(68.1 66.9) rotate(0.0) scale(0.72)\" opacity=\"0.85\"><path d=\"M 0 -12 C 8 -2, 8 8, 0 12 C -8 8, -8 -2, 0 -12 Z\" fill=\"#38BDF8\" stroke=\"#0284C7\" stroke-width=\"1.6\" /></g><g transform=\"translate(75.2 76.6) rotate(0.0) scale(0.90)\" opacity=\"0.85\"><path d=\"M 0 -12 C 8 -2, 8 8, 0 12 C -8 8, -8 -2, 0 -12 Z\" fill=\"#38BDF8\" stroke=\"#0284C7\" stroke-width=\"1.6\" /></g><g transform=\"translate(90.8 89.4) rotate(0.0) scale(1.08)\" opacity=\"0.85\"><path d=\"M 0 -12 C 8 -2, 8 8, 0 12 C -8 8, -8 -2, 0 -12 Z\" fill=\"#38BDF8\" stroke=\"#0284C7\" stroke-width=\"1.6\" /></g><g transform=\"translate(115.6 104.6) rotate(0.0) scale(0.72)\" opacity=\"0.85\"><path d=\"M 0 -12 C 8 -2, 8 8, 0 12 C -8 8, -8 -2, 0 -12 Z\" fill=\"#38BDF8\" stroke=\"#0284C7\" stroke-width=\"1.6\" /></g><g transform=\"translate(125.2 121.8) rotate(0.0) scale(0.90)\" opacity=\"0.85\"><path d=\"M 0 -12 C 8 -2, 8 8, 0 12 C -8 8, -8 -2, 0 -12 Z\" fill=\"#38BDF8\" stroke=\"#0284C7\" stroke-width=\"1.6\" /></g><g transform=\"translate(136.6 140.7) rotate(0.0) scale(1.08)\" opacity=\"0.85\"><path d=\"M 0 -12 C 8 -2, 8 8, 0 12 C -8 8, -8 -2, 0 -12 Z\" fill=\"#38BDF8\" stroke=\"#0284C7\" stroke-width=\"1.6\" /></g><g transform=\"translate(161.9 161.2) rotate(0.0) scale(0.72)\" opacity=\"0.35\"><path d=\"M 0 -12 C 8 -2, 8 8, 0 12 C -8 8, -8 -2, 0 -12 Z\" fill=\"#38BDF8\" stroke=\"#0284C7\" stroke-width=\"1.6\" /></g>\n</svg>\n"}, {"asset_id": "dust_particles", "display_name": "Forest Dust & Pollen Motes", "default_x": 960.0, "default_y": 600.0, "svg": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"380\" height=\"240\" viewBox=\"0 0 380 240\">\n<g transform=\"translate(157.7 129.8) rotate(0.0) scale(0.72)\" opacity=\"0.76\"><circle cx=\"0\" cy=\"0\" r=\"6.5\" fill=\"#FEF08A\" stroke=\"#F59E0B\" stroke-width=\"1\" /></g><g transform=\"translate(225.6 108.9) rotate(0.0) scale(0.90)\" opacity=\"0.35\"><circle cx=\"0\" cy=\"0\" r=\"6.5\" fill=\"#FEF08A\" stroke=\"#F59E0B\" stroke-width=\"1\" /></g><g transform=\"translate(171.5 131.5) rotate(0.0) scale(1.08)\" opacity=\"0.72\"><circle cx=\"0\" cy=\"0\" r=\"6.5\" fill=\"#FEF08A\" stroke=\"#F59E0B\" stroke-width=\"1\" /></g><g transform=\"translate(173.1 108.9) rotate(0.0) scale(0.72)\" opacity=\"0.55\"><circle cx=\"0\" cy=\"0\" r=\"6.5\" fill=\"#FEF08A\" stroke=\"#F59E0B\" stroke-width=\"1\" /></g><g transform=\"translate(247.2 129.7) rotate(0.0) scale(0.90)\" opacity=\"0.56\"><circle cx=\"0\" cy=\"0\" r=\"6.5\" fill=\"#FEF08A\" stroke=\"#F59E0B\" stroke-width=\"1\" /></g><g transform=\"translate(107.2 112.5) rotate(0.0) scale(1.08)\" opacity=\"0.71\"><circle cx=\"0\" cy=\"0\" r=\"6.5\" fill=\"#FEF08A\" stroke=\"#F59E0B\" stroke-width=\"1\" /></g><g transform=\"translate(266.6 124.4) rotate(0.0) scale(0.72)\" opacity=\"0.35\"><circle cx=\"0\" cy=\"0\" r=\"6.5\" fill=\"#FEF08A\" stroke=\"#F59E0B\" stroke-width=\"1\" /></g>\n</svg>\n"}, {"asset_id": "magical_sparkles", "display_name": "Magical Sparkles", "default_x": 960.0, "default_y": 700.0, "svg": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"240\" viewBox=\"0 0 240 240\">\n<g transform=\"translate(143.0 121.2) rotate(6.0) scale(0.72)\" opacity=\"0.35\"><path d=\"M 0 -14 L 3.5 -3.5 L 14 0 L 3.5 3.5 L 0 14 L -3.5 3.5 L -14 0 L -3.5 -3.5 Z\" fill=\"#FEF08A\" stroke=\"#D97706\" stroke-width=\"1.3\" /></g><g transform=\"translate(133.0 130.6) rotate(18.9) scale(0.90)\" opacity=\"0.52\"><path d=\"M 0 -14 L 3.5 -3.5 L 14 0 L 3.5 3.5 L 0 14 L -3.5 3.5 L -14 0 L -3.5 -3.5 Z\" fill=\"#FEF08A\" stroke=\"#D97706\" stroke-width=\"1.3\" /></g><g transform=\"translate(105.4 129.8) rotate(31.7) scale(1.08)\" opacity=\"0.76\"><path d=\"M 0 -14 L 3.5 -3.5 L 14 0 L 3.5 3.5 L 0 14 L -3.5 3.5 L -14 0 L -3.5 -3.5 Z\" fill=\"#FEF08A\" stroke=\"#D97706\" stroke-width=\"1.3\" /></g><g transform=\"translate(80.9 111.2) rotate(44.6) scale(0.72)\" opacity=\"0.85\"><path d=\"M 0 -14 L 3.5 -3.5 L 14 0 L 3.5 3.5 L 0 14 L -3.5 3.5 L -14 0 L -3.5 -3.5 Z\" fill=\"#FEF08A\" stroke=\"#D97706\" stroke-width=\"1.3\" /></g><g transform=\"translate(83.8 82.5) rotate(57.4) scale(0.90)\" opacity=\"0.77\"><path d=\"M 0 -14 L 3.5 -3.5 L 14 0 L 3.5 3.5 L 0 14 L -3.5 3.5 L -14 0 L -3.5 -3.5 Z\" fill=\"#FEF08A\" stroke=\"#D97706\" stroke-width=\"1.3\" /></g><g transform=\"translate(119.2 63.0) rotate(70.3) scale(1.08)\" opacity=\"0.54\"><path d=\"M 0 -14 L 3.5 -3.5 L 14 0 L 3.5 3.5 L 0 14 L -3.5 3.5 L -14 0 L -3.5 -3.5 Z\" fill=\"#FEF08A\" stroke=\"#D97706\" stroke-width=\"1.3\" /></g><g transform=\"translate(164.0 68.6) rotate(83.1) scale(0.72)\" opacity=\"0.35\"><path d=\"M 0 -14 L 3.5 -3.5 L 14 0 L 3.5 3.5 L 0 14 L -3.5 3.5 L -14 0 L -3.5 -3.5 Z\" fill=\"#FEF08A\" stroke=\"#D97706\" stroke-width=\"1.3\" /></g>\n</svg>\n"}, {"asset_id": "flower_petals", "display_name": "Floating Flower Petals", "default_x": 960.0, "default_y": 640.0, "svg": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"320\" height=\"220\" viewBox=\"0 0 320 220\">\n<g transform=\"translate(88.7 103.4) rotate(9.0) scale(0.72)\" opacity=\"0.35\"><ellipse cx=\"0\" cy=\"0\" rx=\"11\" ry=\"6.5\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.4\" /></g><g transform=\"translate(111.3 64.6) rotate(79.7) scale(0.90)\" opacity=\"0.48\"><ellipse cx=\"0\" cy=\"0\" rx=\"11\" ry=\"6.5\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.4\" /></g><g transform=\"translate(134.0 87.5) rotate(150.4) scale(1.08)\" opacity=\"0.74\"><ellipse cx=\"0\" cy=\"0\" rx=\"11\" ry=\"6.5\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.4\" /></g><g transform=\"translate(156.6 115.8) rotate(221.1) scale(0.72)\" opacity=\"0.85\"><ellipse cx=\"0\" cy=\"0\" rx=\"11\" ry=\"6.5\" fill=\"#FB923C\" stroke=\"#3B2E22\" stroke-width=\"1.4\" /></g><g transform=\"translate(179.2 75.5) rotate(291.9) scale(0.90)\" opacity=\"0.79\"><ellipse cx=\"0\" cy=\"0\" rx=\"11\" ry=\"6.5\" fill=\"#F472B6\" stroke=\"#3B2E22\" stroke-width=\"1.4\" /></g><g transform=\"translate(201.9 117.8) rotate(2.6) scale(1.08)\" opacity=\"0.57\"><ellipse cx=\"0\" cy=\"0\" rx=\"11\" ry=\"6.5\" fill=\"#FB7185\" stroke=\"#3B2E22\" stroke-width=\"1.4\" /></g><g transform=\"translate(224.5 122.7) rotate(73.3) scale(0.72)\" opacity=\"0.35\"><ellipse cx=\"0\" cy=\"0\" rx=\"11\" ry=\"6.5\" fill=\"#FBBF24\" stroke=\"#3B2E22\" stroke-width=\"1.4\" /></g>\n</svg>\n"}], "music": [{"id": "happy_forest_morning", "display_name": "Happy Forest Morning", "mood": "happy", "duration_seconds": 32.0, "src": "../music/happy_forest_morning.mp3"}, {"id": "curious_adventure", "display_name": "Curious Forest Adventure", "mood": "curious", "duration_seconds": 32.0, "src": "../music/curious_adventure.mp3"}, {"id": "gentle_sadness", "display_name": "Gentle Sadness", "mood": "sad", "duration_seconds": 32.0, "src": "../music/gentle_sadness.mp3"}, {"id": "light_suspense", "display_name": "Light Woodland Suspense", "mood": "suspense", "duration_seconds": 32.0, "src": "../music/light_suspense.mp3"}, {"id": "friendship_happy_ending", "display_name": "Friendship Happy Ending", "mood": "uplifting", "duration_seconds": 32.0, "src": "../music/friendship_happy_ending.mp3"}], "sfx": [{"id": "elephant_footsteps", "display_name": "Elephant Footsteps", "category": "movement", "src": "../sound_effects/elephant_footsteps.mp3"}, {"id": "squirrel_footsteps", "display_name": "Squirrel Footsteps", "category": "movement", "src": "../sound_effects/squirrel_footsteps.mp3"}, {"id": "squirrel_jumping", "display_name": "Squirrel Jumping", "category": "movement", "src": "../sound_effects/squirrel_jumping.mp3"}, {"id": "soft_object_drop", "display_name": "Soft Object Drop", "category": "prop", "src": "../sound_effects/soft_object_drop.mp3"}, {"id": "branch_movement", "display_name": "Branch Movement", "category": "prop", "src": "../sound_effects/branch_movement.mp3"}, {"id": "leaf_rustling", "display_name": "Leaf Rustling", "category": "nature", "src": "../sound_effects/leaf_rustling.mp3"}, {"id": "water_splash", "display_name": "Water Splash", "category": "water", "src": "../sound_effects/water_splash.mp3"}, {"id": "water_pouring", "display_name": "Water Pouring", "category": "water", "src": "../sound_effects/water_pouring.mp3"}, {"id": "flower_restoration_chime", "display_name": "Flower Restoration Chime", "category": "magic", "src": "../sound_effects/flower_restoration_chime.mp3"}, {"id": "magical_discovery_chime", "display_name": "Magical Discovery Chime", "category": "magic", "src": "../sound_effects/magical_discovery_chime.mp3"}, {"id": "gentle_surprise_effect", "display_name": "Gentle Surprise Effect", "category": "emotion", "src": "../sound_effects/gentle_surprise_effect.mp3"}, {"id": "happy_achievement_effect", "display_name": "Happy Achievement Effect", "category": "emotion", "src": "../sound_effects/happy_achievement_effect.mp3"}], "ambience": [{"id": "peaceful_forest", "display_name": "Peaceful Forest Ambience", "duration_seconds": 16.0, "src": "../audio/ambience/peaceful_forest.mp3"}, {"id": "flowing_river", "display_name": "Flowing River Ambience", "duration_seconds": 16.0, "src": "../audio/ambience/flowing_river.mp3"}, {"id": "gentle_wind_leaves", "display_name": "Gentle Wind and Leaves", "duration_seconds": 16.0, "src": "../audio/ambience/gentle_wind_leaves.mp3"}, {"id": "forest_garden_ambience", "display_name": "Forest Garden Ambience", "duration_seconds": 16.0, "src": "../audio/ambience/forest_garden_ambience.mp3"}]};
+
+let propAnimTimer = null;
+
+function initStudio() {
+  const bgSel = document.getElementById('bgSelect');
+  STUDIO_DATA.backgrounds.forEach(b => {
+    bgSel.add(new Option(b.background_id, b.background_id));
+  });
+
+  const propSel = document.getElementById('propSelect');
+  STUDIO_DATA.props.forEach(p => {
+    propSel.add(new Option(p.display_name, p.prop_id));
+  });
+
+  const envSel = document.getElementById('envSelect');
+  STUDIO_DATA.env_assets.forEach(e => {
+    envSel.add(new Option(e.display_name, e.asset_id));
+  });
+
+  const musSel = document.getElementById('musicSelect');
+  STUDIO_DATA.music.forEach(m => musSel.add(new Option(m.display_name + ' (' + m.mood + ')', m.id)));
+
+  const ambSel = document.getElementById('ambienceSelect');
+  STUDIO_DATA.ambience.forEach(a => ambSel.add(new Option(a.display_name, a.id)));
+
+  const sfxSel = document.getElementById('sfxSelect');
+  STUDIO_DATA.sfx.forEach(s => sfxSel.add(new Option(s.display_name + ' (' + s.category + ')', s.id)));
+
+  onPropChange();
+  updateStage();
+  renderActiveEnv();
+  ['music', 'ambience', 'sfx'].forEach(ch => {
+    loadSelectedAudio(ch);
+    setVol(ch);
+  });
+  wireAuditionStatus();
+}
+
+function wireAuditionStatus() {
+  document.querySelectorAll('audio.track-audio').forEach(el => {
+    const stId = el.id.replace('aud_', 'st_');
+    const stEl = document.getElementById(stId);
+    const updateMeta = () => {
+      if (stEl) {
+        stEl.className = 'audio-status';
+        stEl.textContent = isFinite(el.duration) && el.duration > 0
+          ? 'Ready (' + el.duration.toFixed(2) + 's)'
+          : 'Metadata loaded';
+      }
+    };
+    el.addEventListener('loadedmetadata', updateMeta);
+    el.addEventListener('canplay', updateMeta);
+    el.addEventListener('error', () => {
+      if (stEl) {
+        stEl.className = 'audio-status error';
+        stEl.textContent = 'Audio failed to load (error code ' + (el.error ? el.error.code : '?') + ')';
+      }
+    });
+    if (el.readyState >= 1) updateMeta();
+  });
+}
+
+function updateStage() {
+  const bgId = document.getElementById('bgSelect').value;
+  const bgObj = STUDIO_DATA.backgrounds.find(b => b.background_id === bgId);
+  if (bgObj) document.getElementById('stageBgImg').src = bgObj.rel_path;
+
+  const chId = document.getElementById('charSelect').value;
+  const wrap = document.getElementById('stageCharWrap');
+  if (chId === 'none') {
+    wrap.innerHTML = '';
+  } else {
+    const ch = STUDIO_DATA.characters[chId];
+    wrap.style.width = chId === 'gajju_elephant' ? '33%' : '20%';
+    wrap.style.left = chId === 'gajju_elephant' ? '14%' : '24%';
+    wrap.innerHTML = '<img src="' + ch.svg_url + '" alt="' + ch.display_name + '" />';
+  }
+}
+
+function onPropChange() {
+  const pid = document.getElementById('propSelect').value;
+  const p = STUDIO_DATA.props.find(x => x.prop_id === pid);
+  const stSel = document.getElementById('propStateSelect');
+  stSel.innerHTML = '';
+  p.states.forEach(s => stSel.add(new Option(s, s)));
+  stSel.value = p.default_state;
+  renderActiveProp();
+  positionProp();
+}
+
+function renderActiveProp() {
+  const pid = document.getElementById('propSelect').value;
+  const st = document.getElementById('propStateSelect').value;
+  const p = STUDIO_DATA.props.find(x => x.prop_id === pid);
+  document.getElementById('stagePropWrap').innerHTML = p.state_svgs[st] || '';
+}
+
+function positionProp(dx=0, dy=0, rot=0, scaleMul=1) {
+  const x = parseFloat(document.getElementById('propXSlider').value);
+  const y = parseFloat(document.getElementById('propYSlider').value);
+  const sc = parseFloat(document.getElementById('propScaleSlider').value);
+  document.getElementById('propXVal').textContent = x + '%';
+  document.getElementById('propYVal').textContent = y + '%';
+  document.getElementById('propScaleVal').textContent = sc.toFixed(2) + 'x';
+  const wrap = document.getElementById('stagePropWrap');
+  wrap.style.left = x + '%';
+  wrap.style.top = y + '%';
+  wrap.style.transform = 'translate(-50%, -50%) translate(' + dx + 'px, ' + dy + 'px) scale(' + (sc * scaleMul) + ') rotate(' + rot + 'deg)';
+}
+
+function attachToCharacter() {
+  const ch = document.getElementById('charSelect').value;
+  if (ch === 'gajju_elephant') {
+    document.getElementById('propXSlider').value = 43;
+    document.getElementById('propYSlider').value = 60;
+    document.getElementById('propScaleSlider').value = 0.85;
+  } else if (ch === 'chikki_squirrel') {
+    document.getElementById('propXSlider').value = 38;
+    document.getElementById('propYSlider').value = 72;
+    document.getElementById('propScaleSlider').value = 0.6;
+  }
+  positionProp();
+}
+
+function placeOnGround() {
+  document.getElementById('propXSlider').value = 60;
+  document.getElementById('propYSlider').value = 79;
+  document.getElementById('propScaleSlider').value = 1.0;
+  positionProp();
+}
+
+function runPropAnim(mode) {
+  if (propAnimTimer) clearInterval(propAnimTimer);
+  let step = 0;
+  if (mode === 'water') {
+    document.getElementById('propSelect').value = 'watering_pot';
+    onPropChange();
+    document.getElementById('propStateSelect').value = 'pouring_water';
+    renderActiveProp();
+  } else if (mode === 'restore') {
+    document.getElementById('propSelect').value = 'colorful_flower_plant';
+    onPropChange();
+    document.getElementById('propStateSelect').value = 'restored';
+    renderActiveProp();
+  }
+  propAnimTimer = setInterval(() => {
+    step += 0.12;
+    if (step > Math.PI * 2) {
+      clearInterval(propAnimTimer);
+      positionProp(0, 0, 0, 1);
+      return;
+    }
+    if (mode === 'pickup') positionProp(0, -Math.sin(step * 0.5) * 32, -8 * Math.sin(step * 0.5), 1);
+    else if (mode === 'water') positionProp(0, Math.sin(step) * 5, 10 * Math.sin(step * 0.5), 1);
+    else if (mode === 'restore') positionProp(0, 0, 0, 1 + 0.08 * Math.sin(step));
+    else positionProp(0, Math.sin(step) * 8, Math.cos(step) * 3, 1);
+  }, 40);
+}
+
+function renderActiveEnv() {
+  const eid = document.getElementById('envSelect').value;
+  const visible = document.getElementById('envVisible').checked;
+  const intensity = parseFloat(document.getElementById('envIntSlider').value);
+  document.getElementById('envIntVal').textContent = intensity.toFixed(2);
+  const wrap = document.getElementById('stageEnvWrap');
+  const item = STUDIO_DATA.env_assets.find(e => e.asset_id === eid);
+  wrap.style.display = visible ? 'block' : 'none';
+  wrap.style.opacity = intensity;
+  wrap.innerHTML = item ? item.svg : '';
+}
+
+function loadSelectedAudio(channel) {
+  const selId = document.getElementById(channel + 'Select').value;
+  const list = STUDIO_DATA[channel];
+  const item = list.find(x => x.id === selId);
+  const player = document.getElementById('player_' + channel);
+  const st = document.getElementById('status_' + channel);
+  if (!item || !player) return;
+  player.innerHTML = '<source src="' + item.src + '" type="audio/mpeg" />';
+  player.load();
+  st.className = 'audio-status';
+  st.textContent = 'Loaded source: ' + item.src;
+  player.onloadedmetadata = () => {
+    st.className = 'audio-status';
+    st.textContent = item.display_name + ' ready (' + player.duration.toFixed(2) + 's)';
+  };
+  player.onerror = () => {
+    st.className = 'audio-status error';
+    st.textContent = 'Error loading ' + item.src;
+  };
+}
+
+function playChannel(channel) {
+  const player = document.getElementById('player_' + channel);
+  player.play().catch(err => {
+    const st = document.getElementById('status_' + channel);
+    st.className = 'audio-status error';
+    st.textContent = 'Playback error: ' + err.message;
+  });
+}
+
+function pauseChannel(channel) {
+  document.getElementById('player_' + channel).pause();
+}
+
+function restartChannel(channel) {
+  const player = document.getElementById('player_' + channel);
+  player.currentTime = 0;
+  playChannel(channel);
+}
+
+function toggleLoop(channel) {
+  const player = document.getElementById('player_' + channel);
+  player.loop = document.getElementById('loop_' + channel).checked;
+}
+
+function setVol(channel) {
+  const player = document.getElementById('player_' + channel);
+  player.volume = parseFloat(document.getElementById('vol_' + channel).value);
+}
+
+window.addEventListener('DOMContentLoaded', initStudio);
+</script>
+</body>
+</html>

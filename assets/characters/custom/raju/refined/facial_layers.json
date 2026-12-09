@@ -1,0 +1,172 @@
+{
+  "head_base_clean": "assets/characters/custom/raju/refined/parts/head.png",
+  "head_skin_reconstructed": true,
+  "layers": {
+    "eyebrows": {
+      "file": "assets/characters/custom/raju/refined/expressions/eyebrows.png",
+      "offset_in_refined": [
+        113,
+        49,
+        188,
+        62
+      ],
+      "dimensions": {
+        "width": 75,
+        "height": 13
+      }
+    },
+    "right_eye": {
+      "file": "assets/characters/custom/raju/refined/expressions/right_eye.png",
+      "offset_in_refined": [
+        123,
+        60,
+        142,
+        73
+      ],
+      "dimensions": {
+        "width": 19,
+        "height": 13
+      },
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_eye": {
+      "file": "assets/characters/custom/raju/refined/expressions/left_eye.png",
+      "offset_in_refined": [
+        158,
+        61,
+        177,
+        73
+      ],
+      "dimensions": {
+        "width": 19,
+        "height": 12
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "mouth_neutral": {
+      "file": "assets/characters/custom/raju/refined/expressions/mouth_neutral.png",
+      "offset_in_refined": [
+        126,
+        92,
+        175,
+        108
+      ],
+      "dimensions": {
+        "width": 49,
+        "height": 16
+      }
+    },
+    "mouth_closed": {
+      "file": "assets/characters/custom/raju/refined/expressions/mouth_closed.png",
+      "offset_in_refined": [
+        125,
+        90,
+        176,
+        106
+      ],
+      "dimensions": {
+        "width": 51,
+        "height": 16
+      },
+      "generated_viseme": true
+    },
+    "mouth_open": {
+      "file": "assets/characters/custom/raju/refined/expressions/mouth_open.png",
+      "offset_in_refined": [
+        125,
+        90,
+        176,
+        106
+      ],
+      "dimensions": {
+        "width": 51,
+        "height": 16
+      },
+      "generated_viseme": true
+    },
+    "mouth_wide": {
+      "file": "assets/characters/custom/raju/refined/expressions/mouth_wide.png",
+      "offset_in_refined": [
+        125,
+        90,
+        176,
+        106
+      ],
+      "dimensions": {
+        "width": 51,
+        "height": 16
+      },
+      "generated_viseme": true
+    },
+    "mouth_rounded": {
+      "file": "assets/characters/custom/raju/refined/expressions/mouth_rounded.png",
+      "offset_in_refined": [
+        125,
+        90,
+        176,
+        106
+      ],
+      "dimensions": {
+        "width": 51,
+        "height": 16
+      },
+      "generated_viseme": true
+    },
+    "mouth_narrow": {
+      "file": "assets/characters/custom/raju/refined/expressions/mouth_narrow.png",
+      "offset_in_refined": [
+        125,
+        90,
+        176,
+        106
+      ],
+      "dimensions": {
+        "width": 51,
+        "height": 16
+      },
+      "generated_viseme": true
+    },
+    "right_eye_closed": {
+      "file": "assets/characters/custom/raju/refined/expressions/right_eye_closed.png",
+      "offset_in_refined": [
+        123,
+        60,
+        142,
+        73
+      ],
+      "dimensions": {
+        "width": 19,
+        "height": 13
+      },
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "generated_blink_sprite": true
+    },
+    "left_eye_closed": {
+      "file": "assets/characters/custom/raju/refined/expressions/left_eye_closed.png",
+      "offset_in_refined": [
+        158,
+        61,
+        177,
+        73
+      ],
+      "dimensions": {
+        "width": 19,
+        "height": 12
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "generated_blink_sprite": true
+    }
+  },
+  "previews": {
+    "blinking": "assets/characters/custom/raju/previews/raju_blinking_preview.png",
+    "talking": "assets/characters/custom/raju/previews/raju_talking_preview.png"
+  },
+  "limitations": [
+    "Neutral eyes, eyebrows, and neutral mouth are extracted from Raju's original pixels and skin-reconstructed underneath.",
+    "Viseme mouths (closed, open, wide, rounded, narrow) and closed-blink eyelids are synthetic cartoon sprites matched to Raju's stroke weight and palette."
+  ]
+}

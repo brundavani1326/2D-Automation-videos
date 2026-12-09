@@ -1,0 +1,288 @@
+{
+  "character_id": "anjali",
+  "generated_at": "2026-12-04T10:58:20+00:00",
+  "valid": true,
+  "errors": [],
+  "warnings": [],
+  "articulation_capabilities": {
+    "elbow_left_independent": false,
+    "elbow_right_independent": false,
+    "knee_left_independent": false,
+    "knee_right_independent": false
+  },
+  "joints": {
+    "neck": {
+      "joint_id": "neck",
+      "x": 403.0,
+      "y": 295.0,
+      "parent_part": "torso",
+      "child_part": "head",
+      "supported": true,
+      "disabled_reason": null,
+      "rotation_limits": {
+        "min_deg": -15,
+        "max_deg": 15
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "left_shoulder": {
+      "joint_id": "left_shoulder",
+      "x": 306.0,
+      "y": 382.0,
+      "parent_part": "torso",
+      "child_part": "left_arm",
+      "supported": true,
+      "disabled_reason": null,
+      "rotation_limits": {
+        "min_deg": -35,
+        "max_deg": 155
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "right_shoulder": {
+      "joint_id": "right_shoulder",
+      "x": 500.0,
+      "y": 382.0,
+      "parent_part": "torso",
+      "child_part": "right_arm",
+      "supported": true,
+      "disabled_reason": null,
+      "rotation_limits": {
+        "min_deg": -155,
+        "max_deg": 35
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "left_elbow": {
+      "joint_id": "left_elbow",
+      "x": 208.0,
+      "y": 465.0,
+      "parent_part": "left_arm",
+      "child_part": "left_arm",
+      "supported": false,
+      "disabled_reason": "Single-segment limb detected: independent left_elbow articulation disabled.",
+      "rotation_limits": {
+        "min_deg": -90.0,
+        "max_deg": 90.0
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "right_elbow": {
+      "joint_id": "right_elbow",
+      "x": 598.0,
+      "y": 465.0,
+      "parent_part": "right_arm",
+      "child_part": "right_arm",
+      "supported": false,
+      "disabled_reason": "Single-segment limb detected: independent right_elbow articulation disabled.",
+      "rotation_limits": {
+        "min_deg": -90.0,
+        "max_deg": 90.0
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "left_wrist": {
+      "joint_id": "left_wrist",
+      "x": 111.0,
+      "y": 549.0,
+      "parent_part": "left_arm",
+      "child_part": "left_hand",
+      "supported": true,
+      "disabled_reason": null,
+      "rotation_limits": {
+        "min_deg": -35,
+        "max_deg": 35
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "right_wrist": {
+      "joint_id": "right_wrist",
+      "x": 693.0,
+      "y": 548.0,
+      "parent_part": "right_arm",
+      "child_part": "right_hand",
+      "supported": true,
+      "disabled_reason": null,
+      "rotation_limits": {
+        "min_deg": -35,
+        "max_deg": 35
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "left_hip": {
+      "joint_id": "left_hip",
+      "x": 345.0,
+      "y": 640.0,
+      "parent_part": "torso",
+      "child_part": "left_leg",
+      "supported": true,
+      "disabled_reason": null,
+      "rotation_limits": {
+        "min_deg": -45,
+        "max_deg": 70
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "right_hip": {
+      "joint_id": "right_hip",
+      "x": 461.0,
+      "y": 640.0,
+      "parent_part": "torso",
+      "child_part": "right_leg",
+      "supported": true,
+      "disabled_reason": null,
+      "rotation_limits": {
+        "min_deg": -70,
+        "max_deg": 45
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "left_knee": {
+      "joint_id": "left_knee",
+      "x": 320.0,
+      "y": 827.0,
+      "parent_part": "left_leg",
+      "child_part": "left_leg",
+      "supported": false,
+      "disabled_reason": "Single-segment limb detected: independent left_knee articulation disabled.",
+      "rotation_limits": {
+        "min_deg": -75.0,
+        "max_deg": 75.0
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "right_knee": {
+      "joint_id": "right_knee",
+      "x": 486.0,
+      "y": 827.0,
+      "parent_part": "right_leg",
+      "child_part": "right_leg",
+      "supported": false,
+      "disabled_reason": "Single-segment limb detected: independent right_knee articulation disabled.",
+      "rotation_limits": {
+        "min_deg": -75.0,
+        "max_deg": 75.0
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "left_ankle": {
+      "joint_id": "left_ankle",
+      "x": 298.0,
+      "y": 1017.0,
+      "parent_part": "left_leg",
+      "child_part": "left_shoe",
+      "supported": true,
+      "disabled_reason": null,
+      "rotation_limits": {
+        "min_deg": -25,
+        "max_deg": 25
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "right_ankle": {
+      "joint_id": "right_ankle",
+      "x": 508.0,
+      "y": 1017.0,
+      "parent_part": "right_leg",
+      "child_part": "right_shoe",
+      "supported": true,
+      "disabled_reason": null,
+      "rotation_limits": {
+        "min_deg": -25,
+        "max_deg": 25
+      },
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    },
+    "ground": {
+      "joint_id": "ground",
+      "x": 403.0,
+      "y": 1096.0,
+      "parent_part": null,
+      "child_part": null,
+      "supported": true,
+      "disabled_reason": null,
+      "rotation_limits": null,
+      "coordinate_status": "estimated",
+      "overlap_cap": null
+    }
+  },
+  "group_rotation_limits": {
+    "head": {
+      "min_deg": -15.0,
+      "max_deg": 15.0
+    },
+    "left_arm": {
+      "min_deg": -35.0,
+      "max_deg": 155.0
+    },
+    "right_arm": {
+      "min_deg": -155.0,
+      "max_deg": 35.0
+    },
+    "left_hand": {
+      "min_deg": -35.0,
+      "max_deg": 35.0
+    },
+    "right_hand": {
+      "min_deg": -35.0,
+      "max_deg": 35.0
+    },
+    "left_leg": {
+      "min_deg": -45.0,
+      "max_deg": 70.0
+    },
+    "right_leg": {
+      "min_deg": -70.0,
+      "max_deg": 45.0
+    },
+    "left_shoe": {
+      "min_deg": -25.0,
+      "max_deg": 25.0
+    },
+    "right_shoe": {
+      "min_deg": -25.0,
+      "max_deg": 25.0
+    }
+  },
+  "parent_child_relationships": {
+    "anjali_body": [
+      "neck",
+      "left_leg",
+      "right_leg",
+      "left_arm",
+      "right_arm",
+      "torso",
+      "head"
+    ],
+    "left_leg": [
+      "left_shoe"
+    ],
+    "right_leg": [
+      "right_shoe"
+    ],
+    "left_arm": [
+      "left_hand"
+    ],
+    "right_arm": [
+      "right_hand"
+    ],
+    "head": [
+      "ponytail",
+      "hair"
+    ]
+  },
+  "seam_preview_path": "assets/characters/custom/anjali/previews/joint_seams_preview.png"
+}

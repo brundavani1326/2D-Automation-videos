@@ -1,0 +1,77 @@
+{
+  "prop_id": "golden_seed",
+  "display_name": "Golden Seed",
+  "category": "magical_item",
+  "width": 180,
+  "height": 180,
+  "ground_anchor": {
+    "x": 90,
+    "y": 150
+  },
+  "hold_anchor": {
+    "x": 90,
+    "y": 90
+  },
+  "default_state": "normal",
+  "states": [
+    "normal",
+    "glowing",
+    "planted"
+  ],
+  "supported_interactions": [
+    "pick_up",
+    "carry",
+    "drop",
+    "place",
+    "plant",
+    "glow",
+    "reveal"
+  ],
+  "is_animated": true,
+  "recommended_depth": "foreground",
+  "tags": [
+    "magic",
+    "seed",
+    "discovery",
+    "planting",
+    "panchatantra"
+  ],
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "asset_path": "assets/themes/panchatantra/props/golden_seed/prop.svg",
+  "state_files": {
+    "normal": "assets/themes/panchatantra/props/golden_seed/normal.svg",
+    "glowing": "assets/themes/panchatantra/props/golden_seed/glowing.svg",
+    "planted": "assets/themes/panchatantra/props/golden_seed/planted.svg"
+  },
+  "preview_path": "assets/themes/panchatantra/props/golden_seed/preview.png",
+  "attachment_points": {
+    "gajju_trunk": {
+      "character_id": "gajju_elephant",
+      "joint": "trunk_tip",
+      "local_anchor": {
+        "x": 90,
+        "y": 90
+      },
+      "recommended_scale": 0.88
+    },
+    "chikki_paw": {
+      "character_id": "chikki_squirrel",
+      "joint": "right_paw",
+      "local_anchor": {
+        "x": 90,
+        "y": 90
+      },
+      "recommended_scale": 0.56
+    },
+    "ground_front": {
+      "local_anchor": {
+        "x": 90,
+        "y": 150
+      },
+      "recommended_scale": 1.0
+    }
+  },
+  "source_attribution": "StoryToon Phase 2C Procedural Storybook SVG",
+  "licensing_info": "Project Original Asset - Internal StoryToon License",
+  "approval_status": "pending_review"
+}

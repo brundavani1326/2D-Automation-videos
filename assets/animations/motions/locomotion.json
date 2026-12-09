@@ -1,0 +1,16 @@
+{
+  "walking": {
+    "period": 1.2,
+    "arm_angle": 18,
+    "leg_angle": 22,
+    "bounce": 3,
+    "speed": 55
+  },
+  "running": {
+    "period": 0.65,
+    "arm_angle": 32,
+    "leg_angle": 38,
+    "bounce": 9,
+    "speed": 110
+  }
+}

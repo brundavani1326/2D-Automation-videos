@@ -1,0 +1,107 @@
+{
+  "character_id": "anjali",
+  "display_name": "Anjali",
+  "character_name": "Anjali",
+  "description": "2D cartoon Indian girl in symmetrical neutral A-pose (black ponytail, yellow T-shirt, purple trousers, blue shoes)",
+  "original_file": {
+    "filename": "anjali_2d_character_apose_final_1796381251833.jpg",
+    "path": "assets/characters/custom/anjali/original/anjali_2d_character_apose_final_1796381251833.jpg",
+    "format": "JPEG",
+    "mode": "RGB",
+    "size_bytes": 327268,
+    "dimensions": {
+      "width": 896,
+      "height": 1200
+    }
+  },
+  "original_checksum_sha256": "e96cd95cc51f94901c6a0e5b897b9425537c13af23d20c663c976d0f68739526",
+  "normalized_image": {
+    "path": "assets/characters/custom/anjali/processed/normalized_source.png",
+    "mode": "RGB",
+    "dimensions": {
+      "width": 896,
+      "height": 1200
+    }
+  },
+  "dimensions": {
+    "width": 896,
+    "height": 1200
+  },
+  "created_at": "2026-12-04T16:18:24",
+  "source_attribution": "Generated via StoryToon image-generator for 2D puppet rigging",
+  "licensing_status": "project_generated",
+  "voice_preferences": {
+    "en": null,
+    "te": null
+  },
+  "lifecycle_status": "analyzed",
+  "preparation_status": "imported",
+  "segmentation_status": "pending_review",
+  "rigging_status": "not_ready",
+  "validation_status": "source_validated",
+  "registration_status": "unregistered",
+  "production_registered": false,
+  "processed": {
+    "transparent_png": "assets/characters/custom/anjali/processed/character_transparent.png",
+    "cropped_png": "assets/characters/custom/anjali/processed/character_cropped.png",
+    "cropped_dimensions": {
+      "width": 806,
+      "height": 1100
+    },
+    "crop_bbox": [
+      45,
+      76,
+      851,
+      1176
+    ]
+  },
+  "background_removal": {
+    "completed_at": "2026-12-04T10:54:54+00:00",
+    "used_existing_alpha": false,
+    "method_used": "border_flood_solid_bg_fallback",
+    "rembg_error": "Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from C:\\Users\\SAI TEJA\\.rembg\\models\\u2net\\u2net.onnx failed:system error number 13",
+    "model_name": null,
+    "transparent_sha256": "fffa3043dc2c7c0fa26d932261f361311044ce2d8494eec6a0663d28ac8b491e",
+    "cropped_sha256": "40cc20f8bafbb136604bb39f698342a0fe8a1825ccdbb7bde916786f771694a4",
+    "cropped_metrics": {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "pixel_counts": {
+        "total": 886600,
+        "opaque_solid": 260801,
+        "semi_transparent_halo": 1051,
+        "fully_transparent": 624748
+      },
+      "pixel_percentages": {
+        "opaque_solid": 29.42,
+        "semi_transparent_halo": 0.12,
+        "fully_transparent": 70.47
+      }
+    }
+  },
+  "updated_at": "2026-12-04T10:58:20+00:00",
+  "analysis": {
+    "report_path": "assets/characters/custom/anjali/previews/character_analysis.json",
+    "coordinate_grid": "assets/characters/custom/anjali/previews/coordinate_grid.png",
+    "transparency_preview": "assets/characters/custom/anjali/previews/transparency_preview.png",
+    "cropped_dimensions": {
+      "width": 806,
+      "height": 1100
+    },
+    "solid_core_dimensions": {
+      "width": 805,
+      "height": 1099
+    },
+    "suitability": {
+      "suitable_for_manual_rigging": true,
+      "quality_tier": "ready_for_manual_segmentation",
+      "edge_clipped": false,
+      "warnings": [],
+      "rigging_readiness_note": "Analysis measures image geometry and alpha cleanliness only. Body-part segmentation and joint placement require character-specific rigging."
+    },
+    "analyzed_at": "2026-12-04T10:54:55+00:00"
+  },
+  "extracted_parts_count": 13,
+  "missing_required_parts": [],
+  "extracted_parts_path": "assets/characters/custom/anjali/metadata/extracted_parts.json"
+}

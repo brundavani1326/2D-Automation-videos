@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="400" viewBox="0 0 240 200">
+<ellipse cx="120" cy="174" rx="61" ry="9"
+ fill="#64748B" opacity=".15"/>
+
+<rect x="108" y="16" width="24" height="27"
+ rx="7" fill="#BC9143"
+ stroke="#805C22" stroke-width="4"/>
+
+<circle cx="120" cy="100" r="69"
+ fill="#D9AD52" stroke="#805C22" stroke-width="5"/>
+
+<circle cx="120" cy="100" r="56"
+ fill="#FFF7DD" stroke="#A87E38" stroke-width="3"/>
+
+<g font-family="Arial" font-size="12"
+ font-weight="bold" fill="#68573C" text-anchor="middle">
+
+ <text x="120" y="67">N</text>
+ <text x="120" y="143">S</text>
+ <text x="79" y="105">W</text>
+ <text x="161" y="105">E</text>
+
+</g>
+
+<g id="needle" transform="rotate(30 120 100)">
+
+ <path d="M120 64 L132 100 L120 106 L108 100 Z"
+ fill="#D54843"/>
+
+ <path d="M120 136 L108 100 L120 94 L132 100 Z"
+ fill="#497CA8"/>
+
+</g>
+
+<circle cx="120" cy="100" r="5" fill="#805C22"/>
+</svg>

@@ -1,0 +1,119 @@
+{
+  "title": "The Lost Compass Mystery",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "background_id": "sunny_park",
+      "characters": [
+        {
+          "character_id": "leo",
+          "name": "Leo",
+          "position": "left",
+          "emotion": "excited",
+          "action": "pointing"
+        },
+        {
+          "character_id": "maya",
+          "name": "Maya",
+          "position": "center",
+          "emotion": "curious",
+          "action": "walking"
+        },
+        {
+          "character_id": "pip",
+          "name": "Pip",
+          "position": "right",
+          "emotion": "happy",
+          "action": "waving"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker_id": "maya",
+          "speaker_name": "Maya",
+          "line": "Where did this compass come from, Leo?"
+        },
+        {
+          "speaker_id": "pip",
+          "speaker_name": "Pip",
+          "line": "Follow me! It points toward the old pine trees!"
+        }
+      ]
+    },
+    {
+      "scene_number": 2,
+      "background_id": "forest_clearing",
+      "characters": [
+        {
+          "character_id": "leo",
+          "name": "Leo",
+          "position": "left",
+          "emotion": "surprised",
+          "action": "standing"
+        },
+        {
+          "character_id": "maya",
+          "name": "Maya",
+          "position": "center",
+          "emotion": "scared",
+          "action": "pointing"
+        },
+        {
+          "character_id": "pip",
+          "name": "Pip",
+          "position": "right",
+          "emotion": "curious",
+          "action": "standing"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker_id": "maya",
+          "speaker_name": "Maya",
+          "line": "Look at the symbol on that gear. That belongs to Professor Oakley!"
+        }
+      ]
+    },
+    {
+      "scene_number": 3,
+      "background_id": "science_lab",
+      "characters": [
+        {
+          "character_id": "professor_oakley",
+          "name": "Professor Oakley",
+          "position": "left",
+          "emotion": "happy",
+          "action": "talking"
+        },
+        {
+          "character_id": "leo",
+          "name": "Leo",
+          "position": "center",
+          "emotion": "happy",
+          "action": "standing"
+        },
+        {
+          "character_id": "maya",
+          "name": "Maya",
+          "position": "center",
+          "emotion": "happy",
+          "action": "standing"
+        },
+        {
+          "character_id": "pip",
+          "name": "Pip",
+          "position": "right",
+          "emotion": "excited",
+          "action": "jumping"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker_id": "professor_oakley",
+          "speaker_name": "Professor Oakley",
+          "line": "Thank you, friends! My weather-tracker prototype wandered off this morning."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#70C3EA"/><stop offset="65%" stop-color="#C2EDFA"/><stop offset="100%" stop-color="#EEF8D8"/>
+    </linearGradient>
+    <radialGradient id="sunHaloGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDE7" stop-opacity="0.88"/><stop offset="100%" stop-color="#D9F99D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cliffGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B7278"/><stop offset="100%" stop-color="#4B5259"/>
+    </linearGradient>
+    <linearGradient id="fallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E0FBFF"/><stop offset="45%" stop-color="#84E3F2"/><stop offset="100%" stop-color="#D4FCFF"/>
+    </linearGradient>
+    <linearGradient id="poolGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2FA5B8"/><stop offset="100%" stop-color="#1E7B8F"/>
+    </linearGradient>
+  </defs>
+  <g id="camera_rig">
+    <g id="sky">
+      <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+      <rect id="sky_tint_overlay" width="1920" height="1080" fill="#FFF1C9" opacity="0.10"/>
+    </g>
+    <g id="clouds">
+      <g opacity="0.86" fill="#FFFFFF">
+        <path d="M 165 186 Q 155 152 195 148 Q 225 108 282 122 Q 332 95 385 128 Q 438 128 446 172 Q 445 194 410 194 L 195 194 Q 168 194 165 186 Z"/>
+        <path d="M 770 138 Q 765 108 802 106 Q 832 72 888 86 Q 938 62 988 92 Q 1032 96 1040 132 Q 1038 148 1005 148 L 800 148 Q 772 148 770 138 Z"/>
+        <path d="M 1395 178 Q 1388 144 1428 140 Q 1465 98 1525 116 Q 1575 90 1630 124 Q 1675 128 1682 168 Q 1680 186 1645 186 L 1428 186 Q 1398 186 1395 178 Z"/>
+      </g>
+    </g>
+    <g id="distant_landscape">
+      <path d="M 0 560 Q 420 500 890 545 L 1380 545 L 1920 480 L 1920 820 L 0 820 Z" fill="#6AA887"/>
+    </g>
+    <g id="distant_trees">
+      <path d="M 0 605 Q 320 545 640 595 Q 920 555 1240 600 L 1240 820 L 0 820 Z" fill="#438455"/>
+    </g>
+    <g id="middle_ground">
+      <!-- Sculpted mossy basalt cascade cliff on right side leaving wide dry forest terrace on left-center -->
+      <path d="M 1165 855 L 1218 465 Q 1275 405 1395 402 Q 1525 365 1695 375 Q 1825 360 1920 390 L 1920 885 L 1165 885 Z" fill="url(#cliffGrad)" stroke="#2B2118" stroke-width="2.5"/>
+      <path d="M 1240 565 L 1345 552 M 1620 595 L 1785 578 M 1650 690 L 1850 675" stroke="#3F454A" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+      <path d="M 1212 455 Q 1345 385 1515 405 Q 1705 360 1920 392 L 1920 452 Q 1695 424 1495 458 Q 1335 432 1208 485 Z" fill="#448B47" stroke="#2B2118" stroke-width="2.2"/>
+    </g>
+    <g id="water">
+      <!-- Plunge pool cleanly separated on right bank (zero white seam gaps) -->
+      <path d="M 1110 825 Q 1520 795 1920 820 L 1920 965 Q 1480 975 1135 920 Q 1075 868 1110 825 Z" fill="url(#poolGrad)" stroke="#1B5D6E" stroke-width="2.2"/>
+      <g id="waterfall_cascade">
+        <path d="M 1365 415 Q 1465 408 1565 415 L 1605 842 Q 1465 865 1330 842 Z" fill="url(#fallGrad)" opacity="0.92"/>
+        <path d="M 1405 422 L 1388 835 M 1465 418 L 1465 842 M 1525 422 L 1545 835" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.72"/>
+        <ellipse cx="1465" cy="848" rx="195" ry="38" fill="#E8FCFF" opacity="0.78"/>
+        <ellipse cx="1395" cy="856" rx="95" ry="22" fill="#FFFFFF" opacity="0.62"/>
+        <ellipse cx="1540" cy="856" rx="95" ry="22" fill="#FFFFFF" opacity="0.62"/>
+      </g>
+    </g>
+    <g id="ground">
+      <!-- Wide dry green terrace safe across left and center foreground -->
+      <path d="M 0 770 L 1180 798 Q 1120 875 1190 935 L 1920 942 L 1920 1080 L 0 1080 Z" fill="#59A33D" stroke="#2B2118" stroke-width="1.8"/>
+      <ellipse cx="660" cy="928" rx="495" ry="56" fill="#C7C87D" opacity="0.40"/>
+    </g>
+    <g id="trees">
+      <path d="M 75 855 Q 108 525 98 255 L 182 255 Q 174 525 215 855 Z" fill="#6F4322" stroke="#2B2118" stroke-width="2.6"/>
+      <g><g fill="#266439" stroke="#2B2118" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="145" cy="237" rx="198" ry="81"/><ellipse cx="62" cy="219" rx="115" ry="72"/><ellipse cx="228" cy="223" rx="111" ry="69"/><ellipse cx="145" cy="188" rx="135" ry="65"/></g><g stroke="none"><ellipse cx="74" cy="211" rx="103" ry="63" fill="#38874B"/><ellipse cx="212" cy="215" rx="99" ry="58" fill="#38874B"/><ellipse cx="145" cy="190" rx="119" ry="54" fill="#38874B"/><ellipse cx="125" cy="175" rx="91" ry="36" fill="#64B85F" opacity="0.78"/></g></g>
+    </g>
+    <g id="bushes">
+      <ellipse cx="1160" cy="918" rx="58" ry="26" fill="#7D858C" stroke="#2B2118" stroke-width="2.2"/>
+      <ellipse cx="1235" cy="935" rx="46" ry="22" fill="#8E969C" stroke="#2B2118" stroke-width="2.2"/>
+    </g>
+    <g id="flowers"></g>
+    <g id="lighting">
+      <circle cx="640" cy="185" r="310" fill="url(#sunHaloGrad)" opacity="0.68"/>
+      <g opacity="0.16" fill="#FFF5CC">
+        <polygon points="500,0 670,0 950,900 570,900"/>
+        <polygon points="710,0 850,0 1250,880 970,880"/>
+      </g>
+      <rect id="lighting_ambient_overlay" x="0" y="0" width="1920" height="1080" fill="#FFEBC2" opacity="0.05"/>
+    </g>
+    <g id="foreground">
+      <g stroke="#2B2118" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M -20 1085 Q 55 940 165 995 Q 115 1045 140 1085 Z" fill="#1F4F2E"/>
+        <path d="M 35 1085 Q 110 970 215 1025 Q 160 1060 175 1085 Z" fill="#2E6D41"/>
+        <path d="M 1940 1085 Q 1865 940 1755 995 Q 1805 1045 1780 1085 Z" fill="#1F4F2E"/>
+        <path d="M 1885 1085 Q 1810 970 1705 1025 Q 1760 1060 1745 1085 Z" fill="#2E6D41"/>
+      </g>
+    </g>
+  </g>
+</svg>

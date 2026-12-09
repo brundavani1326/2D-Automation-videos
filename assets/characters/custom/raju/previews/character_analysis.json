@@ -1,0 +1,133 @@
+{
+  "character_id": "raju",
+  "character_name": "Raju",
+  "source_image": {
+    "path": "assets/characters/custom/raju/original/raju.png.png",
+    "format": "PNG",
+    "mode": "RGB",
+    "dimensions": {
+      "width": 1280,
+      "height": 720
+    },
+    "aspect_ratio": 1.7778
+  },
+  "transparent_image": {
+    "path": "assets/characters/custom/raju/processed/raju_transparent.png",
+    "mode": "RGBA",
+    "dimensions": {
+      "width": 1280,
+      "height": 720
+    },
+    "metrics": {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_nonzero_bbox": [
+        475,
+        33,
+        797,
+        689
+      ],
+      "solid_core_threshold": 180,
+      "solid_core_bbox": [
+        488,
+        40,
+        783,
+        682
+      ],
+      "pixel_counts": {
+        "total": 921600,
+        "opaque_solid": 65590,
+        "semi_transparent_halo": 24867,
+        "fully_transparent": 831143
+      },
+      "pixel_percentages": {
+        "opaque_solid": 7.12,
+        "semi_transparent_halo": 2.7,
+        "fully_transparent": 90.18
+      }
+    }
+  },
+  "cropped_image": {
+    "path": "assets/characters/custom/raju/processed/raju_cropped.png",
+    "mode": "RGBA",
+    "dimensions": {
+      "width": 322,
+      "height": 656
+    },
+    "aspect_ratio": 0.4909,
+    "crop_bbox_in_original": [
+      475,
+      33,
+      797,
+      689
+    ],
+    "solid_core_dimensions": {
+      "width": 295,
+      "height": 642
+    },
+    "metrics": {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_nonzero_bbox": [
+        0,
+        0,
+        322,
+        656
+      ],
+      "solid_core_threshold": 180,
+      "solid_core_bbox": [
+        13,
+        7,
+        308,
+        649
+      ],
+      "pixel_counts": {
+        "total": 211232,
+        "opaque_solid": 65590,
+        "semi_transparent_halo": 24867,
+        "fully_transparent": 120775
+      },
+      "pixel_percentages": {
+        "opaque_solid": 31.05,
+        "semi_transparent_halo": 11.77,
+        "fully_transparent": 57.18
+      }
+    }
+  },
+  "previews": {
+    "coordinate_grid": {
+      "preview_path": "assets/characters/custom/raju/previews/raju_coordinate_grid.png",
+      "preview_dimensions": {
+        "width": 422,
+        "height": 768
+      },
+      "character_origin_in_grid": {
+        "x": 56,
+        "y": 68
+      },
+      "scale_factor": 1.0,
+      "preserves_aspect_ratio": true,
+      "major_step_px": 50,
+      "minor_step_px": 25
+    },
+    "transparency_preview": {
+      "preview_path": "assets/characters/custom/raju/previews/raju_transparency_preview.png",
+      "preview_dimensions": {
+        "width": 716,
+        "height": 748
+      }
+    }
+  },
+  "orientation_convention": {
+    "pose": "front_facing_a_pose",
+    "viewer_left_corresponds_to": "character_anatomical_right",
+    "viewer_right_corresponds_to": "character_anatomical_left",
+    "note": "Anatomical left/right are from Raju's perspective facing the viewer. Existing StoryToon SVG rigs (leo/maya/pip/professor_oakley) use viewer-relative group IDs (left_arm on viewer left, right_arm on viewer right), so conversion must map side names explicitly before production rigging."
+  },
+  "observations": [
+    "Character is in a clean front-facing A-pose with arms angled away from torso and legs separated.",
+    "Full body from hair crown to shoe soles is visible without edge clipping.",
+    "rembg left a soft semi-transparent drop-shadow/halo (11.77% of cropped pixels with alpha 1..179); solid character core spans [13, 7, 308, 649].",
+    "White shoes show partial alpha transparency (62.1% of non-zero shoe pixels have alpha < 220) due to white-on-white background removal; alpha matte cleanup is recommended before final compositing."
+  ]
+}

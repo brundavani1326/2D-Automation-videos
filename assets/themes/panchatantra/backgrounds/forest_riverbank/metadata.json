@@ -1,0 +1,184 @@
+{
+  "schema_version": "1.0",
+  "background_id": "forest_riverbank",
+  "display_name": "Sunlit Forest Riverbank",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "location_type": "riverbank",
+  "planned_asset_alias": "forest_riverbank",
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "view_box": "0 0 1920 1080"
+  },
+  "source": "assets/themes/panchatantra/backgrounds/forest_riverbank/base.svg",
+  "layers": [
+    "sky",
+    "clouds",
+    "distant_landscape",
+    "distant_trees",
+    "middle_ground",
+    "water",
+    "trees",
+    "bushes",
+    "ground",
+    "flowers",
+    "lighting",
+    "foreground"
+  ],
+  "ground_anchors": {
+    "default_y": 956,
+    "left": {
+      "x": 520,
+      "y": 952
+    },
+    "center": {
+      "x": 930,
+      "y": 960
+    },
+    "right": {
+      "x": 1390,
+      "y": 954
+    }
+  },
+  "placement_zones": {
+    "left": {
+      "x": 520,
+      "y": 952,
+      "perspective_scale": 0.98,
+      "safe_height_px": 700,
+      "depth_order": "mid"
+    },
+    "center": {
+      "x": 930,
+      "y": 960,
+      "perspective_scale": 1.0,
+      "safe_height_px": 710,
+      "depth_order": "mid"
+    },
+    "right": {
+      "x": 1390,
+      "y": 954,
+      "perspective_scale": 0.98,
+      "safe_height_px": 700,
+      "depth_order": "mid"
+    }
+  },
+  "walkable_area": {
+    "x_min": 360,
+    "x_max": 1560,
+    "y_min": 918,
+    "y_max": 1002
+  },
+  "occlusion_areas": [
+    {
+      "id": "river_channel_hazard",
+      "x_range": [
+        0,
+        1920
+      ],
+      "y_range": [
+        680,
+        860
+      ],
+      "layer": "water"
+    },
+    {
+      "id": "left_bank_rocks",
+      "x_range": [
+        135,
+        305
+      ],
+      "y_range": [
+        840,
+        895
+      ],
+      "layer": "ground"
+    }
+  ],
+  "character_scaling": {
+    "gajju_elephant": {
+      "base_stage_height_px": 690,
+      "min_scale": 0.72,
+      "max_scale": 1.18
+    },
+    "chikki_squirrel": {
+      "base_stage_height_px": 265,
+      "min_scale": 0.72,
+      "max_scale": 1.18
+    },
+    "ratio_gajju_to_chikki": 2.604
+  },
+  "environmental_animations": {
+    "cloud_drift": {
+      "target_id": "clouds",
+      "max_dx": 32,
+      "period_s": 22.0
+    },
+    "water_flow": {
+      "target_id": "water_ripples",
+      "max_dx": 22,
+      "period_s": 4.2
+    },
+    "canopy_sway": {
+      "target_id": "trees",
+      "max_deg": 0.85,
+      "pivot": [
+        960,
+        720
+      ],
+      "period_s": 7.0
+    },
+    "lotus_bob": {
+      "target_id": "flowers",
+      "max_deg": 1.4,
+      "pivot": [
+        960,
+        850
+      ],
+      "period_s": 5.0
+    },
+    "sun_shimmer": {
+      "target_id": "lighting",
+      "min_opacity": 0.72,
+      "max_opacity": 1.0,
+      "period_s": 5.5
+    }
+  },
+  "camera_limits": {
+    "min_zoom": 1.0,
+    "max_zoom": 1.35,
+    "max_pan_x": 140,
+    "max_pan_y": 80
+  },
+  "lighting_presets": {
+    "morning": {
+      "label": "Soft Morning Sunlight",
+      "sky_tint": "#FFF1C9",
+      "sky_tint_opacity": 0.14,
+      "beam_color": "#FFF6CE",
+      "beam_opacity": 0.3,
+      "ambient_tint": "#FFEBC2",
+      "ambient_opacity": 0.08
+    },
+    "day": {
+      "label": "Bright Enchanted Day",
+      "sky_tint": "#E3F6FF",
+      "sky_tint_opacity": 0.06,
+      "beam_color": "#FFFBEB",
+      "beam_opacity": 0.22,
+      "ambient_tint": "#FFFFFF",
+      "ambient_opacity": 0.02
+    },
+    "sunset": {
+      "label": "Golden Forest Sunset",
+      "sky_tint": "#FF9E64",
+      "sky_tint_opacity": 0.34,
+      "beam_color": "#FFD180",
+      "beam_opacity": 0.32,
+      "ambient_tint": "#EA7B4A",
+      "ambient_opacity": 0.16
+    }
+  },
+  "review_status": "pending_review",
+  "version": 1
+}

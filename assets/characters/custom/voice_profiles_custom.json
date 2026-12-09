@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "isolated_from_production": true,
+  "updated_at": "2026-12-04T10:59:03+00:00",
+  "characters": {
+    "raju": {
+      "character_id": "raju",
+      "updated_at": "2026-12-04T08:33:02+00:00",
+      "languages": {
+        "en": {
+          "voice": "en-IN-PrabhatNeural",
+          "display_name": "Raju",
+          "name": "Raju",
+          "locale": "en-IN",
+          "gender": "Male",
+          "rate": "+4%",
+          "pitch": "+8Hz",
+          "volume": "+0%",
+          "description": "Friendly, warm youthful male cartoon voice",
+          "character_id": "raju"
+        },
+        "te": {
+          "voice": "te-IN-MohanNeural",
+          "display_name": "Raju",
+          "name": "Raju",
+          "locale": "te-IN",
+          "gender": "Male",
+          "rate": "+5%",
+          "pitch": "+10Hz",
+          "volume": "+0%",
+          "description": "Clear, upbeat Telugu male cartoon voice",
+          "character_id": "raju"
+        }
+      }
+    },
+    "anjali": {
+      "character_id": "anjali",
+      "updated_at": "2026-12-04T10:59:03+00:00",
+      "languages": {
+        "en": {
+          "voice": "en-IN-NeerjaNeural",
+          "display_name": "Anjali",
+          "name": "Anjali",
+          "locale": "en-IN",
+          "gender": "Female",
+          "rate": "+4%",
+          "pitch": "+6Hz",
+          "volume": "+0%",
+          "description": "Warm, clear expressive Indian English female voice for Anjali",
+          "character_id": "anjali"
+        },
+        "te": {
+          "voice": "te-IN-ShrutiNeural",
+          "display_name": "Anjali",
+          "name": "Anjali",
+          "locale": "te-IN",
+          "gender": "Female",
+          "rate": "+4%",
+          "pitch": "+8Hz",
+          "volume": "+0%",
+          "description": "Clear, warm Telugu female voice for Anjali",
+          "character_id": "anjali"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+width="1920" height="1080" viewBox="0 0 960 540">
+
+  <defs>
+
+    <linearGradient id="wall_gradient"
+        x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF1D9"/>
+      <stop offset="100%" stop-color="#EBD7B7"/>
+    </linearGradient>
+
+    <!-- Reusable books -->
+    <g id="books">
+      <rect x="0" y="10" width="20"
+            height="54" rx="2" fill="#D87765"/>
+      <rect x="25" y="10" width="20"
+            height="54" rx="2" fill="#789DBB"/>
+      <rect x="50" y="10" width="20"
+            height="54" rx="2" fill="#88A779"/>
+      <rect x="75" y="10" width="20"
+            height="54" rx="2" fill="#DDB664"/>
+      <rect x="100" y="10" width="20"
+            height="54" rx="2" fill="#A389B8"/>
+    </g>
+
+  </defs>
+
+  <!-- Living room wall -->
+  <g id="wall">
+    <rect width="960" height="540"
+          fill="url(#wall_gradient)"/>
+
+    <rect width="960" height="20"
+          fill="#D6B992"/>
+
+    <rect y="322" width="960"
+          height="13" fill="#A47A56"/>
+  </g>
+
+  <!-- Wooden floor -->
+  <g id="floor">
+
+    <rect y="335" width="960"
+          height="205" fill="#C69C73"/>
+
+    <g stroke="#B28A63" stroke-width="2">
+
+      <path d="M0 370 H960
+               M0 420 H960
+               M0 480 H960"/>
+
+      <path d="M480 335 L0 540
+               M480 335 L160 540
+               M480 335 L320 540
+               M480 335 L480 540
+               M480 335 L640 540
+               M480 335 L800 540
+               M480 335 L960 540"/>
+
+    </g>
+
+  </g>
+
+  <!-- Window -->
+  <g id="window">
+
+    <rect x="72" y="65" width="220"
+          height="185" rx="5"
+          fill="#AD835B"/>
+
+    <rect x="83" y="76" width="198"
+          height="163" fill="#ABDDF3"/>
+
+    <circle cx="228" cy="108" r="24"
+            fill="#FFE5A0"/>
+
+    <path d="M83 190 Q135 145 183 190
+             Q230 155 281 185
+             V239 H83 Z"
+          fill="#91C488"/>
+
+    <path d="M182 76 V239
+             M83 157 H281"
+          stroke="#FFF8E9"
+          stroke-width="8"/>
+
+  </g>
+
+  <!-- Curtains -->
+  <g id="curtains">
+
+    <path d="M62 60 H302"
+          stroke="#826448"
+          stroke-width="8"
+          stroke-linecap="round"/>
+
+    <path d="M70 66 H125
+             Q130 160 94 244 H64 Z"
+          fill="#D88A78"/>
+
+    <path d="M240 66 H294
+             L300 244 H265
+             Q235 160 240 66 Z"
+          fill="#D88A78"/>
+
+  </g>
+
+  <!-- Framed wall picture -->
+  <g id="wall_picture">
+
+    <rect x="422" y="65" width="150"
+          height="102" rx="3"
+          fill="#9E7956"/>
+
+    <rect x="431" y="74" width="132"
+          height="84" fill="#D8EAF1"/>
+
+    <circle cx="535" cy="95" r="13"
+            fill="#F3C96C"/>
+
+    <path d="M431 151 L476 95
+             L517 151 L540 121
+             L563 151 V158 H431 Z"
+          fill="#80A98C"/>
+
+  </g>
+
+  <!-- Comfortable sofa -->
+  <g id="sofa" transform="translate(310 220)">
+
+    <!-- Sofa legs -->
+    <rect x="20" y="164" width="24"
+          height="27" rx="5"
+          fill="#805C43"/>
+
+    <rect x="306" y="164" width="24"
+          height="27" rx="5"
+          fill="#805C43"/>
+
+    <!-- Sofa back -->
+    <rect x="20" width="310"
+          height="140" rx="35"
+          fill="#649F9C"
+          stroke="#487F7C"
+          stroke-width="4"/>
+
+    <!-- Back cushions -->
+    <rect x="35" y="15" width="135"
+          height="102" rx="20"
+          fill="#80B7AF"/>
+
+    <rect x="180" y="15" width="135"
+          height="102" rx="20"
+          fill="#80B7AF"/>
+
+    <!-- Armrests -->
+    <rect y="68" width="50"
+          height="102" rx="22"
+          fill="#649F9C"
+          stroke="#487F7C"
+          stroke-width="4"/>
+
+    <rect x="300" y="68" width="50"
+          height="102" rx="22"
+          fill="#649F9C"
+          stroke="#487F7C"
+          stroke-width="4"/>
+
+    <!-- Seat -->
+    <rect x="45" y="105" width="260"
+          height="65" rx="15"
+          fill="#73ABA5"
+          stroke="#487F7C"
+          stroke-width="3"/>
+
+    <!-- Decorative pillows -->
+    <g id="pillows">
+
+      <rect x="62" y="40" width="65"
+            height="60" rx="14"
+            fill="#E6B766"
+            transform="rotate(-12 95 70)"/>
+
+      <rect x="225" y="43" width="65"
+            height="60" rx="14"
+            fill="#D98677"
+            transform="rotate(12 255 70)"/>
+
+    </g>
+
+  </g>
+
+  <!-- Bookshelf -->
+  <g id="bookshelf"
+     transform="translate(746 85)">
+
+    <rect width="165" height="251"
+          rx="4" fill="#9E714D"/>
+
+    <rect x="12" y="13" width="141"
+          height="64" fill="#E8CDA7"/>
+
+    <rect x="12" y="91" width="141"
+          height="64" fill="#E8CDA7"/>
+
+    <rect x="12" y="169" width="141"
+          height="64" fill="#E8CDA7"/>
+
+    <use href="#books" x="22" y="13"/>
+    <use href="#books" x="22" y="91"/>
+    <use href="#books" x="22" y="169"/>
+
+  </g>
+
+  <!-- Floor lamp -->
+  <g id="lamp" transform="translate(696 220)">
+
+    <ellipse cx="0" cy="161"
+             rx="40" ry="9"
+             fill="#8E755C"/>
+
+    <rect x="-5" y="5" width="10"
+          height="157" fill="#8E755C"/>
+
+    <path d="M-25 -53 H25
+             L43 5 H-43 Z"
+          fill="#F2CB80"
+          stroke="#C59A5C"
+          stroke-width="3"/>
+
+  </g>
+
+  <!-- Floor carpet -->
+  <g id="carpet">
+
+    <ellipse cx="480" cy="478"
+             rx="278" ry="50"
+             fill="#D38C77"/>
+
+    <ellipse cx="480" cy="478"
+             rx="249" ry="39"
+             fill="#F2BDA4"
+             stroke="#F5D7C3"
+             stroke-width="4"/>
+
+  </g>
+
+  <!-- Indoor plant -->
+  <g id="plant" transform="translate(105 318)">
+
+    <ellipse cx="0" cy="100"
+             rx="45" ry="9"
+             fill="#A88261" opacity="0.4"/>
+
+    <path d="M-29 52 H29
+             L20 98 H-20 Z"
+          fill="#C97F58"/>
+
+    <path d="M0 55 Q-4 5 -27 -22
+             M0 55 Q10 4 30 -30
+             M0 55 V-40"
+          fill="none"
+          stroke="#52865A"
+          stroke-width="6"/>
+
+    <ellipse cx="-25" cy="-18"
+             rx="16" ry="30"
+             fill="#78AB6B"
+             transform="rotate(-35 -25 -18)"/>
+
+    <ellipse cx="28" cy="-24"
+             rx="16" ry="31"
+             fill="#78AB6B"
+             transform="rotate(35 28 -24)"/>
+
+    <ellipse cy="-35"
+             rx="15" ry="30"
+             fill="#57975C"/>
+
+  </g>
+
+</svg>

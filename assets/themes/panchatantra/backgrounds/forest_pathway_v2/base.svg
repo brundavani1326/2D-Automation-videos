@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6EBCE8"/><stop offset="60%" stop-color="#C8ECF8"/><stop offset="100%" stop-color="#FFF0C2"/>
+    </linearGradient>
+    <radialGradient id="sunHaloGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFBE6" stop-opacity="0.92"/><stop offset="100%" stop-color="#FFD97D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pathGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DEC087"/><stop offset="50%" stop-color="#E7CD97"/><stop offset="100%" stop-color="#CEAA6E"/>
+    </linearGradient>
+    <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#69B349"/><stop offset="100%" stop-color="#3E802E"/>
+    </linearGradient>
+  </defs>
+  <g id="camera_rig">
+    <g id="sky">
+      <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+      <rect id="sky_tint_overlay" width="1920" height="1080" fill="#FFF1C9" opacity="0.12"/>
+    </g>
+    <g id="clouds">
+      <g opacity="0.86" fill="#FFFFFF">
+        <path d="M 165 186 Q 155 152 195 148 Q 225 108 282 122 Q 332 95 385 128 Q 438 128 446 172 Q 445 194 410 194 L 195 194 Q 168 194 165 186 Z"/>
+        <path d="M 770 138 Q 765 108 802 106 Q 832 72 888 86 Q 938 62 988 92 Q 1032 96 1040 132 Q 1038 148 1005 148 L 800 148 Q 772 148 770 138 Z"/>
+        <path d="M 1395 178 Q 1388 144 1428 140 Q 1465 98 1525 116 Q 1575 90 1630 124 Q 1675 128 1682 168 Q 1680 186 1645 186 L 1428 186 Q 1398 186 1395 178 Z"/>
+      </g>
+    </g>
+    <g id="distant_landscape">
+      <path d="M 0 580 Q 480 485 960 555 Q 1420 615 1920 510 L 1920 760 L 0 760 Z" fill="#77B193"/>
+    </g>
+    <g id="distant_trees">
+      <path d="M 0 645 Q 240 580 510 628 Q 760 595 960 645 Q 1200 585 1470 625 Q 1720 580 1920 630 L 1920 755 L 0 755 Z" fill="#468657"/>
+    </g>
+    <g id="water"></g>
+    <g id="middle_ground">
+      <path d="M 520 738 Q 545 550 540 445 L 585 445 Q 582 550 612 738 Z" fill="#7C4D2A" stroke="#2B2118" stroke-width="2"/>
+      <g><g fill="#2F7241" stroke="#2B2118" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="565" cy="410" rx="130" ry="54"/><ellipse cx="510" cy="399" rx="75" ry="48"/><ellipse cx="620" cy="403" rx="73" ry="46"/><ellipse cx="565" cy="377" rx="88" ry="44"/></g><g stroke="none"><ellipse cx="518" cy="392" rx="68" ry="42" fill="#449154"/><ellipse cx="609" cy="395" rx="65" ry="39" fill="#449154"/><ellipse cx="565" cy="378" rx="78" ry="36" fill="#449154"/><ellipse cx="552" cy="368" rx="60" ry="24" fill="#66B463" opacity="0.78"/></g></g>
+      <path d="M 1340 742 Q 1365 555 1360 450 L 1405 450 Q 1400 555 1432 742 Z" fill="#7C4D2A" stroke="#2B2118" stroke-width="2"/>
+      <g><g fill="#2F7241" stroke="#2B2118" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="1382" cy="420" rx="128" ry="53"/><ellipse cx="1328" cy="409" rx="74" ry="47"/><ellipse cx="1436" cy="413" rx="72" ry="46"/><ellipse cx="1382" cy="387" rx="87" ry="43"/></g><g stroke="none"><ellipse cx="1336" cy="402" rx="67" ry="41" fill="#449154"/><ellipse cx="1426" cy="405" rx="64" ry="38" fill="#449154"/><ellipse cx="1382" cy="389" rx="77" ry="36" fill="#449154"/><ellipse cx="1369" cy="378" rx="59" ry="24" fill="#66B463" opacity="0.78"/></g></g>
+    </g>
+    <g id="ground">
+      <rect x="0" y="725" width="1920" height="355" fill="url(#grassGrad)"/>
+      <!-- Winding S-curve trail guiding eyes cleanly through clearing without blocking characters -->
+      <path d="M 885 725 C 830 785 1030 825 1015 880 C 1000 940 310 950 180 1080 L 1740 1080 C 1540 960 1160 935 1135 875 C 1110 818 965 785 1015 725 Z" fill="url(#pathGrad)" stroke="#8B6E43" stroke-width="2" opacity="0.95"/>
+      <ellipse cx="960" cy="942" rx="580" ry="44" fill="#F4D79C" opacity="0.28"/>
+    </g>
+    <g id="trees">
+      <path d="M 95 845 Q 130 520 120 265 L 208 265 Q 200 520 245 845 Z" fill="#6F4322" stroke="#2B2118" stroke-width="2.6"/>
+      <g><g fill="#266439" stroke="#2B2118" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="175" cy="244" rx="210" ry="85"/><ellipse cx="87" cy="224" rx="122" ry="76"/><ellipse cx="263" cy="228" rx="118" ry="73"/><ellipse cx="175" cy="192" rx="143" ry="68"/></g><g stroke="none"><ellipse cx="99" cy="215" rx="109" ry="66" fill="#38874B"/><ellipse cx="246" cy="220" rx="105" ry="61" fill="#38874B"/><ellipse cx="175" cy="194" rx="126" ry="57" fill="#38874B"/><ellipse cx="154" cy="178" rx="97" ry="38" fill="#64B85F" opacity="0.78"/></g></g>
+      <path d="M 1685 845 Q 1720 520 1710 265 L 1798 265 Q 1788 520 1835 845 Z" fill="#6F4322" stroke="#2B2118" stroke-width="2.6"/>
+      <g><g fill="#266439" stroke="#2B2118" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="1755" cy="248" rx="205" ry="84"/><ellipse cx="1669" cy="229" rx="119" ry="74"/><ellipse cx="1841" cy="233" rx="115" ry="72"/><ellipse cx="1755" cy="197" rx="139" ry="67"/></g><g stroke="none"><ellipse cx="1681" cy="220" rx="107" ry="65" fill="#38874B"/><ellipse cx="1825" cy="225" rx="102" ry="60" fill="#38874B"/><ellipse cx="1755" cy="199" rx="123" ry="56" fill="#38874B"/><ellipse cx="1734" cy="183" rx="94" ry="37" fill="#64B85F" opacity="0.78"/></g></g>
+    </g>
+    <g id="bushes">
+      <path d="M 0 835 Q 120 770 250 825 Q 305 845 310 865 L 0 865 Z" fill="#2E6F3E" stroke="#2B2118" stroke-width="2.2"/>
+      <path d="M 1920 835 Q 1800 770 1670 825 Q 1615 845 1610 865 L 1920 865 Z" fill="#2E6F3E" stroke="#2B2118" stroke-width="2.2"/>
+      <ellipse cx="325" cy="872" rx="34" ry="18" fill="#8A8E91" stroke="#2B2118" stroke-width="2"/>
+      <ellipse cx="1595" cy="870" rx="38" ry="19" fill="#8A8E91" stroke="#2B2118" stroke-width="2"/>
+    </g>
+    <g id="flowers">
+      <circle cx="370" cy="848" r="5" fill="#FBBF24" stroke="#2B2118" stroke-width="1.4"/>
+      <circle cx="1548" cy="848" r="5" fill="#FB7185" stroke="#2B2118" stroke-width="1.4"/>
+    </g>
+    <g id="lighting">
+      <circle cx="960" cy="175" r="310" fill="url(#sunHaloGrad)" opacity="0.68"/>
+      <g opacity="0.16" fill="#FFF5CC">
+        <polygon points="820,0 990,0 1270,900 890,900"/>
+        <polygon points="1030,0 1170,0 1570,880 1290,880"/>
+      </g>
+      <rect id="lighting_ambient_overlay" x="0" y="0" width="1920" height="1080" fill="#FFEBC2" opacity="0.05"/>
+    </g>
+    <g id="foreground">
+      <g stroke="#2B2118" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M -20 1085 Q 55 940 165 995 Q 115 1045 140 1085 Z" fill="#1F4F2E"/>
+        <path d="M 35 1085 Q 110 970 215 1025 Q 160 1060 175 1085 Z" fill="#2E6D41"/>
+        <path d="M 1940 1085 Q 1865 940 1755 995 Q 1805 1045 1780 1085 Z" fill="#1F4F2E"/>
+        <path d="M 1885 1085 Q 1810 970 1705 1025 Q 1760 1060 1745 1085 Z" fill="#2E6D41"/>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A5A9E"/><stop offset="38%" stop-color="#DF7A78"/>
+      <stop offset="72%" stop-color="#F8B064"/><stop offset="100%" stop-color="#FFE49C"/>
+    </linearGradient>
+    <radialGradient id="sunHaloGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFCE0" stop-opacity="0.96"/><stop offset="55%" stop-color="#FFB74D" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FF8A65" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="valleyFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9A7D9B"/><stop offset="100%" stop-color="#75617D"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B8356"/><stop offset="100%" stop-color="#4D663F"/>
+    </linearGradient>
+    <linearGradient id="hillTopGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#79AF4B"/><stop offset="100%" stop-color="#46722D"/>
+    </linearGradient>
+  </defs>
+  <g id="camera_rig">
+    <g id="sky">
+      <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+      <circle cx="960" cy="485" r="95" fill="#FFF7C2" opacity="0.92"/>
+      <rect id="sky_tint_overlay" width="1920" height="1080" fill="#FF9E64" opacity="0.16"/>
+    </g>
+    <g id="clouds">
+      <g opacity="0.72" fill="#FFE3C2">
+        <path d="M 165 186 Q 155 152 195 148 Q 225 108 282 122 Q 332 95 385 128 Q 438 128 446 172 Q 445 194 410 194 L 195 194 Q 168 194 165 186 Z"/>
+        <path d="M 770 138 Q 765 108 802 106 Q 832 72 888 86 Q 938 62 988 92 Q 1032 96 1040 132 Q 1038 148 1005 148 L 800 148 Q 772 148 770 138 Z"/>
+        <path d="M 1395 178 Q 1388 144 1428 140 Q 1465 98 1525 116 Q 1575 90 1630 124 Q 1675 128 1682 168 Q 1680 186 1645 186 L 1428 186 Q 1398 186 1395 178 Z"/>
+      </g>
+    </g>
+    <g id="distant_landscape">
+      <path d="M 0 605 Q 380 515 860 570 Q 1340 620 1920 535 L 1920 910 L 0 910 Z" fill="url(#valleyFar)" opacity="0.92"/>
+    </g>
+    <g id="distant_trees">
+      <path d="M 0 680 Q 320 620 680 665 Q 1080 618 1480 668 Q 1740 635 1920 660 L 1920 925 L 0 925 Z" fill="url(#hillMid)"/>
+    </g>
+    <g id="water"></g>
+    <g id="middle_ground"></g>
+    <g id="ground">
+      <!-- Sweeping golden hilltop lookout crest smoothly supporting all 3 animals -->
+      <path d="M 0 885 Q 960 830 1920 895 L 1920 1080 L 0 1080 Z" fill="url(#hillTopGrad)" stroke="#334B22" stroke-width="2.4"/>
+      <path d="M 0 888 Q 960 833 1920 898" fill="none" stroke="#F8D27C" stroke-width="5" opacity="0.65"/>
+      <ellipse cx="960" cy="935" rx="630" ry="48" fill="#DFBE68" opacity="0.28"/>
+    </g>
+    <g id="trees">
+      <path d="M 65 895 Q 95 570 82 325 L 165 325 Q 158 570 202 895 Z" fill="#59351C" stroke="#2B2118" stroke-width="2.5"/>
+      <g><g fill="#3B6235" stroke="#2B2118" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="135" cy="307" rx="195" ry="78"/><ellipse cx="53" cy="289" rx="113" ry="69"/><ellipse cx="217" cy="293" rx="109" ry="67"/><ellipse cx="135" cy="259" rx="133" ry="63"/></g><g stroke="none"><ellipse cx="65" cy="281" rx="101" ry="60" fill="#517C42"/><ellipse cx="201" cy="285" rx="98" ry="56" fill="#517C42"/><ellipse cx="135" cy="261" rx="117" ry="52" fill="#517C42"/><ellipse cx="116" cy="246" rx="90" ry="35" fill="#8AA856" opacity="0.78"/></g></g>
+    </g>
+    <g id="bushes">
+      <path d="M 1715 910 Q 1795 855 1920 885 L 1920 935 L 1705 935 Z" fill="#3B6235" stroke="#2B2118" stroke-width="2"/>
+    </g>
+    <g id="flowers">
+      <circle cx="395" cy="928" r="5" fill="#FDE047" stroke="#2B2118" stroke-width="1.4"/>
+      <circle cx="1510" cy="928" r="5" fill="#FDBA74" stroke="#2B2118" stroke-width="1.4"/>
+    </g>
+    <g id="lighting">
+      <circle cx="960" cy="485" r="378" fill="url(#sunHaloGrad)" opacity="0.68"/>
+      <g opacity="0.16" fill="#FFD58A">
+        <polygon points="820,0 990,0 1270,900 890,900"/>
+        <polygon points="1030,0 1170,0 1570,880 1290,880"/>
+      </g>
+      <rect id="lighting_ambient_overlay" x="0" y="0" width="1920" height="1080" fill="#FFEBC2" opacity="0.05"/>
+    </g>
+    <g id="foreground">
+      <g stroke="#2B2118" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M -20 1085 Q 55 940 165 995 Q 115 1045 140 1085 Z" fill="#264423"/>
+        <path d="M 35 1085 Q 110 970 215 1025 Q 160 1060 175 1085 Z" fill="#3B6235"/>
+        <path d="M 1940 1085 Q 1865 940 1755 995 Q 1805 1045 1780 1085 Z" fill="#264423"/>
+        <path d="M 1885 1085 Q 1810 970 1705 1025 Q 1760 1060 1745 1085 Z" fill="#3B6235"/>
+      </g>
+    </g>
+  </g>
+</svg>

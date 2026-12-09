@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="720" viewBox="0 0 760 720">
+  <defs>
+    <linearGradient id="gajjuBodyGrad" x1="0.2" y1="0.05" x2="0.8" y2="0.95">
+      <stop offset="0%" stop-color="#96B0C6" />
+      <stop offset="55%" stop-color="#7692AC" />
+      <stop offset="100%" stop-color="#5E7891" />
+    </linearGradient>
+    <linearGradient id="gajjuHeadGrad" x1="0.25" y1="0.0" x2="0.75" y2="1.0">
+      <stop offset="0%" stop-color="#9EB7CC" />
+      <stop offset="65%" stop-color="#7B97B0" />
+      <stop offset="100%" stop-color="#647F99" />
+    </linearGradient>
+    <linearGradient id="gajjuFarLegGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5F7992" />
+      <stop offset="100%" stop-color="#4D657C" />
+    </linearGradient>
+    <linearGradient id="gajjuNearLegGrad" gradientUnits="userSpaceOnUse" x1="320" y1="300" x2="320" y2="665">
+      <stop offset="0%" stop-color="#8FA9C0" />
+      <stop offset="55%" stop-color="#7692AC" />
+      <stop offset="100%" stop-color="#65809A" />
+    </linearGradient>
+    <linearGradient id="gajjuEarInnerGrad" x1="0.2" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#ECC1C3" />
+      <stop offset="100%" stop-color="#D4969A" />
+    </linearGradient>
+  </defs>
+
+  <g id="ground_shadow">
+    <ellipse cx="355" cy="668" rx="195" ry="20" fill="#1F2937" opacity="0.14" />
+  </g>
+
+  <g id="gajju_elephant_body">
+    
+    <g id="tail">
+      <path d="M188 380 Q145 410 144 458" fill="none" stroke="#2B2118" stroke-width="11" stroke-linecap="round" />
+      <path d="M188 380 Q145 410 144 458" fill="none" stroke="#6E89A3" stroke-width="6" stroke-linecap="round" />
+      <path d="M144 456 C132 468 128 486 142 496 C152 486 156 472 146 456 Z" fill="#3B4B5B" stroke="#2B2118" stroke-width="2.5" stroke-linejoin="round" />
+    </g>
+
+    
+    <g id="back_left_leg">
+      <path d="M235 445 C233 510 236 588 238 645 C239 657 298 657 300 644 C302 586 300 508 294 445 Z" fill="url(#gajjuFarLegGrad)" stroke="#2B2118" stroke-width="3" stroke-linejoin="round" />
+      <path d="M248 649 Q255 636 263 649 M270 649 Q278 636 286 649" fill="#E6E1D6" stroke="#2B2118" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <g id="front_left_leg">
+      <path d="M402 440 C402 508 405 586 408 644 C409 656 468 656 470 643 C472 585 468 506 462 440 Z" fill="url(#gajjuFarLegGrad)" stroke="#2B2118" stroke-width="3" stroke-linejoin="round" />
+      <path d="M419 648 Q427 635 435 648 M442 648 Q450 635 458 648" fill="#E6E1D6" stroke="#2B2118" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="body">
+      <path d="M180 398 C178 308 258 274 348 276 C432 278 486 330 486 410 C486 485 420 518 334 516 C236 514 182 478 180 398 Z" fill="url(#gajjuBodyGrad)" stroke="#2B2118" stroke-width="3.2" stroke-linejoin="round" />
+      
+      <path d="M235 485 Q332 508 422 482" fill="none" stroke="#A7C0D6" stroke-width="7" stroke-linecap="round" opacity="0.45" />
+    </g>
+
+    
+    <g id="back_right_leg">
+      <path d="M192 430 C188 510 190 595 192 654 C194 667 264 667 266 654 C268 594 266 510 260 430 Z" fill="url(#gajjuNearLegGrad)" />
+      <path d="M192 444 C188 514 190 595 192 654 C194 667 264 667 266 654 C268 594 266 512 260 444" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M204 659 Q213 644 222 659 M230 659 Q239 644 248 659" fill="#F2EDE2" stroke="#2B2118" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M210 548 Q228 554 245 548" fill="none" stroke="#5B748D" stroke-width="2.4" stroke-linecap="round" opacity="0.6" />
+    </g>
+
+    <g id="front_right_leg">
+      <path d="M352 424 C350 510 353 594 356 655 C358 668 428 668 430 654 C432 592 428 510 422 424 Z" fill="url(#gajjuNearLegGrad)" />
+      <path d="M352 438 C350 512 353 594 356 655 C358 668 428 668 430 654 C432 592 428 510 422 438" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M368 659 Q377 644 386 659 M395 659 Q404 644 413 659" fill="#F2EDE2" stroke="#2B2118" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M372 544 Q390 550 408 544" fill="none" stroke="#5B748D" stroke-width="2.4" stroke-linecap="round" opacity="0.6" />
+    </g>
+
+    
+    <g id="head">
+      
+      <g id="right_ear">
+        <path d="M510 185 C565 162 612 204 606 266 C600 318 558 340 520 318 Z" fill="#6A859F" stroke="#2B2118" stroke-width="3" stroke-linejoin="round" />
+        <path d="M530 210 C568 198 590 226 586 266 C582 298 556 312 532 296 Z" fill="url(#gajjuEarInnerGrad)" opacity="0.88" />
+      </g>
+
+      
+      <path d="M388 260 C384 166 445 124 504 134 C558 144 580 198 574 260 C568 318 532 346 474 344 C418 342 390 308 388 260 Z" fill="url(#gajjuHeadGrad)" stroke="#2B2118" stroke-width="3.2" stroke-linejoin="round" />
+      
+      <path d="M474 134 Q482 114 494 128 Q505 112 510 135" fill="none" stroke="#2B2118" stroke-width="2.8" stroke-linecap="round" />
+      
+      <ellipse cx="456" cy="272" rx="18" ry="11" fill="#E99B9E" opacity="0.48" />
+
+      
+      <g id="eyebrows" stroke="#2B2118" stroke-width="5.5" stroke-linecap="round">
+        <path d="M 446.0 185.0 Q 462.0 171.0 478.0 185.0" fill="none" /><path d="M 506.0 184.0 Q 522.0 169.0 536.0 183.0" fill="none" /></g>
+
+      
+      <g id="eyes">
+        <g id="left_eye">
+          <ellipse cx="462" cy="224" rx="16" ry="20" fill="#FFFFFF" stroke="#2B2118" stroke-width="2.6" />
+          <ellipse cx="465" cy="226" rx="10" ry="13" fill="#4E2D1A" />
+          <circle cx="466" cy="227" r="5.5" fill="#18120E" />
+          <circle cx="461" cy="218" r="4" fill="#FFFFFF" />
+          <circle cx="470" cy="232" r="2" fill="#FFFFFF" />
+        <path d="M 467.8 211.9 L 470.3 216.4 L 467.8 220.9 L 465.3 216.4 Z" fill="#FFFFFF" data-expr-overlay="1" /></g>
+        <g id="right_eye">
+          <ellipse cx="520" cy="222" rx="15" ry="19" fill="#FFFFFF" stroke="#2B2118" stroke-width="2.6" />
+          <ellipse cx="522" cy="224" rx="9.5" ry="12.5" fill="#4E2D1A" />
+          <circle cx="523" cy="225" r="5.2" fill="#18120E" />
+          <circle cx="518" cy="216" r="3.8" fill="#FFFFFF" />
+          <circle cx="526" cy="230" r="1.8" fill="#FFFFFF" />
+        <path d="M 525.8 209.9 L 528.3 214.4 L 525.8 218.9 L 523.3 214.4 Z" fill="#FFFFFF" data-expr-overlay="1" /></g>
+      </g>
+
+      
+      <g id="mouth">
+        <path d="M 462.7 298.0 Q 488.0 305.0 513.3 298.0 Q 506.7 329.0 488.0 329.0 Q 469.3 329.0 462.7 298.0 Z" fill="#8A353B" stroke="#2B2118" stroke-width="3.4" stroke-linejoin="round" /><ellipse cx="488.0" cy="318.0" rx="11.4" ry="5.2" fill="#D96F75" /></g>
+
+      
+      <g id="trunk_base">
+        <path d="M510 248 C538 250 564 274 576 312 C568 328 552 330 542 322 C532 294 516 280 498 274 Z" fill="#7E9AB3" />
+        <path d="M510 248 C538 250 564 274 576 312" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" />
+        <path d="M542 322 C532 294 516 280 498 274" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" />
+        <path d="M532 276 Q544 274 552 282" fill="none" stroke="#536C84" stroke-width="2" stroke-linecap="round" />
+
+        <g id="trunk_mid">
+          <circle cx="559" cy="316" r="17" fill="#7E9AB3" />
+          <path d="M542 316 C552 346 566 374 584 396 C596 396 606 388 608 378 C592 356 582 332 575 308 Z" fill="#7E9AB3" />
+          <path d="M542 316 C552 346 566 374 584 396" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" />
+          <path d="M575 308 C582 332 592 356 608 378" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" />
+          <path d="M558 346 Q570 340 578 348" fill="none" stroke="#536C84" stroke-width="2" stroke-linecap="round" />
+
+          <g id="trunk_tip">
+            <circle cx="596" cy="386" r="14" fill="#7E9AB3" />
+            <path d="M582 392 C606 416 646 412 652 384 C656 364 636 356 624 370 C622 382 612 386 604 376 Z" fill="#7E9AB3" />
+            <path d="M582 392 C606 416 646 412 652 384 C656 364 636 356 624 370 C622 382 612 386 604 376" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            <ellipse cx="642" cy="376" rx="7" ry="5" fill="#DEA4A7" stroke="#2B2118" stroke-width="1.8" />
+          </g>
+        </g>
+      </g>
+
+      
+      <g id="left_ear">
+        <path d="M402 192 C336 164 282 214 284 294 C286 362 346 382 398 338 C414 318 416 236 402 192 Z" fill="url(#gajjuHeadGrad)" stroke="#2B2118" stroke-width="3.2" stroke-linejoin="round" />
+        <path d="M388 214 C340 198 308 234 310 292 C312 340 352 350 384 320 Z" fill="url(#gajjuEarInnerGrad)" />
+      </g>
+    </g>
+  </g>
+</svg>

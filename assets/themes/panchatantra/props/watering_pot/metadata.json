@@ -1,0 +1,76 @@
+{
+  "prop_id": "watering_pot",
+  "display_name": "Watering Pot",
+  "category": "tool",
+  "width": 240,
+  "height": 220,
+  "ground_anchor": {
+    "x": 118,
+    "y": 196
+  },
+  "hold_anchor": {
+    "x": 62,
+    "y": 112
+  },
+  "default_state": "standing",
+  "states": [
+    "standing",
+    "tilted",
+    "pouring_water"
+  ],
+  "supported_interactions": [
+    "pick_up",
+    "carry",
+    "drop",
+    "place",
+    "water"
+  ],
+  "is_animated": true,
+  "recommended_depth": "foreground",
+  "tags": [
+    "water",
+    "pot",
+    "gourd",
+    "garden",
+    "helping",
+    "panchatantra"
+  ],
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "asset_path": "assets/themes/panchatantra/props/watering_pot/prop.svg",
+  "state_files": {
+    "standing": "assets/themes/panchatantra/props/watering_pot/standing.svg",
+    "tilted": "assets/themes/panchatantra/props/watering_pot/tilted.svg",
+    "pouring_water": "assets/themes/panchatantra/props/watering_pot/pouring_water.svg"
+  },
+  "preview_path": "assets/themes/panchatantra/props/watering_pot/preview.png",
+  "attachment_points": {
+    "gajju_trunk": {
+      "character_id": "gajju_elephant",
+      "joint": "trunk_tip",
+      "local_anchor": {
+        "x": 62,
+        "y": 112
+      },
+      "recommended_scale": 0.88
+    },
+    "chikki_paw": {
+      "character_id": "chikki_squirrel",
+      "joint": "right_paw",
+      "local_anchor": {
+        "x": 62,
+        "y": 112
+      },
+      "recommended_scale": 0.56
+    },
+    "ground_front": {
+      "local_anchor": {
+        "x": 118,
+        "y": 196
+      },
+      "recommended_scale": 1.0
+    }
+  },
+  "source_attribution": "StoryToon Phase 2C Procedural Storybook SVG",
+  "licensing_info": "Project Original Asset - Internal StoryToon License",
+  "approval_status": "pending_review"
+}

@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "target_stories": [
+    "panchatantra_001_elephant_strength",
+    "panchatantra_002_fox_golden_seed",
+    "panchatantra_003_monkey_moon"
+  ],
+  "reusability_strategy": "Prioritize shared forest environments, versatile animal rigs, and cross-story props so 6 characters, 4 backgrounds, and 7 props cover all 3 opening stories.",
+  "required_characters": [
+    {
+      "character_id": "gajju_elephant",
+      "display_name": "Gajju the Young Indian Elephant",
+      "species": "Indian Elephant",
+      "character_category": "quadruped",
+      "planned_rig_type": "quadruped_with_segmented_trunk_svg",
+      "used_in_stories": [
+        "panchatantra_001_elephant_strength",
+        "panchatantra_003_monkey_moon"
+      ],
+      "planned_target_height_px": 700,
+      "asset_path": "assets/themes/panchatantra/characters/gajju_elephant/base.svg",
+      "rig_path": "assets/themes/panchatantra/characters/gajju_elephant/rig.json",
+      "status": "pending_visual_review",
+      "exists_on_disk": true
+    },
+    {
+      "character_id": "lola_fox",
+      "display_name": "Lola the Clever Fox",
+      "species": "Indian Fox",
+      "character_category": "quadruped",
+      "planned_rig_type": "biped_stylized_animal_svg",
+      "used_in_stories": [
+        "panchatantra_002_fox_golden_seed"
+      ],
+      "planned_target_height_px": 460,
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "character_id": "koko_monkey",
+      "display_name": "Koko the Curious Monkey",
+      "species": "Rhesus Macaque",
+      "character_category": "humanoid",
+      "planned_rig_type": "humanoid_with_tail_svg",
+      "used_in_stories": [
+        "panchatantra_002_fox_golden_seed",
+        "panchatantra_003_monkey_moon"
+      ],
+      "planned_target_height_px": 440,
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "character_id": "baba_tortoise",
+      "display_name": "Baba the Wise Tortoise",
+      "species": "Indian Star Tortoise",
+      "character_category": "quadruped",
+      "planned_rig_type": "shell_quadruped_svg",
+      "used_in_stories": [
+        "panchatantra_002_fox_golden_seed",
+        "panchatantra_003_monkey_moon"
+      ],
+      "planned_target_height_px": 280,
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "character_id": "tara_sparrow",
+      "display_name": "Tara the Helpful Sparrow",
+      "species": "House Sparrow",
+      "character_category": "bird",
+      "planned_rig_type": "winged_bird_svg",
+      "used_in_stories": [
+        "panchatantra_001_elephant_strength"
+      ],
+      "planned_target_height_px": 220,
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "character_id": "chikki_squirrel",
+      "display_name": "Chikki the Palm Squirrel",
+      "species": "Indian Palm Squirrel",
+      "character_category": "small_mammal",
+      "planned_rig_type": "small_mammal_striped_tail_svg",
+      "used_in_stories": [
+        "panchatantra_001_elephant_strength"
+      ],
+      "planned_target_height_px": 270,
+      "asset_path": "assets/themes/panchatantra/characters/chikki_squirrel/base.svg",
+      "rig_path": "assets/themes/panchatantra/characters/chikki_squirrel/rig.json",
+      "status": "pending_visual_review",
+      "exists_on_disk": true
+    }
+  ],
+  "required_backgrounds": [
+    {
+      "background_id": "enchanted_forest_clearing",
+      "planned_alias": "banyan_grove",
+      "display_name": "Enchanted Forest Clearing (Banyan Grove)",
+      "location_type": "forest_clearing",
+      "resolution": "1920x1080",
+      "used_in_stories": [
+        "panchatantra_001_elephant_strength",
+        "panchatantra_003_monkey_moon"
+      ],
+      "asset_path": "assets/themes/panchatantra/backgrounds/enchanted_forest_clearing/base.svg",
+      "metadata_path": "assets/themes/panchatantra/backgrounds/enchanted_forest_clearing/metadata.json",
+      "preview_path": "assets/themes/panchatantra/backgrounds/enchanted_forest_clearing/preview.png",
+      "status": "pending_visual_review",
+      "exists_on_disk": true
+    },
+    {
+      "background_id": "forest_riverbank",
+      "planned_alias": null,
+      "display_name": "Sunlit Forest Riverbank",
+      "location_type": "riverbank",
+      "resolution": "1920x1080",
+      "used_in_stories": [
+        "panchatantra_001_elephant_strength"
+      ],
+      "asset_path": "assets/themes/panchatantra/backgrounds/forest_riverbank/base.svg",
+      "metadata_path": "assets/themes/panchatantra/backgrounds/forest_riverbank/metadata.json",
+      "preview_path": "assets/themes/panchatantra/backgrounds/forest_riverbank/preview.png",
+      "status": "pending_visual_review",
+      "exists_on_disk": true
+    },
+    {
+      "background_id": "forest_pathway",
+      "display_name": "Sunlit Winding Forest Pathway",
+      "location_type": "forest_pathway",
+      "resolution": "1920x1080",
+      "used_in_stories": [
+        "panchatantra_001_elephant_strength",
+        "panchatantra_002_fox_golden_seed"
+      ],
+      "asset_path": "assets/themes/panchatantra/backgrounds/forest_pathway/base.svg",
+      "metadata_path": "assets/themes/panchatantra/backgrounds/forest_pathway/metadata.json",
+      "preview_path": "assets/themes/panchatantra/backgrounds/forest_pathway/preview.png",
+      "status": "pending_visual_review",
+      "exists_on_disk": true
+    },
+    {
+      "background_id": "chikki_flower_garden",
+      "planned_alias": "sunlit_meadow",
+      "display_name": "Chikki's Forest Flower Garden",
+      "location_type": "flower_garden",
+      "resolution": "1920x1080",
+      "used_in_stories": [
+        "panchatantra_002_fox_golden_seed"
+      ],
+      "asset_path": "assets/themes/panchatantra/backgrounds/chikki_flower_garden/base.svg",
+      "metadata_path": "assets/themes/panchatantra/backgrounds/chikki_flower_garden/metadata.json",
+      "preview_path": "assets/themes/panchatantra/backgrounds/chikki_flower_garden/preview.png",
+      "status": "pending_visual_review",
+      "exists_on_disk": true
+    },
+    {
+      "background_id": "lotus_pond_twilight",
+      "display_name": "Moonlit Lotus Pond",
+      "location_type": "pond_twilight",
+      "resolution": "1920x1080",
+      "used_in_stories": [
+        "panchatantra_003_monkey_moon"
+      ],
+      "status": "planned",
+      "exists_on_disk": false
+    }
+  ],
+  "required_props": [
+    {
+      "prop_id": "fallen_branch",
+      "category": "natural_obstacle",
+      "used_in_stories": [
+        "panchatantra_001_elephant_strength"
+      ],
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "prop_id": "water_gourd",
+      "category": "vessel",
+      "used_in_stories": [
+        "panchatantra_001_elephant_strength"
+      ],
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "prop_id": "golden_seed",
+      "category": "magical_item",
+      "used_in_stories": [
+        "panchatantra_002_fox_golden_seed"
+      ],
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "prop_id": "clay_pot",
+      "category": "vessel",
+      "used_in_stories": [
+        "panchatantra_002_fox_golden_seed",
+        "panchatantra_003_monkey_moon"
+      ],
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "prop_id": "wooden_trowel",
+      "category": "tool",
+      "used_in_stories": [
+        "panchatantra_002_fox_golden_seed"
+      ],
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "prop_id": "lotus_leaf_bowl",
+      "category": "vessel",
+      "used_in_stories": [
+        "panchatantra_003_monkey_moon"
+      ],
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "prop_id": "lantern_firefly_jar",
+      "category": "light_source",
+      "used_in_stories": [
+        "panchatantra_003_monkey_moon"
+      ],
+      "status": "planned",
+      "exists_on_disk": false
+    }
+  ],
+  "required_expressions": [
+    "neutral",
+    "happy",
+    "curious",
+    "sad",
+    "surprised",
+    "kind",
+    "determined"
+  ],
+  "required_animations": [
+    "idle",
+    "blink",
+    "talk",
+    "walk",
+    "wave",
+    "nod",
+    "react"
+  ],
+  "required_music": [
+    {
+      "track_id": "bansuri_forest_morning",
+      "mood": "warm_peaceful",
+      "loopable": true,
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "track_id": "playful_santoor_capers",
+      "mood": "curious_upbeat",
+      "loopable": true,
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "track_id": "lotus_pond_lullaby",
+      "mood": "calm_twilight",
+      "loopable": true,
+      "status": "planned",
+      "exists_on_disk": false
+    }
+  ],
+  "required_sound_effects": [
+    {
+      "sfx_id": "river_gentle_splash",
+      "category": "water",
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "sfx_id": "leaf_rustle_breeze",
+      "category": "foliage",
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "sfx_id": "soft_animal_footsteps",
+      "category": "movement",
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "sfx_id": "seed_sparkle_chime",
+      "category": "magical",
+      "status": "planned",
+      "exists_on_disk": false
+    },
+    {
+      "sfx_id": "wooden_knock_gentle",
+      "category": "impact",
+      "status": "planned",
+      "exists_on_disk": false
+    }
+  ],
+  "phase2c_status": "implemented_pending_review",
+  "phase2c_props": [
+    "colorful_flower_plant",
+    "golden_seed",
+    "wooden_basket",
+    "mango_fruit",
+    "fallen_branch",
+    "forest_stone",
+    "large_green_leaf",
+    "watering_pot",
+    "growing_plant",
+    "soil_pile"
+  ],
+  "phase2c_environmental_assets": [
+    "butterfly",
+    "falling_leaves",
+    "water_droplets",
+    "dust_particles",
+    "magical_sparkles",
+    "flower_petals"
+  ],
+  "phase2c_music_tracks": [
+    "happy_forest_morning",
+    "curious_adventure",
+    "gentle_sadness",
+    "light_suspense",
+    "friendship_happy_ending"
+  ],
+  "phase2c_sound_effects": [
+    "elephant_footsteps",
+    "squirrel_footsteps",
+    "squirrel_jumping",
+    "soft_object_drop",
+    "branch_movement",
+    "leaf_rustling",
+    "water_splash",
+    "water_pouring",
+    "flower_restoration_chime",
+    "magical_discovery_chime",
+    "gentle_surprise_effect",
+    "happy_achievement_effect"
+  ],
+  "phase2c_ambience_tracks": [
+    "peaceful_forest",
+    "flowing_river",
+    "gentle_wind_leaves",
+    "forest_garden_ambience"
+  ]
+}

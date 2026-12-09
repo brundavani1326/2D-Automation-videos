@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#76C4EA"/>
+      <stop offset="55%" stop-color="#BEEAF7"/>
+      <stop offset="100%" stop-color="#FFF2CC"/>
+    </linearGradient>
+    <radialGradient id="sunHaloGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDE7" stop-opacity="0.92"/>
+      <stop offset="55%" stop-color="#FFE699" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFE699" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#79B493"/><stop offset="100%" stop-color="#589373"/>
+    </linearGradient>
+    <linearGradient id="meadowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#74BE4E"/><stop offset="45%" stop-color="#58A53D"/><stop offset="100%" stop-color="#3E822D"/>
+    </linearGradient>
+    <radialGradient id="clearingFloorGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#EBD18D"/><stop offset="72%" stop-color="#D7BC76"/><stop offset="100%" stop-color="#7CB84F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5C361B"/><stop offset="52%" stop-color="#87522B"/><stop offset="100%" stop-color="#6B3F20"/>
+    </linearGradient>
+  </defs>
+  <g id="camera_rig">
+    <g id="sky">
+      <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+      <rect id="sky_tint_overlay" width="1920" height="1080" fill="#FFF1C9" opacity="0.12"/>
+    </g>
+    <g id="clouds">
+      <g opacity="0.86" fill="#FFFFFF">
+        <path d="M 165 186 Q 155 152 195 148 Q 225 108 282 122 Q 332 95 385 128 Q 438 128 446 172 Q 445 194 410 194 L 195 194 Q 168 194 165 186 Z"/>
+        <path d="M 770 138 Q 765 108 802 106 Q 832 72 888 86 Q 938 62 988 92 Q 1032 96 1040 132 Q 1038 148 1005 148 L 800 148 Q 772 148 770 138 Z"/>
+        <path d="M 1395 178 Q 1388 144 1428 140 Q 1465 98 1525 116 Q 1575 90 1630 124 Q 1675 128 1682 168 Q 1680 186 1645 186 L 1428 186 Q 1398 186 1395 178 Z"/>
+      </g>
+    </g>
+    <g id="distant_landscape">
+      <path d="M 0 605 Q 320 515 690 570 Q 1060 620 1440 535 Q 1710 485 1920 555 L 1920 790 L 0 790 Z" fill="url(#hillFar)" opacity="0.88"/>
+    </g>
+    <g id="distant_trees">
+      <path d="M 0 650 Q 110 595 220 635 Q 340 580 460 632 Q 590 590 710 640 Q 850 585 980 635 Q 1120 595 1250 640 Q 1390 585 1520 635 Q 1660 590 1790 632 Q 1865 605 1920 630 L 1920 760 L 0 760 Z" fill="#47895A"/>
+    </g>
+    <g id="water"></g>
+    <g id="middle_ground">
+      <rect x="0" y="695" width="1920" height="110" fill="#529C47"/>
+      <ellipse cx="420" cy="706" rx="140" ry="26" fill="#3B7E45"/>
+      <ellipse cx="1490" cy="708" rx="150" ry="28" fill="#3B7E45"/>
+    </g>
+    <g id="ground">
+      <rect x="0" y="745" width="1920" height="335" fill="url(#meadowGrad)"/>
+      <ellipse cx="960" cy="918" rx="640" ry="88" fill="url(#clearingFloorGrad)"/>
+      <path d="M 0 755 Q 960 728 1920 755" fill="none" stroke="#8AD05E" stroke-width="4" opacity="0.55"/>
+    </g>
+    <g id="trees">
+      <path d="M 118 825 Q 146 560 132 325 L 222 325 Q 208 560 258 825 Q 188 840 118 825 Z" fill="url(#trunkGrad)" stroke="#2B2118" stroke-width="2.6"/>
+      <path d="M 218 430 Q 250 610 245 812 M 265 445 Q 290 615 288 806" stroke="#704423" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <g><g fill="#266439" stroke="#2B2118" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="195" cy="281" rx="235" ry="94"/><ellipse cx="96" cy="259" rx="136" ry="83"/><ellipse cx="294" cy="263" rx="132" ry="81"/><ellipse cx="195" cy="224" rx="160" ry="75"/></g><g stroke="none"><ellipse cx="110" cy="250" rx="122" ry="73" fill="#38874B"/><ellipse cx="275" cy="255" rx="118" ry="68" fill="#38874B"/><ellipse cx="195" cy="226" rx="141" ry="62" fill="#38874B"/><ellipse cx="172" cy="208" rx="108" ry="42" fill="#64B85F" opacity="0.78"/></g></g>
+      <path d="M 1675 828 Q 1712 565 1700 340 L 1785 340 Q 1775 565 1820 828 Q 1745 842 1675 828 Z" fill="url(#trunkGrad)" stroke="#2B2118" stroke-width="2.6"/>
+      <path d="M 1648 455 Q 1630 620 1636 808" stroke="#704423" stroke-width="8" stroke-linecap="round" fill="none"/>
+      <g><g fill="#266439" stroke="#2B2118" stroke-width="2.6" stroke-linejoin="round"><ellipse cx="1725" cy="295" rx="225" ry="90"/><ellipse cx="1630" cy="274" rx="130" ry="80"/><ellipse cx="1820" cy="278" rx="126" ry="78"/><ellipse cx="1725" cy="240" rx="153" ry="72"/></g><g stroke="none"><ellipse cx="1644" cy="265" rx="117" ry="70" fill="#38874B"/><ellipse cx="1802" cy="270" rx="112" ry="65" fill="#38874B"/><ellipse cx="1725" cy="242" rx="135" ry="60" fill="#38874B"/><ellipse cx="1702" cy="225" rx="104" ry="40" fill="#64B85F" opacity="0.78"/></g></g>
+    </g>
+    <g id="bushes">
+      <path d="M 0 820 Q 95 755 215 795 Q 290 770 335 832 L 0 845 Z" fill="#2F6E3E" stroke="#2B2118" stroke-width="2.2"/>
+      <path d="M 1920 820 Q 1825 755 1705 795 Q 1630 770 1585 832 L 1920 845 Z" fill="#2F6E3E" stroke="#2B2118" stroke-width="2.2"/>
+    </g>
+    <g id="flowers">
+      <g stroke="#2B2118" stroke-width="1.5">
+        <path d="M 390 885 L 395 862 M 390 885 L 383 866 M 1515 882 L 1520 858" stroke="#2F6E3E" stroke-width="2.4" fill="none"/>
+        <circle cx="385" cy="860" r="6" fill="#FBBF24"/><circle cx="1520" cy="856" r="6" fill="#F472B6"/>
+      </g>
+    </g>
+    <g id="lighting">
+      <circle cx="960" cy="195" r="310" fill="url(#sunHaloGrad)" opacity="0.68"/>
+      <g opacity="0.16" fill="#FFF5CC">
+        <polygon points="820,0 990,0 1270,900 890,900"/>
+        <polygon points="1030,0 1170,0 1570,880 1290,880"/>
+      </g>
+      <rect id="lighting_ambient_overlay" x="0" y="0" width="1920" height="1080" fill="#FFEBC2" opacity="0.05"/>
+    </g>
+    <g id="foreground">
+      <g stroke="#2B2118" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M -20 1085 Q 55 940 165 995 Q 115 1045 140 1085 Z" fill="#1F4F2E"/>
+        <path d="M 35 1085 Q 110 970 215 1025 Q 160 1060 175 1085 Z" fill="#2E6D41"/>
+        <path d="M 1940 1085 Q 1865 940 1755 995 Q 1805 1045 1780 1085 Z" fill="#1F4F2E"/>
+        <path d="M 1885 1085 Q 1810 970 1705 1025 Q 1760 1060 1745 1085 Z" fill="#2E6D41"/>
+      </g>
+    </g>
+  </g>
+</svg>

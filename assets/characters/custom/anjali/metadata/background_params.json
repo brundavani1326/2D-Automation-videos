@@ -1,0 +1,8 @@
+{
+  "bg_tolerance": 38.0,
+  "chroma_tolerance": 26.0,
+  "soft_edge_tolerance": 96.0,
+  "seed_points": [
+    [489, 377]
+  ]
+}

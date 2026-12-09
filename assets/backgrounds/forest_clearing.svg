@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+width="1920" height="1080" viewBox="0 0 960 540">
+
+  <defs>
+
+    <linearGradient id="sky_gradient"
+        x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A5DCD6"/>
+      <stop offset="100%" stop-color="#E4F3CC"/>
+    </linearGradient>
+
+    <!-- Distant pine tree -->
+    <g id="distant_pine">
+      <rect x="-12" y="-160" width="24"
+            height="160" fill="#746E4A"/>
+
+      <path d="M0 -340 L-82 -170 H-43
+               L-110 -80 H110 L43 -170
+               H82 Z"
+            fill="#689D79"/>
+    </g>
+
+    <!-- Foreground pine tree -->
+    <g id="pine_tree">
+      <rect x="-16" y="-170" width="32"
+            height="180" rx="5"
+            fill="#805A3D"/>
+
+      <path d="M0 -330 L-78 -190 H-40
+               L-101 -100 H-55
+               L-123 -22 H123
+               L55 -100 H101
+               L40 -190 H78 Z"
+            fill="#286747"/>
+
+      <path d="M0 -330 L-78 -190 H0 Z
+               M0 -190 L-101 -100 H0 Z
+               M0 -100 L-123 -22 H0 Z"
+            fill="#38865A"/>
+    </g>
+
+    <!-- Bush -->
+    <g id="bush">
+      <circle cx="-23" cy="0" r="25"
+              fill="#428D50"/>
+      <circle cx="20" cy="0" r="26"
+              fill="#428D50"/>
+      <circle cx="0" cy="-17" r="30"
+              fill="#57A95B"/>
+    </g>
+
+    <!-- Wildflower -->
+    <g id="flower">
+      <path d="M0 14 V-8
+               M0 6 L-8 0
+               M0 6 L8 0"
+            fill="none" stroke="#377D43"
+            stroke-width="3"/>
+
+      <circle cy="-8" r="7" fill="#FFF2A0"/>
+      <circle cy="-8" r="3" fill="#DE9C44"/>
+    </g>
+
+  </defs>
+
+  <!-- Sky -->
+  <g id="sky">
+    <rect width="960" height="540"
+          fill="url(#sky_gradient)"/>
+
+    <circle cx="500" cy="100" r="58"
+            fill="#FFF2B0" opacity="0.8"/>
+  </g>
+
+  <!-- Distant forest -->
+  <g id="distant_forest" opacity="0.65">
+
+    <use href="#distant_pine"
+         transform="translate(30 320) scale(.65)"/>
+
+    <use href="#distant_pine"
+         transform="translate(130 340) scale(.65)"/>
+
+    <use href="#distant_pine"
+         transform="translate(230 320) scale(.65)"/>
+
+    <use href="#distant_pine"
+         transform="translate(330 340) scale(.65)"/>
+
+    <use href="#distant_pine"
+         transform="translate(430 320) scale(.65)"/>
+
+    <use href="#distant_pine"
+         transform="translate(530 340) scale(.65)"/>
+
+    <use href="#distant_pine"
+         transform="translate(630 320) scale(.65)"/>
+
+    <use href="#distant_pine"
+         transform="translate(730 340) scale(.65)"/>
+
+    <use href="#distant_pine"
+         transform="translate(830 320) scale(.65)"/>
+
+    <use href="#distant_pine"
+         transform="translate(930 340) scale(.65)"/>
+
+  </g>
+
+  <!-- Forest ground -->
+  <g id="ground">
+
+    <path d="M0 350 Q200 275 450 340
+             Q700 275 960 340
+             V540 H0 Z"
+          fill="#7CB76A"/>
+
+    <path d="M0 420 Q250 340 480 385
+             Q710 340 960 420
+             V540 H0 Z"
+          fill="#9BCE76"/>
+
+  </g>
+
+  <!-- Forest clearing path -->
+  <g id="forest_path">
+    <path d="M360 350
+             Q560 370 620 430
+             Q690 490 850 540
+             H145
+             Q335 475 365 420
+             Q390 380 360 350 Z"
+          fill="#D9C79D"/>
+  </g>
+
+  <!-- Main pine trees -->
+  <g id="trees">
+
+    <use href="#pine_tree"
+         transform="translate(192 333) scale(.77)"/>
+
+    <use href="#pine_tree"
+         transform="translate(764 333) scale(.8)"/>
+
+    <use href="#pine_tree"
+         transform="translate(65 375) scale(1.12)"/>
+
+    <use href="#pine_tree"
+         transform="translate(885 375) scale(1.1)"/>
+
+  </g>
+
+  <!-- Bushes -->
+  <g id="bushes">
+
+    <use href="#bush" x="65" y="410"/>
+    <use href="#bush" x="145" y="452"/>
+    <use href="#bush" x="245" y="410"/>
+    <use href="#bush" x="730" y="452"/>
+    <use href="#bush" x="830" y="410"/>
+    <use href="#bush" x="930" y="452"/>
+
+  </g>
+
+  <!-- Moss-covered rocks -->
+  <g id="rocks">
+
+    <ellipse cx="180" cy="483"
+             rx="45" ry="15"
+             fill="#6F796F"/>
+
+    <path d="M139 480
+             Q150 445 185 450
+             Q213 455 224 480 Z"
+          fill="#98A49B"/>
+
+    <path d="M148 468 Q177 447 202 463"
+          fill="none" stroke="#72A353"
+          stroke-width="9"
+          stroke-linecap="round"/>
+
+    <ellipse cx="790" cy="475"
+             rx="40" ry="18"
+             fill="#9AA49B"/>
+
+  </g>
+
+  <!-- Wildflowers -->
+  <g id="flowers">
+
+    <use href="#flower" x="50" y="500"/>
+    <use href="#flower" x="280" y="455"/>
+    <use href="#flower" x="103" y="460"/>
+    <use href="#flower" x="910" y="505"/>
+    <use href="#flower" x="730" y="465"/>
+    <use href="#flower" x="860" y="445"/>
+
+  </g>
+
+</svg>

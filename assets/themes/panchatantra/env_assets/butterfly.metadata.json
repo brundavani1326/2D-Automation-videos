@@ -1,0 +1,26 @@
+{
+  "asset_id": "butterfly",
+  "display_name": "Forest Butterfly",
+  "default_x": 960.0,
+  "default_y": 540.0,
+  "default_scale": 1.0,
+  "default_speed": 1.0,
+  "default_duration": 8.0,
+  "default_intensity": 0.8,
+  "width": 160,
+  "height": 140,
+  "recommended_depth": "foreground",
+  "description": "Gentle fluttering monarch-saffron butterfly moving along an S-curve breeze.",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "asset_path": "assets/themes/panchatantra/env_assets/butterfly.svg",
+  "configurable_params": [
+    "x",
+    "y",
+    "scale",
+    "speed",
+    "duration",
+    "intensity",
+    "visible"
+  ],
+  "approval_status": "pending_review"
+}

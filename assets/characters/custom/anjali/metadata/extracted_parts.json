@@ -1,0 +1,398 @@
+{
+  "character_id": "anjali",
+  "generated_at": "2026-12-04T10:58:20+00:00",
+  "source_image_path": "assets/characters/custom/anjali/processed/character_cropped.png",
+  "source_image_dimensions": {
+    "width": 806,
+    "height": 1100
+  },
+  "layer_order": [
+    "neck",
+    "left_leg",
+    "right_leg",
+    "left_shoe",
+    "right_shoe",
+    "left_arm",
+    "right_arm",
+    "left_hand",
+    "right_hand",
+    "torso",
+    "ponytail",
+    "head",
+    "hair"
+  ],
+  "parent_child_relationships": {
+    "anjali_body": [
+      "neck",
+      "left_leg",
+      "right_leg",
+      "left_arm",
+      "right_arm",
+      "torso",
+      "head"
+    ],
+    "left_leg": [
+      "left_shoe"
+    ],
+    "right_leg": [
+      "right_shoe"
+    ],
+    "left_arm": [
+      "left_hand"
+    ],
+    "right_arm": [
+      "right_hand"
+    ],
+    "head": [
+      "ponytail",
+      "hair"
+    ]
+  },
+  "parts": {
+    "neck": {
+      "part_id": "neck",
+      "file": "assets/characters/custom/anjali/parts/neck.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        350,
+        276,
+        459,
+        356
+      ],
+      "crop_offset": {
+        "x": 350,
+        "y": 276
+      },
+      "dimensions": {
+        "width": 109,
+        "height": 80
+      },
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "parent": "torso",
+      "layer_order": 1,
+      "reconstructed_regions": [],
+      "pixel_count": 7549,
+      "sha256": "9f6f009e59cc17f21a973e904b75bfe9f92a790f94173ce99b6958036fa6089d"
+    },
+    "left_leg": {
+      "part_id": "left_leg",
+      "file": "assets/characters/custom/anjali/parts/left_leg.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        257,
+        610,
+        429,
+        1029
+      ],
+      "crop_offset": {
+        "x": 257,
+        "y": 610
+      },
+      "dimensions": {
+        "width": 172,
+        "height": 419
+      },
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "parent": "torso",
+      "layer_order": 2,
+      "reconstructed_regions": [],
+      "pixel_count": 39173,
+      "sha256": "693f4d1a8a401321945aed83c44c49ccbd257adb283726ed1859f7b580cdbb4d"
+    },
+    "right_leg": {
+      "part_id": "right_leg",
+      "file": "assets/characters/custom/anjali/parts/right_leg.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        378,
+        610,
+        550,
+        1029
+      ],
+      "crop_offset": {
+        "x": 378,
+        "y": 610
+      },
+      "dimensions": {
+        "width": 172,
+        "height": 419
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "parent": "torso",
+      "layer_order": 2,
+      "reconstructed_regions": [],
+      "pixel_count": 39151,
+      "sha256": "3b3c6ebef7f3297454adc702d73ac7c07fd581aa87e4de54419b11f2a4872e57"
+    },
+    "left_shoe": {
+      "part_id": "left_shoe",
+      "file": "assets/characters/custom/anjali/parts/left_shoe.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        195,
+        1012,
+        337,
+        1100
+      ],
+      "crop_offset": {
+        "x": 195,
+        "y": 1012
+      },
+      "dimensions": {
+        "width": 142,
+        "height": 88
+      },
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "parent": "left_leg",
+      "layer_order": 3,
+      "reconstructed_regions": [],
+      "pixel_count": 8382,
+      "sha256": "130358dbde835c116c409a4511eb25393faf6c8b41ec518eb35374d7b3b9aa0a"
+    },
+    "right_shoe": {
+      "part_id": "right_shoe",
+      "file": "assets/characters/custom/anjali/parts/right_shoe.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        470,
+        1012,
+        612,
+        1100
+      ],
+      "crop_offset": {
+        "x": 470,
+        "y": 1012
+      },
+      "dimensions": {
+        "width": 142,
+        "height": 88
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "parent": "right_leg",
+      "layer_order": 3,
+      "reconstructed_regions": [],
+      "pixel_count": 8380,
+      "sha256": "4076db0b36174e3ed98b3957dbaeecf8b277cbd048fe33985d2969d908f87d5c"
+    },
+    "left_arm": {
+      "part_id": "left_arm",
+      "file": "assets/characters/custom/anjali/parts/left_arm.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        108,
+        343,
+        331,
+        567
+      ],
+      "crop_offset": {
+        "x": 108,
+        "y": 343
+      },
+      "dimensions": {
+        "width": 223,
+        "height": 224
+      },
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "parent": "torso",
+      "layer_order": 4,
+      "reconstructed_regions": [],
+      "pixel_count": 16595,
+      "sha256": "90f72e44680806d3c92e918046c6835e2402fb5bae0d309e97f6779df131eb53"
+    },
+    "right_arm": {
+      "part_id": "right_arm",
+      "file": "assets/characters/custom/anjali/parts/right_arm.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        476,
+        342,
+        699,
+        568
+      ],
+      "crop_offset": {
+        "x": 476,
+        "y": 342
+      },
+      "dimensions": {
+        "width": 223,
+        "height": 226
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "parent": "torso",
+      "layer_order": 4,
+      "reconstructed_regions": [],
+      "pixel_count": 16760,
+      "sha256": "86b2669b44bcccb4e363974273f53ec326c99ea0f0f3c2b23a8bf0bf87548f78"
+    },
+    "left_hand": {
+      "part_id": "left_hand",
+      "file": "assets/characters/custom/anjali/parts/left_hand.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        0,
+        510,
+        125,
+        646
+      ],
+      "crop_offset": {
+        "x": 0,
+        "y": 510
+      },
+      "dimensions": {
+        "width": 125,
+        "height": 136
+      },
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "parent": "left_arm",
+      "layer_order": 5,
+      "reconstructed_regions": [],
+      "pixel_count": 8333,
+      "sha256": "2fff037886de6ca98560d5f29427bbc9883420f07faa68f7c8f06101b1d3e8dd"
+    },
+    "right_hand": {
+      "part_id": "right_hand",
+      "file": "assets/characters/custom/anjali/parts/right_hand.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        682,
+        511,
+        806,
+        646
+      ],
+      "crop_offset": {
+        "x": 682,
+        "y": 511
+      },
+      "dimensions": {
+        "width": 124,
+        "height": 135
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "parent": "right_arm",
+      "layer_order": 5,
+      "reconstructed_regions": [],
+      "pixel_count": 8311,
+      "sha256": "aa76554fa9a3af40c686f65a37a8e70d6622fabc75775d1337577b098a07a350"
+    },
+    "torso": {
+      "part_id": "torso",
+      "file": "assets/characters/custom/anjali/parts/torso.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        258,
+        318,
+        549,
+        635
+      ],
+      "crop_offset": {
+        "x": 258,
+        "y": 318
+      },
+      "dimensions": {
+        "width": 291,
+        "height": 317
+      },
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "parent": "anjali_body",
+      "layer_order": 5,
+      "reconstructed_regions": [],
+      "pixel_count": 70063,
+      "sha256": "56fd516315def198bd7e432c586dae93af7ad56effd41de6f10ac4ed2c7ca619"
+    },
+    "ponytail": {
+      "part_id": "ponytail",
+      "file": "assets/characters/custom/anjali/parts/ponytail.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        440,
+        245,
+        555,
+        369
+      ],
+      "crop_offset": {
+        "x": 440,
+        "y": 245
+      },
+      "dimensions": {
+        "width": 115,
+        "height": 124
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "parent": "head",
+      "layer_order": 6,
+      "reconstructed_regions": [],
+      "pixel_count": 9590,
+      "sha256": "32942dc6c5d31ff7112483ab9404b702968bb7e2139af7f5d524323fee2e0677"
+    },
+    "head": {
+      "part_id": "head",
+      "file": "assets/characters/custom/anjali/parts/head.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        263,
+        72,
+        544,
+        295
+      ],
+      "crop_offset": {
+        "x": 263,
+        "y": 72
+      },
+      "dimensions": {
+        "width": 281,
+        "height": 223
+      },
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "parent": "neck",
+      "layer_order": 7,
+      "reconstructed_regions": [],
+      "pixel_count": 52347,
+      "sha256": "fad587d6ca67d34c21e65582152d399291514d2fef3cc9fe57ec8acb569dd75d"
+    },
+    "hair": {
+      "part_id": "hair",
+      "file": "assets/characters/custom/anjali/parts/hair.png",
+      "mask_type": "polygon",
+      "crop_bbox": [
+        266,
+        0,
+        541,
+        179
+      ],
+      "crop_offset": {
+        "x": 266,
+        "y": 0
+      },
+      "dimensions": {
+        "width": 275,
+        "height": 179
+      },
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "parent": "head",
+      "layer_order": 8,
+      "reconstructed_regions": [],
+      "pixel_count": 24594,
+      "sha256": "836b87fe8bfc36f19c5b71303e610d6bad2d2648cd9b1b1591652642d548d6a1"
+    }
+  },
+  "missing_required_parts": [],
+  "empty_mask_parts": [],
+  "reconstructed_regions": {},
+  "previews": {
+    "parts_contact_sheet": "assets/characters/custom/anjali/previews/parts_contact_sheet.png",
+    "segmentation_annotated": "assets/characters/custom/anjali/previews/segmentation_annotated.png"
+  }
+}

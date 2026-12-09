@@ -1,0 +1,88 @@
+{
+  "source_image": "assets/characters/custom/raju/original/raju.png.png",
+  "refined_image": "assets/characters/custom/raju/refined/raju_refined.png",
+  "original_dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "crop_bbox_in_original": [
+    485,
+    38,
+    786,
+    684
+  ],
+  "refined_dimensions": {
+    "width": 301,
+    "height": 646
+  },
+  "estimated_background_rgb": [
+    239.0,
+    239.0,
+    239.0
+  ],
+  "before_metrics": {
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "alpha_nonzero_bbox": [
+      0,
+      0,
+      322,
+      656
+    ],
+    "solid_core_threshold": 180,
+    "solid_core_bbox": [
+      13,
+      7,
+      308,
+      649
+    ],
+    "pixel_counts": {
+      "total": 211232,
+      "opaque_solid": 65590,
+      "semi_transparent_halo": 24867,
+      "fully_transparent": 120775
+    },
+    "pixel_percentages": {
+      "opaque_solid": 31.05,
+      "semi_transparent_halo": 11.77,
+      "fully_transparent": 57.18
+    }
+  },
+  "after_metrics": {
+    "alpha_min": 0,
+    "alpha_max": 255,
+    "alpha_nonzero_bbox": [
+      2,
+      2,
+      299,
+      644
+    ],
+    "solid_core_threshold": 180,
+    "solid_core_bbox": [
+      2,
+      2,
+      298,
+      644
+    ],
+    "pixel_counts": {
+      "total": 194446,
+      "opaque_solid": 66058,
+      "semi_transparent_halo": 954,
+      "fully_transparent": 127434
+    },
+    "pixel_percentages": {
+      "opaque_solid": 33.97,
+      "semi_transparent_halo": 0.49,
+      "fully_transparent": 65.54
+    }
+  },
+  "shoe_opacity_improvement": {
+    "before_soft_shoe_pixels_pct": 62.06,
+    "after_soft_shoe_pixels_pct": 1.75
+  },
+  "comparison_images": {
+    "white": "assets/characters/custom/raju/refined/comparisons/raju_comparison_white.png",
+    "dark": "assets/characters/custom/raju/refined/comparisons/raju_comparison_dark.png",
+    "checkerboard": "assets/characters/custom/raju/refined/comparisons/raju_comparison_checkerboard.png"
+  }
+}

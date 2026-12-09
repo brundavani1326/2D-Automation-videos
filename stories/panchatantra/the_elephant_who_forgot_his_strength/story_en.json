@@ -1,0 +1,926 @@
+{
+  "story_id": "panchatantra_001_elephant_strength",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "language": "en",
+  "title": "The Elephant Who Forgot His Strength",
+  "moral": "True strength comes from kindness, intelligence and helping others.",
+  "target_audience": "children_aged_4_to_12",
+  "scene_count": 10,
+  "word_count": 358,
+  "checksum_sha256": "2882a28136115815b2abe678db244d0dedcc445fc5c43155886ce767eaf01738",
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "scene_number": 1,
+      "scene_title": "Morning Boast in the Forest Clearing",
+      "narrative_purpose": "Opening hook inside first 15 seconds introducing Gajju's pride in raw muscle and Chikki's playful curiosity.",
+      "location": "enchanted_forest_clearing",
+      "background_id": "enchanted_forest_clearing",
+      "lighting_preset": "morning",
+      "camera": {
+        "shot": "wide_establishing",
+        "zoom": 1.0,
+        "pan": "slow_right"
+      },
+      "transition_in": "fade_in",
+      "transition_out": "crossfade",
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "slot": "left",
+          "entry_action": "walk_in_proud",
+          "exit_action": "stay"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "slot": "right",
+          "entry_action": "hop_in",
+          "exit_action": "stay"
+        }
+      ],
+      "props": [
+        {
+          "prop_id": "forest_stone",
+          "state": "normal",
+          "placement": "mid_left",
+          "interaction": "push"
+        },
+        {
+          "prop_id": "wooden_basket",
+          "state": "filled",
+          "placement": "near_chikki",
+          "interaction": "place"
+        },
+        {
+          "prop_id": "mango_fruit",
+          "state": "normal",
+          "placement": "near_chikki",
+          "interaction": "reveal"
+        }
+      ],
+      "environmental_effects": [
+        "dust_particles",
+        "butterfly"
+      ],
+      "music_mood": "happy",
+      "ambience": "peaceful_forest",
+      "sfx": [
+        "elephant_footsteps",
+        "soft_object_drop"
+      ],
+      "dialogue": [
+        {
+          "line_id": "s01_l01",
+          "speaker_id": "narrator",
+          "speaker_label": "Narrator",
+          "language": "en",
+          "text": "Golden morning light wakes the banyan forest, where young Gajju thinks big muscles solve every single puzzle.",
+          "emotion": "curious",
+          "intensity": 0.75,
+          "action": "narrate_opening",
+          "listener_reaction": "head_nodding",
+          "pause_after_s": 0.7,
+          "word_count": 17
+        },
+        {
+          "line_id": "s01_l02",
+          "speaker_id": "gajju_elephant",
+          "speaker_label": "Gajju",
+          "language": "en",
+          "text": "Watch closely, Chikki! One gentle nudge with my trunk rolls heavy boulders like little pebbles!",
+          "emotion": "happy",
+          "intensity": 0.85,
+          "action": "trunk_movement",
+          "listener_reaction": "head_nodding",
+          "pause_after_s": 0.6,
+          "word_count": 15
+        },
+        {
+          "line_id": "s01_l03",
+          "speaker_id": "chikki_squirrel",
+          "speaker_label": "Chikki",
+          "language": "en",
+          "text": "Whoa, Gajju, you really are mighty! Still, do big muscles help with tiny delicate treasures too?",
+          "emotion": "curious",
+          "intensity": 0.8,
+          "action": "paw_gestures",
+          "listener_reaction": "idle",
+          "pause_after_s": 0.6,
+          "word_count": 16
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_02",
+      "scene_number": 2,
+      "scene_title": "Chikki's Sparkling Golden Seed",
+      "narrative_purpose": "Introduce Chikki's flower garden and the magical golden seed goal that drives teamwork.",
+      "location": "chikki_flower_garden",
+      "background_id": "chikki_flower_garden",
+      "lighting_preset": "morning",
+      "camera": {
+        "shot": "medium_two_shot",
+        "zoom": 1.08,
+        "pan": "center"
+      },
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "slot": "left",
+          "entry_action": "walk_in",
+          "exit_action": "stay"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "slot": "right",
+          "entry_action": "scamper_in",
+          "exit_action": "stay"
+        }
+      ],
+      "props": [
+        {
+          "prop_id": "colorful_flower_plant",
+          "state": "healthy",
+          "placement": "garden_right",
+          "interaction": "place"
+        },
+        {
+          "prop_id": "golden_seed",
+          "state": "glowing",
+          "placement": "chikki_paw",
+          "interaction": "reveal"
+        },
+        {
+          "prop_id": "soil_pile",
+          "state": "normal",
+          "placement": "garden_center",
+          "interaction": "plant"
+        }
+      ],
+      "environmental_effects": [
+        "magical_sparkles",
+        "flower_petals"
+      ],
+      "music_mood": "curious",
+      "ambience": "forest_garden_ambience",
+      "sfx": [
+        "magical_discovery_chime",
+        "squirrel_footsteps"
+      ],
+      "dialogue": [
+        {
+          "line_id": "s02_l01",
+          "speaker_id": "chikki_squirrel",
+          "speaker_label": "Chikki",
+          "language": "en",
+          "text": "Come see my garden! Look at this glowing golden seed waiting for soft soil and cool water!",
+          "emotion": "excited",
+          "intensity": 0.9,
+          "action": "happy_reaction",
+          "listener_reaction": "head_nodding",
+          "pause_after_s": 0.6,
+          "word_count": 17
+        },
+        {
+          "line_id": "s02_l02",
+          "speaker_id": "gajju_elephant",
+          "speaker_label": "Gajju",
+          "language": "en",
+          "text": "Leave the hard work to me! I will march to the trail, fetch water fast, and make it sprout!",
+          "emotion": "happy",
+          "intensity": 0.8,
+          "action": "trunk_movement",
+          "listener_reaction": "happy_reaction",
+          "pause_after_s": 0.6,
+          "word_count": 19
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_03",
+      "scene_number": 3,
+      "scene_title": "A Fallen Branch Blocks the Way",
+      "narrative_purpose": "Show physical strength succeeding easily on a sturdy obstacle while foreshadowing careless speed.",
+      "location": "forest_pathway",
+      "background_id": "forest_pathway",
+      "lighting_preset": "day",
+      "camera": {
+        "shot": "wide_action",
+        "zoom": 1.0,
+        "pan": "left_to_right"
+      },
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "slot": "left",
+          "entry_action": "walk_in",
+          "exit_action": "walk_out_right"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "slot": "right",
+          "entry_action": "hop_in",
+          "exit_action": "scamper_out"
+        }
+      ],
+      "props": [
+        {
+          "prop_id": "fallen_branch",
+          "state": "normal",
+          "placement": "center_path",
+          "interaction": "push"
+        },
+        {
+          "prop_id": "large_green_leaf",
+          "state": "normal",
+          "placement": "foreground_right",
+          "interaction": "place"
+        },
+        {
+          "prop_id": "forest_stone",
+          "state": "normal",
+          "placement": "mid_left",
+          "interaction": "place"
+        }
+      ],
+      "environmental_effects": [
+        "falling_leaves",
+        "dust_particles"
+      ],
+      "music_mood": "curious",
+      "ambience": "gentle_wind_leaves",
+      "sfx": [
+        "branch_movement",
+        "leaf_rustling"
+      ],
+      "dialogue": [
+        {
+          "line_id": "s03_l01",
+          "speaker_id": "narrator",
+          "speaker_label": "Narrator",
+          "language": "en",
+          "text": "Halfway down the forest pathway, a crooked fallen branch stretched right across their road.",
+          "emotion": "surprised",
+          "intensity": 0.75,
+          "action": "narrate_transition",
+          "listener_reaction": "idle",
+          "pause_after_s": 0.6,
+          "word_count": 14
+        },
+        {
+          "line_id": "s03_l02",
+          "speaker_id": "gajju_elephant",
+          "speaker_label": "Gajju",
+          "language": "en",
+          "text": "Stand back, little friend! Heave-ho, away goes this thorny log in a flash!",
+          "emotion": "excited",
+          "intensity": 0.85,
+          "action": "trunk_movement",
+          "listener_reaction": "head_nodding",
+          "pause_after_s": 0.55,
+          "word_count": 13
+        },
+        {
+          "line_id": "s03_l03",
+          "speaker_id": "chikki_squirrel",
+          "speaker_label": "Chikki",
+          "language": "en",
+          "text": "Careful, Gajju! Leaves went flying everywhere! Slow steps keep the forest safe.",
+          "emotion": "scared",
+          "intensity": 0.7,
+          "action": "paw_gestures",
+          "listener_reaction": "idle",
+          "pause_after_s": 0.6,
+          "word_count": 12
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_04",
+      "scene_number": 4,
+      "scene_title": "Oops! Trouble in Chikki's Garden",
+      "narrative_purpose": "Deliver the central child-friendly conflict: Gajju's careless strength damages Chikki's flowers.",
+      "location": "chikki_flower_garden",
+      "background_id": "chikki_flower_garden",
+      "lighting_preset": "day",
+      "camera": {
+        "shot": "medium_dramatic",
+        "zoom": 1.12,
+        "pan": "center"
+      },
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "slot": "left",
+          "entry_action": "rush_in",
+          "exit_action": "stay"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "slot": "right",
+          "entry_action": "jump_in",
+          "exit_action": "stay"
+        }
+      ],
+      "props": [
+        {
+          "prop_id": "colorful_flower_plant",
+          "state": "damaged",
+          "placement": "garden_right",
+          "interaction": "damage"
+        },
+        {
+          "prop_id": "watering_pot",
+          "state": "tilted",
+          "placement": "garden_center",
+          "interaction": "drop"
+        },
+        {
+          "prop_id": "forest_stone",
+          "state": "normal",
+          "placement": "garden_right",
+          "interaction": "push"
+        },
+        {
+          "prop_id": "golden_seed",
+          "state": "planted",
+          "placement": "garden_center",
+          "interaction": "plant"
+        }
+      ],
+      "environmental_effects": [
+        "dust_particles"
+      ],
+      "music_mood": "suspense",
+      "ambience": "forest_garden_ambience",
+      "sfx": [
+        "elephant_footsteps",
+        "soft_object_drop"
+      ],
+      "dialogue": [
+        {
+          "line_id": "s04_l01",
+          "speaker_id": "narrator",
+          "speaker_label": "Narrator",
+          "language": "en",
+          "text": "Hurrying back with full speed, Gajju tripped near the garden rim and nudged a heavy stone onto Chikki's blossoms.",
+          "emotion": "surprised",
+          "intensity": 0.85,
+          "action": "narrate_conflict",
+          "listener_reaction": "idle",
+          "pause_after_s": 0.65,
+          "word_count": 19
+        },
+        {
+          "line_id": "s04_l02",
+          "speaker_id": "chikki_squirrel",
+          "speaker_label": "Chikki",
+          "language": "en",
+          "text": "Oh no, Gajju! You hurried without looking, and now the heavy stone bent my blooming flowers!",
+          "emotion": "angry",
+          "intensity": 0.78,
+          "action": "paw_gestures",
+          "listener_reaction": "sad_droop",
+          "pause_after_s": 0.65,
+          "word_count": 16
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_05",
+      "scene_number": 5,
+      "scene_title": "Where Strength Alone Cannot Help",
+      "narrative_purpose": "Emotional turning point: Gajju realizes brute strength alone risks snapping fragile stems.",
+      "location": "chikki_flower_garden",
+      "background_id": "chikki_flower_garden",
+      "lighting_preset": "day",
+      "camera": {
+        "shot": "close_emotional",
+        "zoom": 1.18,
+        "pan": "left"
+      },
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "slot": "left",
+          "entry_action": "stay",
+          "exit_action": "stay"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "slot": "right",
+          "entry_action": "stay",
+          "exit_action": "stay"
+        }
+      ],
+      "props": [
+        {
+          "prop_id": "colorful_flower_plant",
+          "state": "damaged",
+          "placement": "garden_right",
+          "interaction": "damage"
+        },
+        {
+          "prop_id": "forest_stone",
+          "state": "normal",
+          "placement": "garden_right",
+          "interaction": "place"
+        },
+        {
+          "prop_id": "soil_pile",
+          "state": "normal",
+          "placement": "garden_center",
+          "interaction": "place"
+        }
+      ],
+      "environmental_effects": [
+        "falling_leaves"
+      ],
+      "music_mood": "sad",
+      "ambience": "gentle_wind_leaves",
+      "sfx": [
+        "gentle_surprise_effect"
+      ],
+      "dialogue": [
+        {
+          "line_id": "s05_l01",
+          "speaker_id": "gajju_elephant",
+          "speaker_label": "Gajju",
+          "language": "en",
+          "text": "I am truly sorry, Chikki... Whenever my thick trunk tugs this rock, tiny stems tremble beneath it.",
+          "emotion": "sad",
+          "intensity": 0.9,
+          "action": "head_nodding",
+          "listener_reaction": "head_nodding",
+          "pause_after_s": 0.75,
+          "word_count": 17
+        },
+        {
+          "line_id": "s05_l02",
+          "speaker_id": "gajju_elephant",
+          "speaker_label": "Gajju",
+          "language": "en",
+          "text": "My strength feels too clumsy right now. If I pull alone, I might bruise your golden seed too.",
+          "emotion": "scared",
+          "intensity": 0.75,
+          "action": "idle",
+          "listener_reaction": "head_nodding",
+          "pause_after_s": 0.7,
+          "word_count": 18
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_06",
+      "scene_number": 6,
+      "scene_title": "Chikki's Clever Gentle Plan",
+      "narrative_purpose": "Problem-solving turning point: Chikki pairs clever gentle care with Gajju's steady strength.",
+      "location": "chikki_flower_garden",
+      "background_id": "chikki_flower_garden",
+      "lighting_preset": "day",
+      "camera": {
+        "shot": "medium_two_shot",
+        "zoom": 1.1,
+        "pan": "center"
+      },
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "slot": "left",
+          "entry_action": "stay",
+          "exit_action": "stay"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "slot": "right",
+          "entry_action": "step_closer",
+          "exit_action": "stay"
+        }
+      ],
+      "props": [
+        {
+          "prop_id": "large_green_leaf",
+          "state": "normal",
+          "placement": "chikki_paw",
+          "interaction": "carry"
+        },
+        {
+          "prop_id": "soil_pile",
+          "state": "normal",
+          "placement": "garden_center",
+          "interaction": "place"
+        },
+        {
+          "prop_id": "forest_stone",
+          "state": "normal",
+          "placement": "garden_right",
+          "interaction": "pick_up"
+        },
+        {
+          "prop_id": "colorful_flower_plant",
+          "state": "damaged",
+          "placement": "garden_right",
+          "interaction": "place"
+        }
+      ],
+      "environmental_effects": [
+        "butterfly"
+      ],
+      "music_mood": "curious",
+      "ambience": "forest_garden_ambience",
+      "sfx": [
+        "squirrel_footsteps",
+        "leaf_rustling"
+      ],
+      "dialogue": [
+        {
+          "line_id": "s06_l01",
+          "speaker_id": "chikki_squirrel",
+          "speaker_label": "Chikki",
+          "language": "en",
+          "text": "Wait, Gajju! Do not fret! Together we can lift cleanly if your trunk holds the stone from above.",
+          "emotion": "curious",
+          "intensity": 0.8,
+          "action": "paw_gestures",
+          "listener_reaction": "head_nodding",
+          "pause_after_s": 0.65,
+          "word_count": 18
+        },
+        {
+          "line_id": "s06_l02",
+          "speaker_id": "chikki_squirrel",
+          "speaker_label": "Chikki",
+          "language": "en",
+          "text": "My tiny paws will tuck cool soft soil around each root with this smooth green leaf!",
+          "emotion": "happy",
+          "intensity": 0.85,
+          "action": "paw_gestures",
+          "listener_reaction": "happy_reaction",
+          "pause_after_s": 0.6,
+          "word_count": 16
+        },
+        {
+          "line_id": "s06_l03",
+          "speaker_id": "gajju_elephant",
+          "speaker_label": "Gajju",
+          "language": "en",
+          "text": "That makes complete sense, Chikki. Steady strength guided by clever kindness will keep every stem safe.",
+          "emotion": "neutral",
+          "intensity": 0.7,
+          "action": "head_nodding",
+          "listener_reaction": "head_nodding",
+          "pause_after_s": 0.6,
+          "word_count": 16
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_07",
+      "scene_number": 7,
+      "scene_title": "Collecting Pure River Water",
+      "narrative_purpose": "Scenic teamwork moment at the riverbank filling the watering pot together.",
+      "location": "forest_riverbank",
+      "background_id": "forest_riverbank",
+      "lighting_preset": "day",
+      "camera": {
+        "shot": "wide_pan",
+        "zoom": 1.0,
+        "pan": "slow_left"
+      },
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "slot": "left",
+          "entry_action": "walk_in",
+          "exit_action": "walk_out_left"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "slot": "right",
+          "entry_action": "hop_in",
+          "exit_action": "hop_out"
+        }
+      ],
+      "props": [
+        {
+          "prop_id": "watering_pot",
+          "state": "standing",
+          "placement": "gajju_trunk",
+          "interaction": "carry"
+        },
+        {
+          "prop_id": "forest_stone",
+          "state": "normal",
+          "placement": "riverbank_stone",
+          "interaction": "place"
+        },
+        {
+          "prop_id": "wooden_basket",
+          "state": "empty",
+          "placement": "near_chikki",
+          "interaction": "place"
+        }
+      ],
+      "environmental_effects": [
+        "water_droplets",
+        "butterfly"
+      ],
+      "music_mood": "happy",
+      "ambience": "flowing_river",
+      "sfx": [
+        "water_splash",
+        "elephant_footsteps"
+      ],
+      "dialogue": [
+        {
+          "line_id": "s07_l01",
+          "speaker_id": "narrator",
+          "speaker_label": "Narrator",
+          "language": "en",
+          "text": "Side by side by the singing stream, small paws balanced the copper pot while a gentle trunk lifted it full.",
+          "emotion": "happy",
+          "intensity": 0.75,
+          "action": "narrate_journey",
+          "listener_reaction": "idle",
+          "pause_after_s": 0.6,
+          "word_count": 20
+        },
+        {
+          "line_id": "s07_l02",
+          "speaker_id": "chikki_squirrel",
+          "speaker_label": "Chikki",
+          "language": "en",
+          "text": "Not one splash on the mossy pebbles! Hurry gently back to the flowers, Gajju!",
+          "emotion": "excited",
+          "intensity": 0.85,
+          "action": "happy_reaction",
+          "listener_reaction": "happy_reaction",
+          "pause_after_s": 0.55,
+          "word_count": 14
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_08",
+      "scene_number": 8,
+      "scene_title": "Kindness Restores the Garden",
+      "narrative_purpose": "Warm payoff: slow pouring water and careful tending restore flowers and sprout the golden seed.",
+      "location": "chikki_flower_garden",
+      "background_id": "chikki_flower_garden",
+      "lighting_preset": "sunset",
+      "camera": {
+        "shot": "medium_two_shot",
+        "zoom": 1.1,
+        "pan": "center"
+      },
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "slot": "left",
+          "entry_action": "walk_in",
+          "exit_action": "stay"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "slot": "right",
+          "entry_action": "scamper_in",
+          "exit_action": "stay"
+        }
+      ],
+      "props": [
+        {
+          "prop_id": "watering_pot",
+          "state": "pouring_water",
+          "placement": "gajju_trunk",
+          "interaction": "water"
+        },
+        {
+          "prop_id": "colorful_flower_plant",
+          "state": "restored",
+          "placement": "garden_right",
+          "interaction": "restore"
+        },
+        {
+          "prop_id": "growing_plant",
+          "state": "growing",
+          "placement": "garden_center",
+          "interaction": "restore"
+        },
+        {
+          "prop_id": "golden_seed",
+          "state": "planted",
+          "placement": "garden_center",
+          "interaction": "plant"
+        }
+      ],
+      "environmental_effects": [
+        "water_droplets",
+        "magical_sparkles"
+      ],
+      "music_mood": "uplifting",
+      "ambience": "forest_garden_ambience",
+      "sfx": [
+        "water_pouring",
+        "flower_restoration_chime"
+      ],
+      "dialogue": [
+        {
+          "line_id": "s08_l01",
+          "speaker_id": "gajju_elephant",
+          "speaker_label": "Gajju",
+          "language": "en",
+          "text": "Steady now... just a soft silver sprinkle like gentle spring rain... Look at the leaves drinking!",
+          "emotion": "curious",
+          "intensity": 0.8,
+          "action": "trunk_movement",
+          "listener_reaction": "head_nodding",
+          "pause_after_s": 0.65,
+          "word_count": 16
+        },
+        {
+          "line_id": "s08_l02",
+          "speaker_id": "chikki_squirrel",
+          "speaker_label": "Chikki",
+          "language": "en",
+          "text": "Oh wow, Gajju! Our flowers are standing tall again, and the golden seed is already sprouting green!",
+          "emotion": "surprised",
+          "intensity": 0.9,
+          "action": "happy_reaction",
+          "listener_reaction": "happy_reaction",
+          "pause_after_s": 0.6,
+          "word_count": 17
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_09",
+      "scene_number": 9,
+      "scene_title": "Sharing Harvest & Joy in Sunset Glow",
+      "narrative_purpose": "Joyful celebration showcasing friendship, fully grown blossoms, and sharing mangoes.",
+      "location": "enchanted_forest_clearing",
+      "background_id": "enchanted_forest_clearing",
+      "lighting_preset": "sunset",
+      "camera": {
+        "shot": "wide_warm",
+        "zoom": 1.0,
+        "pan": "center"
+      },
+      "transition_in": "crossfade",
+      "transition_out": "crossfade",
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "slot": "left",
+          "entry_action": "walk_in",
+          "exit_action": "stay"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "slot": "right",
+          "entry_action": "hop_in",
+          "exit_action": "stay"
+        }
+      ],
+      "props": [
+        {
+          "prop_id": "growing_plant",
+          "state": "fully_grown",
+          "placement": "garden_center",
+          "interaction": "reveal"
+        },
+        {
+          "prop_id": "wooden_basket",
+          "state": "filled",
+          "placement": "center_ground",
+          "interaction": "place"
+        },
+        {
+          "prop_id": "mango_fruit",
+          "state": "normal",
+          "placement": "chikki_paw",
+          "interaction": "carry"
+        }
+      ],
+      "environmental_effects": [
+        "flower_petals",
+        "magical_sparkles"
+      ],
+      "music_mood": "uplifting",
+      "ambience": "peaceful_forest",
+      "sfx": [
+        "squirrel_jumping",
+        "happy_achievement_effect"
+      ],
+      "dialogue": [
+        {
+          "line_id": "s09_l01",
+          "speaker_id": "chikki_squirrel",
+          "speaker_label": "Chikki",
+          "language": "en",
+          "text": "Sweet forest mangoes for my strongest, kindest helper! Even a little squirrel's plan shines with a good friend.",
+          "emotion": "happy",
+          "intensity": 0.9,
+          "action": "happy_reaction",
+          "listener_reaction": "happy_reaction",
+          "pause_after_s": 0.6,
+          "word_count": 18
+        },
+        {
+          "line_id": "s09_l02",
+          "speaker_id": "gajju_elephant",
+          "speaker_label": "Gajju",
+          "language": "en",
+          "text": "Haha! Today I discovered something grander than moving rocks: thoughtful care makes strength truly shine!",
+          "emotion": "excited",
+          "intensity": 0.85,
+          "action": "trunk_movement",
+          "listener_reaction": "happy_reaction",
+          "pause_after_s": 0.65,
+          "word_count": 15
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_10",
+      "scene_number": 10,
+      "scene_title": "The Moral — True Strength",
+      "narrative_purpose": "Warm, memorable closing moral framed over the restored flower garden at sunset.",
+      "location": "chikki_flower_garden",
+      "background_id": "chikki_flower_garden",
+      "lighting_preset": "sunset",
+      "camera": {
+        "shot": "wide_closing",
+        "zoom": 1.0,
+        "pan": "slow_pull_back"
+      },
+      "transition_in": "crossfade",
+      "transition_out": "fade_out",
+      "characters": [
+        {
+          "character_id": "gajju_elephant",
+          "slot": "left",
+          "entry_action": "stay",
+          "exit_action": "wave_goodbye"
+        },
+        {
+          "character_id": "chikki_squirrel",
+          "slot": "right",
+          "entry_action": "stay",
+          "exit_action": "wave_goodbye"
+        }
+      ],
+      "props": [
+        {
+          "prop_id": "colorful_flower_plant",
+          "state": "restored",
+          "placement": "garden_right",
+          "interaction": "glow"
+        },
+        {
+          "prop_id": "growing_plant",
+          "state": "fully_grown",
+          "placement": "garden_center",
+          "interaction": "glow"
+        }
+      ],
+      "environmental_effects": [
+        "magical_sparkles",
+        "flower_petals"
+      ],
+      "music_mood": "uplifting",
+      "ambience": "forest_garden_ambience",
+      "sfx": [
+        "happy_achievement_effect"
+      ],
+      "dialogue": [
+        {
+          "line_id": "s10_l01",
+          "speaker_id": "narrator",
+          "speaker_label": "Narrator",
+          "language": "en",
+          "text": "And so Gajju remembered forever: true strength comes from kindness, intelligence, and helping others together.",
+          "emotion": "happy",
+          "intensity": 0.85,
+          "action": "narrate_moral",
+          "listener_reaction": "happy_reaction",
+          "pause_after_s": 1.0,
+          "word_count": 15
+        }
+      ]
+    }
+  ]
+}

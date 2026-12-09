@@ -1,0 +1,24 @@
+{
+  "ambience_id": "peaceful_forest",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "display_name": "Peaceful Forest Ambience",
+  "category": "ambience",
+  "loopable": true,
+  "tags": [
+    "forest",
+    "clearing",
+    "peaceful",
+    "birds"
+  ],
+  "generation_method": "procedural_environmental_ambience_48khz",
+  "asset_path": "assets/themes/panchatantra/audio/ambience/peaceful_forest.mp3",
+  "ffmpeg_verified": true,
+  "duration_seconds": 16.0,
+  "sample_rate": 48000,
+  "peak_linear": 0.58,
+  "rms_linear": 0.0672,
+  "file_size_bytes": 385388,
+  "source_attribution": "StoryToon Phase 2C Procedural Environmental Audio",
+  "licensing_info": "Project Original Procedural Audio - Internal StoryToon License",
+  "approval_status": "pending_review"
+}

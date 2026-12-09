@@ -1,0 +1,30 @@
+{
+  "track_id": "gentle_sadness",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "display_name": "Gentle Sadness",
+  "mood": "sad",
+  "mood_tags": [
+    "sad",
+    "empathy",
+    "gentle",
+    "emotional"
+  ],
+  "tags": [
+    "sad",
+    "gentle",
+    "emotional",
+    "panchatantra"
+  ],
+  "loopable": true,
+  "generation_method": "procedural_multi_voice_synthesis_48khz",
+  "asset_path": "assets/themes/panchatantra/music/gentle_sadness.mp3",
+  "ffmpeg_verified": true,
+  "duration_seconds": 32.0,
+  "sample_rate": 48000,
+  "peak_linear": 0.72,
+  "rms_linear": 0.2138,
+  "file_size_bytes": 769580,
+  "source_attribution": "StoryToon Phase 2C Procedural Audio Synthesis",
+  "licensing_info": "Project Original Procedural Audio - Internal StoryToon License",
+  "approval_status": "pending_review"
+}

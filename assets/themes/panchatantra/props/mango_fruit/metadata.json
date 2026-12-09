@@ -1,0 +1,71 @@
+{
+  "prop_id": "mango_fruit",
+  "display_name": "Mango Fruit",
+  "category": "food",
+  "width": 160,
+  "height": 160,
+  "ground_anchor": {
+    "x": 80,
+    "y": 136
+  },
+  "hold_anchor": {
+    "x": 80,
+    "y": 76
+  },
+  "default_state": "normal",
+  "states": [
+    "normal"
+  ],
+  "supported_interactions": [
+    "pick_up",
+    "carry",
+    "drop",
+    "place",
+    "reveal"
+  ],
+  "is_animated": false,
+  "recommended_depth": "foreground",
+  "tags": [
+    "fruit",
+    "mango",
+    "food",
+    "sharing",
+    "panchatantra"
+  ],
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "asset_path": "assets/themes/panchatantra/props/mango_fruit/prop.svg",
+  "state_files": {
+    "normal": "assets/themes/panchatantra/props/mango_fruit/normal.svg"
+  },
+  "preview_path": "assets/themes/panchatantra/props/mango_fruit/preview.png",
+  "attachment_points": {
+    "gajju_trunk": {
+      "character_id": "gajju_elephant",
+      "joint": "trunk_tip",
+      "local_anchor": {
+        "x": 80,
+        "y": 76
+      },
+      "recommended_scale": 0.88
+    },
+    "chikki_paw": {
+      "character_id": "chikki_squirrel",
+      "joint": "right_paw",
+      "local_anchor": {
+        "x": 80,
+        "y": 76
+      },
+      "recommended_scale": 0.56
+    },
+    "ground_front": {
+      "local_anchor": {
+        "x": 80,
+        "y": 136
+      },
+      "recommended_scale": 1.0
+    }
+  },
+  "source_attribution": "StoryToon Phase 2C Procedural Storybook SVG",
+  "licensing_info": "Project Original Asset - Internal StoryToon License",
+  "approval_status": "pending_review"
+}

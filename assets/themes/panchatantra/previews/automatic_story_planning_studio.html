@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StoryToon Phase 5 — Automatic Story Planning Review Studio</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Noto Sans Telugu", "Segoe UI", Arial, sans-serif;
+    background: #0f172a; color: #f8fafc;
+  }
+  header {
+    padding: 18px 28px; background: #1e293b; border-bottom: 1px solid #334155;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 20px; color: #fde68a; }
+  select, button {
+    background: #0f172a; color: #f8fafc; border: 1px solid #475569;
+    border-radius: 8px; padding: 8px 12px; font-size: 14px; cursor: pointer;
+  }
+  .grid {
+    display: grid; grid-template-columns: 360px 1fr; gap: 18px; padding: 20px 28px;
+  }
+  .card {
+    background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 16px;
+  }
+  .card h2 { margin: 0 0 10px; font-size: 16px; color: #93c5fd; }
+  .pill {
+    display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 2px;
+  }
+  .ok { background: #14532d; color: #bbf7d0; }
+  .warn { background: #78350f; color: #fde68a; }
+  .err { background: #7f1d1d; color: #fecaca; }
+  .scene { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 12px; }
+  .turn { border-left: 3px solid #38bdf8; padding-left: 10px; margin: 8px 0; font-size: 14px; }
+  code { color: #cbd5e1; font-size: 12px; word-break: break-all; }
+</style>
+</head>
+<body>
+<header>
+  <h1>StoryToon Phase 5 — Automatic Script Analysis &amp; Story Planning Studio</h1>
+  <div>
+    <label>Analyzed Blueprint:
+      <select id="bpSelect"></select>
+    </label>
+  </div>
+</header>
+<div class="grid">
+  <div>
+    <div class="card" id="metaCard"></div>
+    <div class="card" id="capCard"></div>
+    <div class="card" id="compCard"></div>
+  </div>
+  <div>
+    <div class="card">
+      <h2>Scene-by-Scene Automated Plan &amp; Dialogue Preservation</h2>
+      <div id="scenesWrap"></div>
+    </div>
+  </div>
+</div>
+<script>
+const BLUEPRINTS = {"english_sample": {"schema_version": "1.0", "story_id": "the_echoing_bamboo_trail", "title": "The Echoing Bamboo Trail", "moral": "Kind words return to us like gentle echoes in the forest.", "language": "en", "source_format": "md", "script_checksums": {"raw_sha256": "064d84fb6bf81a27da008e609535476e2eb595b796a58e9986aa5d057fc80541", "normalized_sha256": "0459522b3a92421db49f2c654847e7129fb25f75c3a4e37ae2b9db221204b148"}, "analysis_mode": "deterministic_parser", "model_compatibility": {"configured_model": "gemini-3.5-flash-lite", "compatible": true, "recommended_models": ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"], "google_genai_sdk_installed": true, "live_api_call_made": false}, "approval": {"required": true, "approved": false, "status": "pending_approval", "script_sha256": "0459522b3a92421db49f2c654847e7129fb25f75c3a4e37ae2b9db221204b148"}, "cast": {"character_ids": ["gajju_elephant", "chikki_squirrel", "koko_monkey"], "gemini_voices": {"narrator": {"voice_profile_id": "narrator_gemini_en", "voice_id": "sulafat", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "gajju_elephant": {"voice_profile_id": "gajju_gemini_en", "voice_id": "achird", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "chikki_squirrel": {"voice_profile_id": "chikki_gemini_en", "voice_id": "leda", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "koko_monkey": {"voice_profile_id": "koko_gemini_en", "voice_id": "puck", "provider": "google_gemini_tts", "approval_status": "pending_review"}}}, "requirements": {"characters": ["gajju_elephant", "chikki_squirrel", "koko_monkey"], "backgrounds": ["bamboo_forest_v2", "forest_pathway_v2"], "props": [], "pruned_unnecessary_props": ["golden_crown"], "consolidated_background_hops": 0}, "capability_report": {"language": "en", "resolved_characters": ["gajju_elephant", "chikki_squirrel", "koko_monkey"], "missing_characters": [], "resolved_backgrounds": ["bamboo_forest_v2", "forest_pathway_v2"], "missing_backgrounds": [], "resolved_props": [], "missing_props": [], "supported_actions": [{"character_id": "gajju_elephant", "action": "walking"}, {"character_id": "chikki_squirrel", "action": "walking"}, {"character_id": "koko_monkey", "action": "talking"}, {"character_id": "gajju_elephant", "action": "listening"}, {"character_id": "chikki_squirrel", "action": "talking"}], "unsupported_actions": [], "resolved_voices": {"narrator": {"voice_profile_id": "narrator_gemini_en", "voice_id": "sulafat", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "gajju_elephant": {"voice_profile_id": "gajju_gemini_en", "voice_id": "achird", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "chikki_squirrel": {"voice_profile_id": "chikki_gemini_en", "voice_id": "leda", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "koko_monkey": {"voice_profile_id": "koko_gemini_en", "voice_id": "puck", "provider": "google_gemini_tts", "approval_status": "pending_review"}}, "missing_voices": [], "pending_review_assets": ["character:gajju_elephant", "character:chikki_squirrel", "character:koko_monkey", "background:bamboo_forest_v2", "background:forest_pathway_v2"], "all_capabilities_available": true, "ready_for_automated_production": false}, "complexity_report": {"total_beats": 6, "simple_action_beats": 6, "simple_action_ratio": 1.0, "min_required_simple_ratio": 0.7, "complicated_actions_flagged": [], "unnecessary_bg_switches": 0, "excessive_prop_scenes": [], "complexity_score": 0.0, "complexity_tier": "simple_natural", "recommendations": [], "passed": true}, "duration_summary": {"total_estimated_seconds": 34.77, "maximum_duration_seconds": 300.0, "within_hard_limit": true}, "scenes": [{"scene_id": "scene_01", "scene_number": 1, "scene_title": "Scene 1: Morning Walk Along the Forest Trail", "background_id": "forest_pathway_v2", "background_status": "registered", "lighting_preset": "morning", "camera_plan": {"shot_type": "establishing_pan", "screen_direction": "left_to_right"}, "participants": [{"character_id": "gajju_elephant", "x": 678.4, "y": 942.0, "initial_facing": "right"}, {"character_id": "chikki_squirrel", "x": 1241.6, "y": 942.0, "initial_facing": "left"}], "props": [], "turns": [{"turn_id": "s1_t1", "speaker_id": "narrator", "listeners": ["gajju_elephant", "chikki_squirrel"], "narration_or_dialogue": "narration", "text": "Three cheerful friends walked steadily down the warm sunlit forest pathway together.", "emotion": "happy", "action": "walking", "facing_map": {"gajju_elephant": "right", "chikki_squirrel": "left"}, "camera_shot": "establishing_pan", "estimated_duration_seconds": 5.91}, {"turn_id": "s1_t2", "speaker_id": "gajju_elephant", "listeners": ["chikki_squirrel"], "narration_or_dialogue": "dialogue", "text": "Look how bright the forest leaves shine this morning, my friends!", "emotion": "happy", "action": "walking", "facing_map": {"gajju_elephant": "right", "chikki_squirrel": "left"}, "camera_shot": "establishing_pan", "estimated_duration_seconds": 5.67}, {"turn_id": "s1_t3", "speaker_id": "chikki_squirrel", "listeners": ["gajju_elephant"], "narration_or_dialogue": "dialogue", "text": "I wonder what gentle sound we will hear up ahead in the bamboo grove!", "emotion": "curious", "action": "walking", "facing_map": {"chikki_squirrel": "left", "gajju_elephant": "right"}, "camera_shot": "establishing_pan", "estimated_duration_seconds": 6.45}], "estimated_duration_seconds": 18.83}, {"scene_id": "scene_02", "scene_number": 2, "scene_title": "Scene 2: Resting in the Bamboo Forest", "background_id": "bamboo_forest_v2", "background_status": "registered", "lighting_preset": "morning", "camera_plan": {"shot_type": "medium_conversation", "screen_direction": "left_to_right"}, "participants": [{"character_id": "koko_monkey", "x": 518.0, "y": 935.0, "initial_facing": "right"}, {"character_id": "gajju_elephant", "x": 960.0, "y": 935.0, "initial_facing": "right"}, {"character_id": "chikki_squirrel", "x": 1402.0, "y": 935.0, "initial_facing": "left"}], "props": [], "turns": [{"turn_id": "s2_t1", "speaker_id": "koko_monkey", "listeners": ["gajju_elephant", "chikki_squirrel"], "narration_or_dialogue": "dialogue", "text": "Welcome to the bamboo grove! Listen how softly the tall stalks whisper when the breeze blows.", "emotion": "happy", "action": "talking", "facing_map": {"koko_monkey": "right", "gajju_elephant": "left", "chikki_squirrel": "left"}, "camera_shot": "medium_conversation", "estimated_duration_seconds": 6.96}, {"turn_id": "s2_t2", "speaker_id": "gajju_elephant", "listeners": ["koko_monkey", "chikki_squirrel"], "narration_or_dialogue": "dialogue", "text": "Kind words sound just like music here.", "emotion": "happy", "action": "listening", "facing_map": {"gajju_elephant": "left", "koko_monkey": "right", "chikki_squirrel": "left"}, "camera_shot": "medium_conversation", "estimated_duration_seconds": 3.77}, {"turn_id": "s2_t3", "speaker_id": "chikki_squirrel", "listeners": ["koko_monkey", "gajju_elephant"], "narration_or_dialogue": "dialogue", "text": "Let us always speak gently so every friend feels happy!", "emotion": "happy", "action": "talking", "facing_map": {"chikki_squirrel": "left", "koko_monkey": "right", "gajju_elephant": "right"}, "camera_shot": "medium_conversation", "estimated_duration_seconds": 4.41}], "estimated_duration_seconds": 15.94}]}, "telugu_sample": {"schema_version": "1.0", "story_id": "custom_story", "title": "జలపాతం వద్ద స్నేహం", "moral": "ఐకమత్యమే మన అందరికీ బలం.", "language": "te", "source_format": "txt", "script_checksums": {"raw_sha256": "283479e2422ccfa6261c1f390d655dc7218bb45e4a983e16ad3363825d2ddd7d", "normalized_sha256": "037659ca72d722a1dae86f558c94c5ccac0773abb4a9b6f4a1c57d75dfe2260d"}, "analysis_mode": "deterministic_parser", "model_compatibility": {"configured_model": "gemini-3.5-flash-lite", "compatible": true, "recommended_models": ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"], "google_genai_sdk_installed": true, "live_api_call_made": false}, "approval": {"required": true, "approved": false, "status": "pending_approval", "script_sha256": "037659ca72d722a1dae86f558c94c5ccac0773abb4a9b6f4a1c57d75dfe2260d"}, "cast": {"character_ids": ["gajju_elephant", "chikki_squirrel", "koko_monkey"], "gemini_voices": {"narrator": {"voice_profile_id": "narrator_gemini_te", "voice_id": "sulafat", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "gajju_elephant": {"voice_profile_id": "gajju_gemini_te", "voice_id": "achird", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "chikki_squirrel": {"voice_profile_id": "chikki_gemini_te", "voice_id": "leda", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "koko_monkey": {"voice_profile_id": "koko_gemini_te", "voice_id": "puck", "provider": "google_gemini_tts", "approval_status": "pending_review"}}}, "requirements": {"characters": ["gajju_elephant", "chikki_squirrel", "koko_monkey"], "backgrounds": ["forest_waterfall_v2", "sunset_hill_v2"], "props": [], "pruned_unnecessary_props": [], "consolidated_background_hops": 0}, "capability_report": {"language": "te", "resolved_characters": ["gajju_elephant", "chikki_squirrel", "koko_monkey"], "missing_characters": [], "resolved_backgrounds": ["forest_waterfall_v2", "sunset_hill_v2"], "missing_backgrounds": [], "resolved_props": [], "missing_props": [], "supported_actions": [{"character_id": "gajju_elephant", "action": "walking"}, {"character_id": "chikki_squirrel", "action": "talking"}, {"character_id": "koko_monkey", "action": "talking"}, {"character_id": "gajju_elephant", "action": "talking"}], "unsupported_actions": [], "resolved_voices": {"narrator": {"voice_profile_id": "narrator_gemini_te", "voice_id": "sulafat", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "gajju_elephant": {"voice_profile_id": "gajju_gemini_te", "voice_id": "achird", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "chikki_squirrel": {"voice_profile_id": "chikki_gemini_te", "voice_id": "leda", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "koko_monkey": {"voice_profile_id": "koko_gemini_te", "voice_id": "puck", "provider": "google_gemini_tts", "approval_status": "pending_review"}}, "missing_voices": [], "pending_review_assets": ["character:gajju_elephant", "character:chikki_squirrel", "character:koko_monkey", "background:forest_waterfall_v2", "background:sunset_hill_v2"], "all_capabilities_available": true, "ready_for_automated_production": false}, "complexity_report": {"total_beats": 5, "simple_action_beats": 5, "simple_action_ratio": 1.0, "min_required_simple_ratio": 0.7, "complicated_actions_flagged": [], "unnecessary_bg_switches": 0, "excessive_prop_scenes": [], "complexity_score": 0.0, "complexity_tier": "simple_natural", "recommendations": [], "passed": true}, "duration_summary": {"total_estimated_seconds": 29.94, "maximum_duration_seconds": 300.0, "within_hard_limit": true}, "scenes": [{"scene_id": "scene_01", "scene_number": 1, "scene_title": "అటవీ జలపాతం వద్ద కలయిక", "background_id": "forest_waterfall_v2", "background_status": "registered", "lighting_preset": "day", "camera_plan": {"shot_type": "establishing_pan", "screen_direction": "left_to_right"}, "participants": [{"character_id": "gajju_elephant", "x": 504.0, "y": 935.0, "initial_facing": "right"}, {"character_id": "chikki_squirrel", "x": 856.0, "y": 935.0, "initial_facing": "left"}], "props": [], "turns": [{"turn_id": "s1_t1", "speaker_id": "narrator", "listeners": ["gajju_elephant", "chikki_squirrel"], "narration_or_dialogue": "narration", "text": "గజ్జు, చిక్కీ మరియు కోకో చల్లని అటవీ జలపాతం దగ్గర నడుస్తూ కలుసుకున్నారు.", "emotion": "neutral", "action": "walking", "facing_map": {"gajju_elephant": "right", "chikki_squirrel": "left"}, "camera_shot": "establishing_pan", "estimated_duration_seconds": 6.78}, {"turn_id": "s1_t2", "speaker_id": "gajju_elephant", "listeners": ["chikki_squirrel"], "narration_or_dialogue": "dialogue", "text": "చిక్కీ, కోకో! ఈ జలపాతం సవ్వడి ఎంత ప్రశాంతంగా ఉందో చూడండి!", "emotion": "happy", "action": "walking", "facing_map": {"gajju_elephant": "right", "chikki_squirrel": "left"}, "camera_shot": "establishing_pan", "estimated_duration_seconds": 6.17}, {"turn_id": "s1_t3", "speaker_id": "chikki_squirrel", "listeners": ["gajju_elephant"], "narration_or_dialogue": "dialogue", "text": "అవును గజ్జు! మనం అందరం కలిసి సాయంత్రం కొండపైకి నడుద్దామా?", "emotion": "curious", "action": "talking", "facing_map": {"chikki_squirrel": "left", "gajju_elephant": "right"}, "camera_shot": "establishing_pan", "estimated_duration_seconds": 5.04}], "estimated_duration_seconds": 18.79}, {"scene_id": "scene_02", "scene_number": 2, "scene_title": "సూర్యాస్తమయ కొండపై ఆనందం", "background_id": "sunset_hill_v2", "background_status": "registered", "lighting_preset": "sunset", "camera_plan": {"shot_type": "medium_conversation", "screen_direction": "left_to_right"}, "participants": [{"character_id": "koko_monkey", "x": 655.2, "y": 927.03, "initial_facing": "right"}, {"character_id": "gajju_elephant", "x": 1244.8, "y": 926.77, "initial_facing": "left"}], "props": [], "turns": [{"turn_id": "s2_t1", "speaker_id": "koko_monkey", "listeners": ["gajju_elephant"], "narration_or_dialogue": "dialogue", "text": "కొండపై నుండి ఈ బంగారు సూర్యాస్తమయం చాలా అందంగా కనిపిస్తోంది!", "emotion": "happy", "action": "talking", "facing_map": {"koko_monkey": "right", "gajju_elephant": "left"}, "camera_shot": "medium_conversation", "estimated_duration_seconds": 4.81}, {"turn_id": "s2_t2", "speaker_id": "gajju_elephant", "listeners": ["koko_monkey"], "narration_or_dialogue": "dialogue", "text": "కలిసి ఉన్నప్పుడు ప్రతి క్షణం ఎంతో మధురంగా ఉంటుంది మిత్రులారా!", "emotion": "happy", "action": "talking", "facing_map": {"gajju_elephant": "left", "koko_monkey": "right"}, "camera_shot": "medium_conversation", "estimated_duration_seconds": 5.54}], "estimated_duration_seconds": 11.15}]}, "unsupported_sample": {"schema_version": "1.0", "story_id": "sky_deer_unsupported_test", "title": "Maya the Deer and the Floating Castle", "moral": "Verify capability boundaries honestly before production.", "language": "en", "source_format": "json", "script_checksums": {"raw_sha256": "24e649012e3eb2ab480da9fcee8cb7a928d8f6b56866db08436637924f4f4633", "normalized_sha256": "b4f97aeaaa03021e1a113215708029dfed1ee71eed7f234073dbe23acc086000"}, "analysis_mode": "deterministic_parser", "model_compatibility": {"configured_model": "gemini-3.5-flash-lite", "compatible": true, "recommended_models": ["gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"], "google_genai_sdk_installed": true, "live_api_call_made": false}, "approval": {"required": true, "approved": false, "status": "pending_approval", "script_sha256": "b4f97aeaaa03021e1a113215708029dfed1ee71eed7f234073dbe23acc086000"}, "cast": {"character_ids": ["maya", "gajju_elephant"], "gemini_voices": {"narrator": {"voice_profile_id": "narrator_gemini_en", "voice_id": "sulafat", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "gajju_elephant": {"voice_profile_id": "gajju_gemini_en", "voice_id": "achird", "provider": "google_gemini_tts", "approval_status": "pending_review"}}}, "requirements": {"characters": ["maya", "gajju_elephant"], "backgrounds": ["cloud_castle_sky"], "props": [], "pruned_unnecessary_props": ["enchanted_mirror", "golden_chalice"], "consolidated_background_hops": 0}, "capability_report": {"language": "en", "resolved_characters": ["gajju_elephant"], "missing_characters": ["maya"], "resolved_backgrounds": [], "missing_backgrounds": ["cloud_castle_sky"], "resolved_props": [], "missing_props": [], "supported_actions": [], "unsupported_actions": [{"character_id": "maya", "action": "flying", "reason": "missing_character"}, {"character_id": "gajju_elephant", "action": "backflip", "reason": "unsupported_animation_capability"}], "resolved_voices": {"narrator": {"voice_profile_id": "narrator_gemini_en", "voice_id": "sulafat", "provider": "google_gemini_tts", "approval_status": "pending_review"}, "gajju_elephant": {"voice_profile_id": "gajju_gemini_en", "voice_id": "achird", "provider": "google_gemini_tts", "approval_status": "pending_review"}}, "missing_voices": ["maya:en"], "pending_review_assets": ["character:gajju_elephant"], "all_capabilities_available": false, "ready_for_automated_production": false}, "complexity_report": {"total_beats": 2, "simple_action_beats": 0, "simple_action_ratio": 0.0, "min_required_simple_ratio": 0.7, "complicated_actions_flagged": [{"scene_number": 1, "speaker_id": "maya", "action": "flying"}, {"scene_number": 1, "speaker_id": "gajju_elephant", "action": "backflip"}], "unnecessary_bg_switches": 0, "excessive_prop_scenes": [], "complexity_score": 60.0, "complexity_tier": "high", "recommendations": ["Replace or simplify 2 non-standard actions toward walking/talking/listening."], "passed": false}, "duration_summary": {"total_estimated_seconds": 8.99, "maximum_duration_seconds": 300.0, "within_hard_limit": true}, "scenes": [{"scene_id": "scene_01", "scene_number": 1, "scene_title": "Flight to the Cloud Castle", "background_id": "cloud_castle_sky", "background_status": "missing", "lighting_preset": "morning", "camera_plan": {"shot_type": "medium_conversation", "screen_direction": "left_to_right"}, "participants": [{"character_id": "maya", "x": 960.0, "y": 935.0, "initial_facing": "left"}, {"character_id": "gajju_elephant", "x": 960.0, "y": 935.0, "initial_facing": "left"}], "props": [], "turns": [{"turn_id": "s1_t1", "speaker_id": "maya", "listeners": ["gajju_elephant"], "narration_or_dialogue": "dialogue", "text": "Look, I am flying toward the shining clouds!", "emotion": "excited", "action": "flying", "facing_map": {"maya": "right", "gajju_elephant": "right"}, "camera_shot": "medium_conversation", "estimated_duration_seconds": 3.62}, {"turn_id": "s1_t2", "speaker_id": "gajju_elephant", "listeners": ["maya"], "narration_or_dialogue": "dialogue", "text": "Be careful! I will watch calmly from below.", "emotion": "curious", "action": "backflip", "facing_map": {"gajju_elephant": "right", "maya": "right"}, "camera_shot": "medium_conversation", "estimated_duration_seconds": 4.57}], "estimated_duration_seconds": 8.99}]}};
+const sel = document.getElementById('bpSelect');
+for (const [k, bp] of Object.entries(BLUEPRINTS)) {
+  const opt = document.createElement('option');
+  opt.value = k;
+  opt.textContent = `${bp.title} (${bp.language.toUpperCase()})`;
+  sel.appendChild(opt);
+}
+
+function render(key) {
+  const bp = BLUEPRINTS[key];
+  const app = bp.approval;
+  document.getElementById('metaCard').innerHTML = `
+    <h2>Blueprint Metadata &amp; Approval Gate</h2>
+    <div><b>Story ID:</b> <code>${bp.story_id}</code></div>
+    <div><b>Language:</b> ${bp.language.toUpperCase()} | <b>Format:</b> ${bp.source_format}</div>
+    <div><b>Analysis Mode:</b> <code>${bp.analysis_mode}</code></div>
+    <div><b>Est. Duration:</b> ${bp.duration_summary.total_estimated_seconds}s / 300.0s</div>
+    <div style="margin-top:8px;"><b>Approval Status:</b>
+      <span class="pill warn">${app.status} (approved=${app.approved})</span>
+    </div>
+    <div style="margin-top:6px;"><b>Script SHA-256:</b><br><code>${bp.script_checksums.normalized_sha256}</code></div>
+  `;
+
+  const cap = bp.capability_report;
+  document.getElementById('capCard').innerHTML = `
+    <h2>Registry &amp; Missing Asset Check</h2>
+    <div><b>Ready for Production:</b> <span class="pill ${cap.ready_for_automated_production ? 'ok' : 'warn'}">${cap.ready_for_automated_production}</span></div>
+    <div><b>Resolved Chars:</b> ${cap.resolved_characters.join(', ') || 'none'}</div>
+    <div><b>Missing Chars:</b> <span class="${cap.missing_characters.length ? 'pill err' : ''}">${cap.missing_characters.join(', ') || 'none'}</span></div>
+    <div><b>Missing BGs:</b> <span class="${cap.missing_backgrounds.length ? 'pill err' : ''}">${cap.missing_backgrounds.join(', ') || 'none'}</span></div>
+    <div><b>Unsupported Actions:</b> ${cap.unsupported_actions.map(a => a.character_id + ':' + a.action).join(', ') || 'none'}</div>
+    <div><b>Gemini Voices:</b> <code>${Object.entries(cap.resolved_voices).map(([k,v]) => k + '=' + v.voice_id).join(', ') || 'missing'}</code></div>
+  `;
+
+  const cmp = bp.complexity_report;
+  document.getElementById('compCard').innerHTML = `
+    <h2>Complexity &amp; Simplicity Policy</h2>
+    <div><b>Tier:</b> <span class="pill ${cmp.passed ? 'ok' : 'err'}">${cmp.complexity_tier} (score=${cmp.complexity_score})</span></div>
+    <div><b>Simple Action Ratio:</b> ${(cmp.simple_action_ratio * 100).toFixed(0)}%</div>
+    <div><b>Pruned Unnecessary Props:</b> ${bp.requirements.pruned_unnecessary_props.join(', ') || 'none'}</div>
+    <div><b>Consolidated BG Hops:</b> ${bp.requirements.consolidated_background_hops}</div>
+  `;
+
+  const sw = document.getElementById('scenesWrap');
+  sw.innerHTML = '';
+  for (const sc of bp.scenes) {
+    const div = document.createElement('div');
+    div.className = 'scene';
+    div.innerHTML = `
+      <div><b>Scene ${sc.scene_number}: ${sc.scene_title}</b>
+        <span class="pill ${sc.background_status === 'registered' ? 'ok' : 'err'}">BG: ${sc.background_id} (${sc.background_status})</span>
+        <span class="pill ok">${sc.lighting_preset}</span>
+        <span class="pill ok">${sc.camera_plan.shot_type}</span>
+        <span class="pill warn">Props: ${sc.props.join(', ') || 'none'}</span>
+      </div>
+      ${sc.turns.map(t => `
+        <div class="turn">
+          <b>${t.speaker_id}</b> [${t.action}, ${t.emotion}, ${t.estimated_duration_seconds}s]
+          &rarr; facing <code>${JSON.stringify(t.facing_map)}</code><br>
+          "${t.text}"
+        </div>
+      `).join('')}
+    `;
+    sw.appendChild(div);
+  }
+}
+sel.addEventListener('change', () => render(sel.value));
+render(sel.value);
+</script>
+</body>
+</html>

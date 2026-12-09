@@ -1,0 +1,171 @@
+{
+  "character_id": "raju",
+  "rig_version": "0.1-experimental",
+  "status": "experimental_rig_ready",
+  "production_registered": false,
+  "files": {
+    "base_svg": "assets/characters/custom/raju/rig/base.svg",
+    "rig_json": "assets/characters/custom/raju/rig/rig.json",
+    "refined_full": "assets/characters/custom/raju/refined/raju_refined.png"
+  },
+  "required_groups_present": [
+    "head",
+    "eyes",
+    "mouth",
+    "torso",
+    "left_arm",
+    "right_arm",
+    "left_leg",
+    "right_leg"
+  ],
+  "optional_groups_present": [
+    "raju_body",
+    "neck",
+    "hair",
+    "eyebrows",
+    "left_eye",
+    "right_eye",
+    "left_hand",
+    "right_hand",
+    "left_shoe",
+    "right_shoe"
+  ],
+  "facial_visemes": [
+    "neutral",
+    "closed",
+    "open",
+    "wide",
+    "rounded",
+    "narrow"
+  ],
+  "reconstructed_regions": {
+    "neck": [
+      "top_chin_overlap_cap",
+      "bottom_collar_overlap_cap"
+    ],
+    "right_leg": [
+      "rounded_denim_hip_cap",
+      "ankle_shoe_overlap"
+    ],
+    "left_leg": [
+      "rounded_denim_hip_cap",
+      "ankle_shoe_overlap"
+    ],
+    "right_shoe": [
+      "white_sneaker_alpha_fill"
+    ],
+    "left_shoe": [
+      "white_sneaker_alpha_fill"
+    ],
+    "right_arm": [
+      "rounded_green_shoulder_cap",
+      "rounded_wrist_cap"
+    ],
+    "left_arm": [
+      "rounded_green_shoulder_cap",
+      "rounded_wrist_cap"
+    ],
+    "right_hand": [
+      "wrist_overlap_2px"
+    ],
+    "left_hand": [
+      "wrist_overlap_2px"
+    ],
+    "torso": [
+      "collar_skin_cleared_to_neck_layer"
+    ],
+    "head": [
+      "forehead_hairline_5px_overlap_inpaint"
+    ]
+  },
+  "anatomical_to_viewer_mapping": {
+    "head": {
+      "part": "head",
+      "anatomical_side": "center",
+      "viewer_side": "center"
+    },
+    "hair": {
+      "part": "hair",
+      "anatomical_side": "center",
+      "viewer_side": "center"
+    },
+    "neck": {
+      "part": "neck",
+      "anatomical_side": "center",
+      "viewer_side": "center"
+    },
+    "torso": {
+      "part": "torso",
+      "anatomical_side": "center",
+      "viewer_side": "center"
+    },
+    "left_arm": {
+      "part": "right_arm",
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "right_arm": {
+      "part": "left_arm",
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "left_hand": {
+      "part": "right_hand",
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "right_hand": {
+      "part": "left_hand",
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "left_leg": {
+      "part": "right_leg",
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "right_leg": {
+      "part": "left_leg",
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "left_shoe": {
+      "part": "right_shoe",
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "right_shoe": {
+      "part": "left_shoe",
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "left_eye": {
+      "part": "right_eye",
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "right_eye": {
+      "part": "left_eye",
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "eyes": {
+      "part": [
+        "right_eye",
+        "left_eye"
+      ],
+      "anatomical_side": "both",
+      "viewer_side": "both"
+    },
+    "eyebrows": {
+      "part": "eyebrows",
+      "anatomical_side": "center",
+      "viewer_side": "center"
+    },
+    "mouth": {
+      "part": "mouth_neutral",
+      "anatomical_side": "center",
+      "viewer_side": "center"
+    }
+  }
+}

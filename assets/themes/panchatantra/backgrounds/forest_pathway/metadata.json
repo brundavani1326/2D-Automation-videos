@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "background_id": "forest_pathway",
+  "display_name": "Sunlit Winding Forest Pathway",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "location_type": "forest_pathway",
+  "planned_asset_alias": "forest_pathway",
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "view_box": "0 0 1920 1080"
+  },
+  "source": "assets/themes/panchatantra/backgrounds/forest_pathway/base.svg",
+  "layers": [
+    "sky",
+    "clouds",
+    "distant_landscape",
+    "distant_trees",
+    "middle_ground",
+    "trees",
+    "bushes",
+    "ground",
+    "flowers",
+    "lighting",
+    "foreground"
+  ],
+  "ground_anchors": {
+    "default_y": 948,
+    "left": {
+      "x": 560,
+      "y": 945
+    },
+    "center": {
+      "x": 960,
+      "y": 950
+    },
+    "right": {
+      "x": 1360,
+      "y": 945
+    }
+  },
+  "placement_zones": {
+    "left": {
+      "x": 560,
+      "y": 945,
+      "perspective_scale": 0.98,
+      "safe_height_px": 705,
+      "depth_order": "mid"
+    },
+    "center": {
+      "x": 960,
+      "y": 950,
+      "perspective_scale": 1.0,
+      "safe_height_px": 715,
+      "depth_order": "mid"
+    },
+    "right": {
+      "x": 1360,
+      "y": 945,
+      "perspective_scale": 0.98,
+      "safe_height_px": 705,
+      "depth_order": "mid"
+    }
+  },
+  "walkable_area": {
+    "x_min": 320,
+    "x_max": 1600,
+    "y_min": 900,
+    "y_max": 995
+  },
+  "occlusion_areas": [
+    {
+      "id": "near_left_trunk",
+      "x_range": [
+        60,
+        240
+      ],
+      "y_range": [
+        200,
+        885
+      ],
+      "layer": "trees"
+    },
+    {
+      "id": "near_right_trunk",
+      "x_range": [
+        1705,
+        1880
+      ],
+      "y_range": [
+        200,
+        885
+      ],
+      "layer": "trees"
+    }
+  ],
+  "character_scaling": {
+    "gajju_elephant": {
+      "base_stage_height_px": 700,
+      "min_scale": 0.72,
+      "max_scale": 1.18
+    },
+    "chikki_squirrel": {
+      "base_stage_height_px": 270,
+      "min_scale": 0.72,
+      "max_scale": 1.18
+    },
+    "ratio_gajju_to_chikki": 2.593
+  },
+  "environmental_animations": {
+    "cloud_drift": {
+      "target_id": "clouds",
+      "max_dx": 26,
+      "period_s": 24.0
+    },
+    "canopy_sway": {
+      "target_id": "trees",
+      "max_deg": 0.9,
+      "pivot": [
+        960,
+        820
+      ],
+      "period_s": 7.2
+    },
+    "flower_sway": {
+      "target_id": "flowers",
+      "max_deg": 1.7,
+      "pivot": [
+        960,
+        900
+      ],
+      "period_s": 4.6
+    },
+    "sunbeam_pulse": {
+      "target_id": "lighting",
+      "min_opacity": 0.75,
+      "max_opacity": 1.0,
+      "period_s": 6.0
+    }
+  },
+  "camera_limits": {
+    "min_zoom": 1.0,
+    "max_zoom": 1.35,
+    "max_pan_x": 140,
+    "max_pan_y": 80
+  },
+  "lighting_presets": {
+    "morning": {
+      "label": "Soft Morning Sunlight",
+      "sky_tint": "#FFF1C9",
+      "sky_tint_opacity": 0.14,
+      "beam_color": "#FFF6CE",
+      "beam_opacity": 0.3,
+      "ambient_tint": "#FFEBC2",
+      "ambient_opacity": 0.08
+    },
+    "day": {
+      "label": "Bright Enchanted Day",
+      "sky_tint": "#E3F6FF",
+      "sky_tint_opacity": 0.06,
+      "beam_color": "#FFFBEB",
+      "beam_opacity": 0.22,
+      "ambient_tint": "#FFFFFF",
+      "ambient_opacity": 0.02
+    },
+    "sunset": {
+      "label": "Golden Forest Sunset",
+      "sky_tint": "#FF9E64",
+      "sky_tint_opacity": 0.34,
+      "beam_color": "#FFD180",
+      "beam_opacity": 0.32,
+      "ambient_tint": "#EA7B4A",
+      "ambient_opacity": 0.16
+    }
+  },
+  "review_status": "pending_review",
+  "version": 1
+}

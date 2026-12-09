@@ -1,0 +1,717 @@
+{
+  "schema_version": "1.0",
+  "character_id": "anjali",
+  "source_image_path": "assets/characters/custom/anjali/processed/character_cropped.png",
+  "source_image_checksum": "40cc20f8bafbb136604bb39f698342a0fe8a1825ccdbb7bde916786f771694a4",
+  "image_width": 806,
+  "image_height": 1100,
+  "coordinate_system": {
+    "origin": "top_left",
+    "units": "pixels",
+    "axis_y": "down",
+    "space": "processed_cropped"
+  },
+  "anatomical_convention": {
+    "viewer_left": "character_anatomical_right",
+    "viewer_right": "character_anatomical_left"
+  },
+  "body_parts": {
+    "neck": {
+      "part_id": "neck",
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "polygon": [
+        [
+          350,
+          276
+        ],
+        [
+          458,
+          276
+        ],
+        [
+          458,
+          355
+        ],
+        [
+          350,
+          355
+        ]
+      ],
+      "parent": "torso",
+      "layer_order": 1,
+      "coordinate_status": "estimated"
+    },
+    "left_leg": {
+      "part_id": "left_leg",
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "polygon": [
+        [
+          245,
+          610
+        ],
+        [
+          428,
+          610
+        ],
+        [
+          418,
+          692
+        ],
+        [
+          355,
+          1028
+        ],
+        [
+          245,
+          1028
+        ]
+      ],
+      "parent": "torso",
+      "layer_order": 2,
+      "coordinate_status": "estimated"
+    },
+    "left_shoe": {
+      "part_id": "left_shoe",
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "polygon": [
+        [
+          195,
+          1012
+        ],
+        [
+          340,
+          1012
+        ],
+        [
+          340,
+          1100
+        ],
+        [
+          195,
+          1100
+        ]
+      ],
+      "parent": "left_leg",
+      "layer_order": 3,
+      "coordinate_status": "estimated"
+    },
+    "right_leg": {
+      "part_id": "right_leg",
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "polygon": [
+        [
+          378,
+          610
+        ],
+        [
+          562,
+          610
+        ],
+        [
+          562,
+          1028
+        ],
+        [
+          452,
+          1028
+        ],
+        [
+          388,
+          692
+        ]
+      ],
+      "parent": "torso",
+      "layer_order": 2,
+      "coordinate_status": "estimated"
+    },
+    "right_shoe": {
+      "part_id": "right_shoe",
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "polygon": [
+        [
+          468,
+          1012
+        ],
+        [
+          612,
+          1012
+        ],
+        [
+          612,
+          1100
+        ],
+        [
+          468,
+          1100
+        ]
+      ],
+      "parent": "right_leg",
+      "layer_order": 3,
+      "coordinate_status": "estimated"
+    },
+    "left_arm": {
+      "part_id": "left_arm",
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "polygon": [
+        [
+          330,
+          345
+        ],
+        [
+          276,
+          342
+        ],
+        [
+          226,
+          404
+        ],
+        [
+          104,
+          516
+        ],
+        [
+          122,
+          570
+        ],
+        [
+          318,
+          436
+        ]
+      ],
+      "parent": "torso",
+      "layer_order": 4,
+      "coordinate_status": "estimated"
+    },
+    "left_hand": {
+      "part_id": "left_hand",
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "polygon": [
+        [
+          0,
+          508
+        ],
+        [
+          124,
+          508
+        ],
+        [
+          124,
+          658
+        ],
+        [
+          0,
+          658
+        ]
+      ],
+      "parent": "left_arm",
+      "layer_order": 5,
+      "coordinate_status": "estimated"
+    },
+    "right_arm": {
+      "part_id": "right_arm",
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "polygon": [
+        [
+          476,
+          345
+        ],
+        [
+          530,
+          342
+        ],
+        [
+          580,
+          404
+        ],
+        [
+          702,
+          516
+        ],
+        [
+          684,
+          570
+        ],
+        [
+          488,
+          436
+        ]
+      ],
+      "parent": "torso",
+      "layer_order": 4,
+      "coordinate_status": "estimated"
+    },
+    "right_hand": {
+      "part_id": "right_hand",
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "polygon": [
+        [
+          682,
+          508
+        ],
+        [
+          806,
+          508
+        ],
+        [
+          806,
+          658
+        ],
+        [
+          682,
+          658
+        ]
+      ],
+      "parent": "right_arm",
+      "layer_order": 5,
+      "coordinate_status": "estimated"
+    },
+    "torso": {
+      "part_id": "torso",
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "polygon": [
+        [
+          302,
+          318
+        ],
+        [
+          504,
+          318
+        ],
+        [
+          548,
+          372
+        ],
+        [
+          534,
+          432
+        ],
+        [
+          504,
+          438
+        ],
+        [
+          515,
+          634
+        ],
+        [
+          292,
+          634
+        ],
+        [
+          302,
+          438
+        ],
+        [
+          272,
+          432
+        ],
+        [
+          258,
+          372
+        ]
+      ],
+      "parent": "anjali_body",
+      "layer_order": 5,
+      "coordinate_status": "estimated"
+    },
+    "ponytail": {
+      "part_id": "ponytail",
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "polygon": [
+        [
+          456,
+          245
+        ],
+        [
+          560,
+          245
+        ],
+        [
+          560,
+          368
+        ],
+        [
+          440,
+          368
+        ],
+        [
+          440,
+          265
+        ]
+      ],
+      "parent": "head",
+      "layer_order": 6,
+      "coordinate_status": "estimated"
+    },
+    "head": {
+      "part_id": "head",
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "polygon": [
+        [
+          260,
+          72
+        ],
+        [
+          546,
+          72
+        ],
+        [
+          546,
+          255
+        ],
+        [
+          472,
+          294
+        ],
+        [
+          334,
+          294
+        ],
+        [
+          260,
+          255
+        ]
+      ],
+      "parent": "neck",
+      "layer_order": 7,
+      "coordinate_status": "estimated"
+    },
+    "hair": {
+      "part_id": "hair",
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "polygon": [
+        [
+          260,
+          0
+        ],
+        [
+          546,
+          0
+        ],
+        [
+          546,
+          178
+        ],
+        [
+          512,
+          178
+        ],
+        [
+          492,
+          118
+        ],
+        [
+          403,
+          72
+        ],
+        [
+          314,
+          118
+        ],
+        [
+          294,
+          178
+        ],
+        [
+          260,
+          178
+        ]
+      ],
+      "parent": "head",
+      "layer_order": 8,
+      "coordinate_status": "estimated"
+    }
+  },
+  "joints": {
+    "neck": {
+      "x": 403,
+      "y": 295,
+      "parent_part": "torso",
+      "child_part": "head",
+      "supported": true,
+      "rotation_limits": {
+        "min_deg": -15,
+        "max_deg": 15
+      },
+      "coordinate_status": "estimated"
+    },
+    "left_shoulder": {
+      "x": 306,
+      "y": 382,
+      "parent_part": "torso",
+      "child_part": "left_arm",
+      "supported": true,
+      "rotation_limits": {
+        "min_deg": -35,
+        "max_deg": 155
+      },
+      "coordinate_status": "estimated"
+    },
+    "right_shoulder": {
+      "x": 500,
+      "y": 382,
+      "parent_part": "torso",
+      "child_part": "right_arm",
+      "supported": true,
+      "rotation_limits": {
+        "min_deg": -155,
+        "max_deg": 35
+      },
+      "coordinate_status": "estimated"
+    },
+    "left_elbow": {
+      "x": 208,
+      "y": 465,
+      "parent_part": "left_arm",
+      "child_part": "left_arm",
+      "supported": false,
+      "coordinate_status": "estimated"
+    },
+    "right_elbow": {
+      "x": 598,
+      "y": 465,
+      "parent_part": "right_arm",
+      "child_part": "right_arm",
+      "supported": false,
+      "coordinate_status": "estimated"
+    },
+    "left_wrist": {
+      "x": 111,
+      "y": 549,
+      "parent_part": "left_arm",
+      "child_part": "left_hand",
+      "supported": true,
+      "rotation_limits": {
+        "min_deg": -35,
+        "max_deg": 35
+      },
+      "coordinate_status": "estimated"
+    },
+    "right_wrist": {
+      "x": 693,
+      "y": 548,
+      "parent_part": "right_arm",
+      "child_part": "right_hand",
+      "supported": true,
+      "rotation_limits": {
+        "min_deg": -35,
+        "max_deg": 35
+      },
+      "coordinate_status": "estimated"
+    },
+    "left_hip": {
+      "x": 345,
+      "y": 640,
+      "parent_part": "torso",
+      "child_part": "left_leg",
+      "supported": true,
+      "rotation_limits": {
+        "min_deg": -45,
+        "max_deg": 70
+      },
+      "coordinate_status": "estimated"
+    },
+    "right_hip": {
+      "x": 461,
+      "y": 640,
+      "parent_part": "torso",
+      "child_part": "right_leg",
+      "supported": true,
+      "rotation_limits": {
+        "min_deg": -70,
+        "max_deg": 45
+      },
+      "coordinate_status": "estimated"
+    },
+    "left_knee": {
+      "x": 320,
+      "y": 827,
+      "parent_part": "left_leg",
+      "child_part": "left_leg",
+      "supported": false,
+      "coordinate_status": "estimated"
+    },
+    "right_knee": {
+      "x": 486,
+      "y": 827,
+      "parent_part": "right_leg",
+      "child_part": "right_leg",
+      "supported": false,
+      "coordinate_status": "estimated"
+    },
+    "left_ankle": {
+      "x": 298,
+      "y": 1017,
+      "parent_part": "left_leg",
+      "child_part": "left_shoe",
+      "supported": true,
+      "rotation_limits": {
+        "min_deg": -25,
+        "max_deg": 25
+      },
+      "coordinate_status": "estimated"
+    },
+    "right_ankle": {
+      "x": 508,
+      "y": 1017,
+      "parent_part": "right_leg",
+      "child_part": "right_shoe",
+      "supported": true,
+      "rotation_limits": {
+        "min_deg": -25,
+        "max_deg": 25
+      },
+      "coordinate_status": "estimated"
+    },
+    "ground": {
+      "x": 403,
+      "y": 1096,
+      "parent_part": null,
+      "child_part": null,
+      "supported": true,
+      "coordinate_status": "estimated"
+    }
+  },
+  "parent_child_relationships": {
+    "anjali_body": [
+      "neck",
+      "left_leg",
+      "right_leg",
+      "left_arm",
+      "right_arm",
+      "torso",
+      "head"
+    ],
+    "left_leg": [
+      "left_shoe"
+    ],
+    "right_leg": [
+      "right_shoe"
+    ],
+    "left_arm": [
+      "left_hand"
+    ],
+    "right_arm": [
+      "right_hand"
+    ],
+    "head": [
+      "ponytail",
+      "hair"
+    ]
+  },
+  "layer_order": [
+    "neck",
+    "left_leg",
+    "right_leg",
+    "left_shoe",
+    "right_shoe",
+    "left_arm",
+    "right_arm",
+    "left_hand",
+    "right_hand",
+    "torso",
+    "ponytail",
+    "head",
+    "hair"
+  ],
+  "facial_feature_regions": {
+    "eyebrows": {
+      "bbox": [
+        332,
+        124,
+        478,
+        143
+      ],
+      "coordinate_status": "estimated",
+      "source_type": "extracted"
+    },
+    "left_eye": {
+      "bbox": [
+        333,
+        151,
+        381,
+        195
+      ],
+      "coordinate_status": "estimated",
+      "source_type": "extracted"
+    },
+    "right_eye": {
+      "bbox": [
+        426,
+        151,
+        477,
+        195
+      ],
+      "coordinate_status": "estimated",
+      "source_type": "extracted"
+    },
+    "mouth": {
+      "bbox": [
+        374,
+        232,
+        434,
+        255
+      ],
+      "coordinate_status": "estimated",
+      "source_type": "extracted"
+    }
+  },
+  "rotation_limits": {
+    "head": {
+      "min_deg": -15,
+      "max_deg": 15
+    },
+    "left_arm": {
+      "min_deg": -35,
+      "max_deg": 155
+    },
+    "right_arm": {
+      "min_deg": -155,
+      "max_deg": 35
+    },
+    "left_hand": {
+      "min_deg": -35,
+      "max_deg": 35
+    },
+    "right_hand": {
+      "min_deg": -35,
+      "max_deg": 35
+    },
+    "left_leg": {
+      "min_deg": -45,
+      "max_deg": 70
+    },
+    "right_leg": {
+      "min_deg": -70,
+      "max_deg": 45
+    },
+    "left_shoe": {
+      "min_deg": -25,
+      "max_deg": 25
+    },
+    "right_shoe": {
+      "min_deg": -25,
+      "max_deg": 25
+    }
+  },
+  "review_status": {
+    "manually_reviewed": false,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "review_notes": "Candidate polygons and joint pivots generated for human review in segmentation_editor.html."
+  },
+  "metadata_confidence": "estimated"
+}

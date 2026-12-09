@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0",
+  "character_id": "gajju_elephant",
+  "display_name": "Gajju the Young Indian Elephant",
+  "species": "Indian Elephant",
+  "character_category": "quadruped",
+  "rig_type": "quadruped_with_segmented_trunk_svg",
+  "canvas_size": {
+    "width": 760,
+    "height": 720,
+    "view_box": "0 0 760 720"
+  },
+  "character_orientation": "three_quarter_right",
+  "ground_alignment": {
+    "anchor_x": 355,
+    "ground_y": 668
+  },
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "body_wrapper_id": "gajju_elephant_body",
+  "source": "assets/themes/panchatantra/characters/gajju_elephant/base.svg",
+  "body_part_groups": [
+    "tail",
+    "back_left_leg",
+    "front_left_leg",
+    "body",
+    "back_right_leg",
+    "front_right_leg",
+    "head",
+    "right_ear",
+    "left_ear",
+    "eyebrows",
+    "eyes",
+    "mouth",
+    "trunk_base",
+    "trunk_mid",
+    "trunk_tip"
+  ],
+  "joint_pivots": {
+    "gajju_elephant_body": {
+      "x": 355,
+      "y": 668
+    },
+    "tail": {
+      "x": 188,
+      "y": 380
+    },
+    "back_left_leg": {
+      "x": 265,
+      "y": 452
+    },
+    "front_left_leg": {
+      "x": 434,
+      "y": 448
+    },
+    "back_right_leg": {
+      "x": 228,
+      "y": 450
+    },
+    "front_right_leg": {
+      "x": 390,
+      "y": 445
+    },
+    "head": {
+      "x": 420,
+      "y": 300
+    },
+    "left_ear": {
+      "x": 400,
+      "y": 248
+    },
+    "right_ear": {
+      "x": 524,
+      "y": 252
+    },
+    "trunk_base": {
+      "x": 514,
+      "y": 262
+    },
+    "trunk_mid": {
+      "x": 559,
+      "y": 316
+    },
+    "trunk_tip": {
+      "x": 596,
+      "y": 386
+    },
+    "eyes": {
+      "x": 491,
+      "y": 223
+    },
+    "mouth": {
+      "x": 488,
+      "y": 304
+    }
+  },
+  "parent_child_relationships": {
+    "gajju_elephant_body": [
+      "tail",
+      "back_left_leg",
+      "front_left_leg",
+      "body",
+      "back_right_leg",
+      "front_right_leg",
+      "head"
+    ],
+    "head": [
+      "right_ear",
+      "left_ear",
+      "eyebrows",
+      "eyes",
+      "mouth",
+      "trunk_base"
+    ],
+    "trunk_base": [
+      "trunk_mid"
+    ],
+    "trunk_mid": [
+      "trunk_tip"
+    ]
+  },
+  "layer_order": [
+    "ground_shadow",
+    "tail",
+    "back_left_leg",
+    "front_left_leg",
+    "body",
+    "back_right_leg",
+    "front_right_leg",
+    "right_ear",
+    "head",
+    "eyebrows",
+    "eyes",
+    "mouth",
+    "trunk_base",
+    "trunk_mid",
+    "trunk_tip",
+    "left_ear"
+  ],
+  "supported_emotions": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry",
+    "surprised",
+    "scared",
+    "curious",
+    "excited"
+  ],
+  "supported_movements": [
+    "idle",
+    "blinking",
+    "talking",
+    "walking",
+    "running",
+    "head_nodding",
+    "ear_movement",
+    "trunk_movement",
+    "tail_movement",
+    "happy_reaction"
+  ],
+  "rotation_limits": {
+    "head": {
+      "min_deg": -14,
+      "max_deg": 14
+    },
+    "left_ear": {
+      "min_deg": -22,
+      "max_deg": 18
+    },
+    "right_ear": {
+      "min_deg": -16,
+      "max_deg": 18
+    },
+    "trunk_base": {
+      "min_deg": -38,
+      "max_deg": 24
+    },
+    "trunk_mid": {
+      "min_deg": -32,
+      "max_deg": 28
+    },
+    "trunk_tip": {
+      "min_deg": -35,
+      "max_deg": 35
+    },
+    "tail": {
+      "min_deg": -28,
+      "max_deg": 26
+    },
+    "back_left_leg": {
+      "min_deg": -24,
+      "max_deg": 24
+    },
+    "front_left_leg": {
+      "min_deg": -26,
+      "max_deg": 26
+    },
+    "back_right_leg": {
+      "min_deg": -24,
+      "max_deg": 24
+    },
+    "front_right_leg": {
+      "min_deg": -26,
+      "max_deg": 26
+    }
+  },
+  "mouth_shapes": [
+    "neutral",
+    "closed",
+    "open",
+    "wide",
+    "rounded",
+    "narrow"
+  ],
+  "mouth_config": {
+    "cx": 488,
+    "cy": 304,
+    "width": 22,
+    "color": "#2B2118",
+    "lip_fill": "#8A353B",
+    "tongue_fill": "#D96F75",
+    "stroke_width": 3.4
+  },
+  "eye_config": {
+    "left_center": {
+      "x": 462,
+      "y": 224
+    },
+    "right_center": {
+      "x": 520,
+      "y": 222
+    },
+    "blink_pivot_y": 223,
+    "rx": 16,
+    "ry": 20,
+    "brow_color": "#2B2118"
+  },
+  "brow_config": {
+    "left_brow": [
+      446,
+      190,
+      462,
+      180,
+      478,
+      189
+    ],
+    "right_brow": [
+      506,
+      188,
+      522,
+      178,
+      536,
+      188
+    ],
+    "color": "#2B2118",
+    "stroke_width": 5.5
+  },
+  "appendages": {
+    "trunk_segments": [
+      "trunk_base",
+      "trunk_mid",
+      "trunk_tip"
+    ],
+    "ears": [
+      "left_ear",
+      "right_ear"
+    ],
+    "tail": [
+      "tail"
+    ]
+  },
+  "voice_personality": "gentle_warm_friendly_young_male",
+  "asset_version": "1.0",
+  "review_status": "pending_visual_review",
+  "target_stage_height_px": 700
+}

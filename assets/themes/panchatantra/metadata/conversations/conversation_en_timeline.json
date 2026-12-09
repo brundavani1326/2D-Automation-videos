@@ -1,0 +1,8902 @@
+{
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "language": "en",
+  "fps": 30,
+  "total_duration_seconds": 43.744,
+  "mixed_audio_path": "assets/themes/panchatantra/audio/conversations/conversation_en.mp3",
+  "turns": [
+    {
+      "turn": 1,
+      "speaker": "narrator",
+      "listener": "gajju_elephant",
+      "emotion": "curious",
+      "intensity": 0.85,
+      "text": "Deep inside the sunlit grove, what sparkling secret did Chikki just discover near the water?",
+      "shaped_text": "Deep inside the sunlit grove — what sparkling secret did Chikki just discover near the water?",
+      "start_seconds": 0.0,
+      "end_seconds": 7.416,
+      "duration_seconds": 7.416,
+      "voice_params": {
+        "character_id": "narrator",
+        "language": "en",
+        "emotion": "curious",
+        "intensity": 0.85,
+        "provisional_default_variation": 1,
+        "voice_profile_id": "narrator_en_v1",
+        "voice_approval_status": "pending_review",
+        "voice_id": "en-IN-NeerjaNeural",
+        "base_rate": "-4%",
+        "base_pitch": "+0Hz",
+        "rate_adjustment_pct": -1.78,
+        "pitch_adjustment_hz": 1.66,
+        "volume_adjustment_pct": 0.0,
+        "rate": "-6%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_seconds": 0.744,
+        "punctuation_style": "curious"
+      },
+      "speaker_animation": {
+        "character_id": "narrator",
+        "emotion": "curious",
+        "intensity": 0.85,
+        "is_speaking": true,
+        "facial_expression": null,
+        "body_animation": null,
+        "lip_sync_enabled": false,
+        "motion_amplitude_scale": 1.0
+      },
+      "listener_animation": {
+        "character_id": "gajju_elephant",
+        "emotion": "curious",
+        "intensity": 0.85,
+        "is_speaking": false,
+        "facial_expression": "curious",
+        "body_animation": "head_nodding",
+        "lip_sync_enabled": false,
+        "motion_amplitude_scale": 0.958,
+        "blink_rate_scale": 1.0
+      },
+      "lip_sync_frame_count": 222
+    },
+    {
+      "turn": 2,
+      "speaker": "chikki_squirrel",
+      "listener": "gajju_elephant",
+      "emotion": "excited",
+      "intensity": 0.95,
+      "text": "Woohoo, Gajju! Come quickly! Glowing fireflies are dancing right over the crystal stream!",
+      "shaped_text": "Woohoo, Gajju! Come quickly! Glowing fireflies are dancing right over the crystal stream!",
+      "start_seconds": 8.16,
+      "end_seconds": 15.72,
+      "duration_seconds": 7.56,
+      "voice_params": {
+        "character_id": "chikki_squirrel",
+        "language": "en",
+        "emotion": "excited",
+        "intensity": 0.95,
+        "provisional_default_variation": 1,
+        "voice_profile_id": "chikki_en_v1",
+        "voice_approval_status": "pending_review",
+        "voice_id": "en-IN-NeerjaNeural",
+        "base_rate": "+5%",
+        "base_pitch": "+6Hz",
+        "rate_adjustment_pct": 10.45,
+        "pitch_adjustment_hz": 9.03,
+        "volume_adjustment_pct": 4.75,
+        "rate": "+15%",
+        "pitch": "+15Hz",
+        "volume": "+5%",
+        "pause_seconds": 0.324,
+        "punctuation_style": "energetic"
+      },
+      "speaker_animation": {
+        "character_id": "chikki_squirrel",
+        "emotion": "excited",
+        "intensity": 0.95,
+        "is_speaking": true,
+        "facial_expression": "excited",
+        "body_animation": "happy_reaction",
+        "lip_sync_enabled": true,
+        "motion_amplitude_scale": 1.238,
+        "blink_rate_scale": 0.9
+      },
+      "listener_animation": {
+        "character_id": "gajju_elephant",
+        "emotion": "excited",
+        "intensity": 0.95,
+        "is_speaking": false,
+        "facial_expression": "excited",
+        "body_animation": "happy_reaction",
+        "lip_sync_enabled": false,
+        "motion_amplitude_scale": 1.238,
+        "blink_rate_scale": 0.9
+      },
+      "lip_sync_frame_count": 227
+    },
+    {
+      "turn": 3,
+      "speaker": "gajju_elephant",
+      "listener": "chikki_squirrel",
+      "emotion": "sad",
+      "intensity": 0.9,
+      "text": "Wait, Chikki... look gently beneath that stone, a tiny lotus stem is trapped and bending low.",
+      "shaped_text": "Wait... Chikki... look gently beneath that stone... a tiny lotus stem is trapped and bending low.",
+      "start_seconds": 16.044,
+      "end_seconds": 26.172,
+      "duration_seconds": 10.128,
+      "voice_params": {
+        "character_id": "gajju_elephant",
+        "language": "en",
+        "emotion": "sad",
+        "intensity": 0.9,
+        "provisional_default_variation": 1,
+        "voice_profile_id": "gajju_en_v1",
+        "voice_approval_status": "pending_review",
+        "voice_id": "en-IN-PrabhatNeural",
+        "base_rate": "-6%",
+        "base_pitch": "-6Hz",
+        "rate_adjustment_pct": -9.72,
+        "pitch_adjustment_hz": -6.48,
+        "volume_adjustment_pct": -6.3,
+        "rate": "-16%",
+        "pitch": "-12Hz",
+        "volume": "-6%",
+        "pause_seconds": 0.852,
+        "punctuation_style": "gentle_slow"
+      },
+      "speaker_animation": {
+        "character_id": "gajju_elephant",
+        "emotion": "sad",
+        "intensity": 0.9,
+        "is_speaking": true,
+        "facial_expression": "sad",
+        "body_animation": "head_nodding",
+        "lip_sync_enabled": true,
+        "motion_amplitude_scale": 0.748,
+        "blink_rate_scale": 1.35
+      },
+      "listener_animation": {
+        "character_id": "chikki_squirrel",
+        "emotion": "sad",
+        "intensity": 0.9,
+        "is_speaking": false,
+        "facial_expression": "sad",
+        "body_animation": "idle",
+        "lip_sync_enabled": false,
+        "motion_amplitude_scale": 0.748,
+        "blink_rate_scale": 1.35
+      },
+      "lip_sync_frame_count": 304
+    },
+    {
+      "turn": 4,
+      "speaker": "chikki_squirrel",
+      "listener": "gajju_elephant",
+      "emotion": "angry",
+      "intensity": 0.85,
+      "text": "Hey! Throwing heavy pebbles into the lotus pool is careless. Nobody should harm our pond!",
+      "shaped_text": "Hey. Throwing heavy pebbles into the lotus pool is careless. Nobody should harm our pond.",
+      "start_seconds": 27.024,
+      "end_seconds": 34.584,
+      "duration_seconds": 7.56,
+      "voice_params": {
+        "character_id": "chikki_squirrel",
+        "language": "en",
+        "emotion": "angry",
+        "intensity": 0.85,
+        "provisional_default_variation": 1,
+        "voice_profile_id": "chikki_en_v1",
+        "voice_approval_status": "pending_review",
+        "voice_id": "en-IN-NeerjaNeural",
+        "base_rate": "+5%",
+        "base_pitch": "+6Hz",
+        "rate_adjustment_pct": 4.25,
+        "pitch_adjustment_hz": -2.42,
+        "volume_adjustment_pct": 3.4,
+        "rate": "+9%",
+        "pitch": "+4Hz",
+        "volume": "+3%",
+        "pause_seconds": 0.434,
+        "punctuation_style": "firm"
+      },
+      "speaker_animation": {
+        "character_id": "chikki_squirrel",
+        "emotion": "angry",
+        "intensity": 0.85,
+        "is_speaking": true,
+        "facial_expression": "angry",
+        "body_animation": "paw_gestures",
+        "lip_sync_enabled": true,
+        "motion_amplitude_scale": 1.127,
+        "blink_rate_scale": 0.8
+      },
+      "listener_animation": {
+        "character_id": "gajju_elephant",
+        "emotion": "angry",
+        "intensity": 0.85,
+        "is_speaking": false,
+        "facial_expression": "angry",
+        "body_animation": "idle",
+        "lip_sync_enabled": false,
+        "motion_amplitude_scale": 1.127,
+        "blink_rate_scale": 0.8
+      },
+      "lip_sync_frame_count": 227
+    },
+    {
+      "turn": 5,
+      "speaker": "gajju_elephant",
+      "listener": "chikki_squirrel",
+      "emotion": "happy",
+      "intensity": 0.95,
+      "text": "There we go! Together we lifted the stone cleanly. Look how brightly the pond smiles now!",
+      "shaped_text": "There we go! Together we lifted the stone cleanly. Look how brightly the pond smiles now!",
+      "start_seconds": 35.018,
+      "end_seconds": 43.394,
+      "duration_seconds": 8.376,
+      "voice_params": {
+        "character_id": "gajju_elephant",
+        "language": "en",
+        "emotion": "happy",
+        "intensity": 0.95,
+        "provisional_default_variation": 1,
+        "voice_profile_id": "gajju_en_v1",
+        "voice_approval_status": "pending_review",
+        "voice_id": "en-IN-PrabhatNeural",
+        "base_rate": "-6%",
+        "base_pitch": "-6Hz",
+        "rate_adjustment_pct": 3.42,
+        "pitch_adjustment_hz": 4.28,
+        "volume_adjustment_pct": 1.9,
+        "rate": "-3%",
+        "pitch": "-2Hz",
+        "volume": "+2%",
+        "pause_seconds": 0.562,
+        "punctuation_style": "cheerful"
+      },
+      "speaker_animation": {
+        "character_id": "gajju_elephant",
+        "emotion": "happy",
+        "intensity": 0.95,
+        "is_speaking": true,
+        "facial_expression": "happy",
+        "body_animation": "talking",
+        "lip_sync_enabled": true,
+        "motion_amplitude_scale": 1.095,
+        "blink_rate_scale": 1.0
+      },
+      "listener_animation": {
+        "character_id": "chikki_squirrel",
+        "emotion": "happy",
+        "intensity": 0.95,
+        "is_speaking": false,
+        "facial_expression": "happy",
+        "body_animation": "tail_movement",
+        "lip_sync_enabled": false,
+        "motion_amplitude_scale": 1.095,
+        "blink_rate_scale": 1.0
+      },
+      "lip_sync_frame_count": 251
+    }
+  ],
+  "lip_sync_frames": [
+    {
+      "frame": 0,
+      "time": 0.0,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1,
+      "time": 0.0333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 2,
+      "time": 0.0667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 3,
+      "time": 0.1,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 4,
+      "time": 0.1333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 5,
+      "time": 0.1667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 6,
+      "time": 0.2,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 7,
+      "time": 0.2333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 8,
+      "time": 0.2667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3007
+    },
+    {
+      "frame": 9,
+      "time": 0.3,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4769
+    },
+    {
+      "frame": 10,
+      "time": 0.3333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3958
+    },
+    {
+      "frame": 11,
+      "time": 0.3667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5262
+    },
+    {
+      "frame": 12,
+      "time": 0.4,
+      "speaker": "narrator",
+      "viseme": "open",
+      "openness": 0.8073
+    },
+    {
+      "frame": 13,
+      "time": 0.4333,
+      "speaker": "narrator",
+      "viseme": "open",
+      "openness": 0.9422
+    },
+    {
+      "frame": 14,
+      "time": 0.4667,
+      "speaker": "narrator",
+      "viseme": "open",
+      "openness": 0.934
+    },
+    {
+      "frame": 15,
+      "time": 0.5,
+      "speaker": "narrator",
+      "viseme": "open",
+      "openness": 0.8568
+    },
+    {
+      "frame": 16,
+      "time": 0.5333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3842
+    },
+    {
+      "frame": 17,
+      "time": 0.5667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 18,
+      "time": 0.6,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 19,
+      "time": 0.6333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3911
+    },
+    {
+      "frame": 20,
+      "time": 0.6667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5102
+    },
+    {
+      "frame": 21,
+      "time": 0.7,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5067
+    },
+    {
+      "frame": 22,
+      "time": 0.7333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5192
+    },
+    {
+      "frame": 23,
+      "time": 0.7667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4291
+    },
+    {
+      "frame": 24,
+      "time": 0.8,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3603
+    },
+    {
+      "frame": 25,
+      "time": 0.8333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4279
+    },
+    {
+      "frame": 26,
+      "time": 0.8667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4181
+    },
+    {
+      "frame": 27,
+      "time": 0.9,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6017
+    },
+    {
+      "frame": 28,
+      "time": 0.9333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.7373
+    },
+    {
+      "frame": 29,
+      "time": 0.9667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.7017
+    },
+    {
+      "frame": 30,
+      "time": 1.0,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6271
+    },
+    {
+      "frame": 31,
+      "time": 1.0333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.594
+    },
+    {
+      "frame": 32,
+      "time": 1.0667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4972
+    },
+    {
+      "frame": 33,
+      "time": 1.1,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4932
+    },
+    {
+      "frame": 34,
+      "time": 1.1333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4796
+    },
+    {
+      "frame": 35,
+      "time": 1.1667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4426
+    },
+    {
+      "frame": 36,
+      "time": 1.2,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.7127
+    },
+    {
+      "frame": 37,
+      "time": 1.2333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6279
+    },
+    {
+      "frame": 38,
+      "time": 1.2667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4564
+    },
+    {
+      "frame": 39,
+      "time": 1.3,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4052
+    },
+    {
+      "frame": 40,
+      "time": 1.3333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3692
+    },
+    {
+      "frame": 41,
+      "time": 1.3667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3601
+    },
+    {
+      "frame": 42,
+      "time": 1.4,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4109
+    },
+    {
+      "frame": 43,
+      "time": 1.4333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6774
+    },
+    {
+      "frame": 44,
+      "time": 1.4667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.666
+    },
+    {
+      "frame": 45,
+      "time": 1.5,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5612
+    },
+    {
+      "frame": 46,
+      "time": 1.5333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.484
+    },
+    {
+      "frame": 47,
+      "time": 1.5667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4432
+    },
+    {
+      "frame": 48,
+      "time": 1.6,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5419
+    },
+    {
+      "frame": 49,
+      "time": 1.6333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.64
+    },
+    {
+      "frame": 50,
+      "time": 1.6667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.502
+    },
+    {
+      "frame": 51,
+      "time": 1.7,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3675
+    },
+    {
+      "frame": 52,
+      "time": 1.7333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.2985
+    },
+    {
+      "frame": 53,
+      "time": 1.7667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.2514
+    },
+    {
+      "frame": 54,
+      "time": 1.8,
+      "speaker": "narrator",
+      "viseme": "narrow",
+      "openness": 0.1926
+    },
+    {
+      "frame": 55,
+      "time": 1.8333,
+      "speaker": "narrator",
+      "viseme": "narrow",
+      "openness": 0.2311
+    },
+    {
+      "frame": 56,
+      "time": 1.8667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3935
+    },
+    {
+      "frame": 57,
+      "time": 1.9,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6037
+    },
+    {
+      "frame": 58,
+      "time": 1.9333,
+      "speaker": "narrator",
+      "viseme": "open",
+      "openness": 0.7721
+    },
+    {
+      "frame": 59,
+      "time": 1.9667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6673
+    },
+    {
+      "frame": 60,
+      "time": 2.0,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5928
+    },
+    {
+      "frame": 61,
+      "time": 2.0333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6294
+    },
+    {
+      "frame": 62,
+      "time": 2.0667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5726
+    },
+    {
+      "frame": 63,
+      "time": 2.1,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3304
+    },
+    {
+      "frame": 64,
+      "time": 2.1333,
+      "speaker": "narrator",
+      "viseme": "narrow",
+      "openness": 0.2163
+    },
+    {
+      "frame": 65,
+      "time": 2.1667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 66,
+      "time": 2.2,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 67,
+      "time": 2.2333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 68,
+      "time": 2.2667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 69,
+      "time": 2.3,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 70,
+      "time": 2.3333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 71,
+      "time": 2.3667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 72,
+      "time": 2.4,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 73,
+      "time": 2.4333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 74,
+      "time": 2.4667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 75,
+      "time": 2.5,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 76,
+      "time": 2.5333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 77,
+      "time": 2.5667,
+      "speaker": "narrator",
+      "viseme": "narrow",
+      "openness": 0.1596
+    },
+    {
+      "frame": 78,
+      "time": 2.6,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.602
+    },
+    {
+      "frame": 79,
+      "time": 2.6333,
+      "speaker": "narrator",
+      "viseme": "open",
+      "openness": 0.8593
+    },
+    {
+      "frame": 80,
+      "time": 2.6667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.7062
+    },
+    {
+      "frame": 81,
+      "time": 2.7,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3352
+    },
+    {
+      "frame": 82,
+      "time": 2.7333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.2868
+    },
+    {
+      "frame": 83,
+      "time": 2.7667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4112
+    },
+    {
+      "frame": 84,
+      "time": 2.8,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.445
+    },
+    {
+      "frame": 85,
+      "time": 2.8333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3327
+    },
+    {
+      "frame": 86,
+      "time": 2.8667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 87,
+      "time": 2.9,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 88,
+      "time": 2.9333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3356
+    },
+    {
+      "frame": 89,
+      "time": 2.9667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6825
+    },
+    {
+      "frame": 90,
+      "time": 3.0,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6729
+    },
+    {
+      "frame": 91,
+      "time": 3.0333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6504
+    },
+    {
+      "frame": 92,
+      "time": 3.0667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5795
+    },
+    {
+      "frame": 93,
+      "time": 3.1,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4092
+    },
+    {
+      "frame": 94,
+      "time": 3.1333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 95,
+      "time": 3.1667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 96,
+      "time": 3.2,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 97,
+      "time": 3.2333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3129
+    },
+    {
+      "frame": 98,
+      "time": 3.2667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5473
+    },
+    {
+      "frame": 99,
+      "time": 3.3,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5525
+    },
+    {
+      "frame": 100,
+      "time": 3.3333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5033
+    },
+    {
+      "frame": 101,
+      "time": 3.3667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4412
+    },
+    {
+      "frame": 102,
+      "time": 3.4,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3989
+    },
+    {
+      "frame": 103,
+      "time": 3.4333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3148
+    },
+    {
+      "frame": 104,
+      "time": 3.4667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.2937
+    },
+    {
+      "frame": 105,
+      "time": 3.5,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3439
+    },
+    {
+      "frame": 106,
+      "time": 3.5333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3158
+    },
+    {
+      "frame": 107,
+      "time": 3.5667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.2983
+    },
+    {
+      "frame": 108,
+      "time": 3.6,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4889
+    },
+    {
+      "frame": 109,
+      "time": 3.6333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.7195
+    },
+    {
+      "frame": 110,
+      "time": 3.6667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.528
+    },
+    {
+      "frame": 111,
+      "time": 3.7,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 112,
+      "time": 3.7333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 113,
+      "time": 3.7667,
+      "speaker": "narrator",
+      "viseme": "narrow",
+      "openness": 0.1293
+    },
+    {
+      "frame": 114,
+      "time": 3.8,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.2625
+    },
+    {
+      "frame": 115,
+      "time": 3.8333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5435
+    },
+    {
+      "frame": 116,
+      "time": 3.8667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6294
+    },
+    {
+      "frame": 117,
+      "time": 3.9,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5388
+    },
+    {
+      "frame": 118,
+      "time": 3.9333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4481
+    },
+    {
+      "frame": 119,
+      "time": 3.9667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4197
+    },
+    {
+      "frame": 120,
+      "time": 4.0,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4196
+    },
+    {
+      "frame": 121,
+      "time": 4.0333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.35
+    },
+    {
+      "frame": 122,
+      "time": 4.0667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6129
+    },
+    {
+      "frame": 123,
+      "time": 4.1,
+      "speaker": "narrator",
+      "viseme": "open",
+      "openness": 0.8145
+    },
+    {
+      "frame": 124,
+      "time": 4.1333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5441
+    },
+    {
+      "frame": 125,
+      "time": 4.1667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4193
+    },
+    {
+      "frame": 126,
+      "time": 4.2,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 127,
+      "time": 4.2333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 128,
+      "time": 4.2667,
+      "speaker": "narrator",
+      "viseme": "narrow",
+      "openness": 0.135
+    },
+    {
+      "frame": 129,
+      "time": 4.3,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.29
+    },
+    {
+      "frame": 130,
+      "time": 4.3333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5033
+    },
+    {
+      "frame": 131,
+      "time": 4.3667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.523
+    },
+    {
+      "frame": 132,
+      "time": 4.4,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 133,
+      "time": 4.4333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 134,
+      "time": 4.4667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 135,
+      "time": 4.5,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 136,
+      "time": 4.5333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4928
+    },
+    {
+      "frame": 137,
+      "time": 4.5667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.7245
+    },
+    {
+      "frame": 138,
+      "time": 4.6,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.7052
+    },
+    {
+      "frame": 139,
+      "time": 4.6333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.524
+    },
+    {
+      "frame": 140,
+      "time": 4.6667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4063
+    },
+    {
+      "frame": 141,
+      "time": 4.7,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.2647
+    },
+    {
+      "frame": 142,
+      "time": 4.7333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3489
+    },
+    {
+      "frame": 143,
+      "time": 4.7667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5885
+    },
+    {
+      "frame": 144,
+      "time": 4.8,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.668
+    },
+    {
+      "frame": 145,
+      "time": 4.8333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6497
+    },
+    {
+      "frame": 146,
+      "time": 4.8667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5312
+    },
+    {
+      "frame": 147,
+      "time": 4.9,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3423
+    },
+    {
+      "frame": 148,
+      "time": 4.9333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3519
+    },
+    {
+      "frame": 149,
+      "time": 4.9667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3214
+    },
+    {
+      "frame": 150,
+      "time": 5.0,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 151,
+      "time": 5.0333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 152,
+      "time": 5.0667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 153,
+      "time": 5.1,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.2577
+    },
+    {
+      "frame": 154,
+      "time": 5.1333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5537
+    },
+    {
+      "frame": 155,
+      "time": 5.1667,
+      "speaker": "narrator",
+      "viseme": "open",
+      "openness": 0.7609
+    },
+    {
+      "frame": 156,
+      "time": 5.2,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5855
+    },
+    {
+      "frame": 157,
+      "time": 5.2333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.445
+    },
+    {
+      "frame": 158,
+      "time": 5.2667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3676
+    },
+    {
+      "frame": 159,
+      "time": 5.3,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.2939
+    },
+    {
+      "frame": 160,
+      "time": 5.3333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 161,
+      "time": 5.3667,
+      "speaker": "narrator",
+      "viseme": "narrow",
+      "openness": 0.1264
+    },
+    {
+      "frame": 162,
+      "time": 5.4,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5148
+    },
+    {
+      "frame": 163,
+      "time": 5.4333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.7081
+    },
+    {
+      "frame": 164,
+      "time": 5.4667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.7256
+    },
+    {
+      "frame": 165,
+      "time": 5.5,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4679
+    },
+    {
+      "frame": 166,
+      "time": 5.5333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3495
+    },
+    {
+      "frame": 167,
+      "time": 5.5667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5115
+    },
+    {
+      "frame": 168,
+      "time": 5.6,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5811
+    },
+    {
+      "frame": 169,
+      "time": 5.6333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5631
+    },
+    {
+      "frame": 170,
+      "time": 5.6667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.487
+    },
+    {
+      "frame": 171,
+      "time": 5.7,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5543
+    },
+    {
+      "frame": 172,
+      "time": 5.7333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5508
+    },
+    {
+      "frame": 173,
+      "time": 5.7667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5674
+    },
+    {
+      "frame": 174,
+      "time": 5.8,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5678
+    },
+    {
+      "frame": 175,
+      "time": 5.8333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5801
+    },
+    {
+      "frame": 176,
+      "time": 5.8667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5993
+    },
+    {
+      "frame": 177,
+      "time": 5.9,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5269
+    },
+    {
+      "frame": 178,
+      "time": 5.9333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4341
+    },
+    {
+      "frame": 179,
+      "time": 5.9667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6715
+    },
+    {
+      "frame": 180,
+      "time": 6.0,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.7243
+    },
+    {
+      "frame": 181,
+      "time": 6.0333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.6085
+    },
+    {
+      "frame": 182,
+      "time": 6.0667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4715
+    },
+    {
+      "frame": 183,
+      "time": 6.1,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4824
+    },
+    {
+      "frame": 184,
+      "time": 6.1333,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5465
+    },
+    {
+      "frame": 185,
+      "time": 6.1667,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5578
+    },
+    {
+      "frame": 186,
+      "time": 6.2,
+      "speaker": "narrator",
+      "viseme": "rounded",
+      "openness": 0.5065
+    },
+    {
+      "frame": 187,
+      "time": 6.2333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3128
+    },
+    {
+      "frame": 188,
+      "time": 6.2667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 189,
+      "time": 6.3,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 190,
+      "time": 6.3333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3207
+    },
+    {
+      "frame": 191,
+      "time": 6.3667,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.4295
+    },
+    {
+      "frame": 192,
+      "time": 6.4,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.3743
+    },
+    {
+      "frame": 193,
+      "time": 6.4333,
+      "speaker": "narrator",
+      "viseme": "wide",
+      "openness": 0.2612
+    },
+    {
+      "frame": 194,
+      "time": 6.4667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 195,
+      "time": 6.5,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 196,
+      "time": 6.5333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 197,
+      "time": 6.5667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 198,
+      "time": 6.6,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 199,
+      "time": 6.6333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 200,
+      "time": 6.6667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 201,
+      "time": 6.7,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 202,
+      "time": 6.7333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 203,
+      "time": 6.7667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 204,
+      "time": 6.8,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 205,
+      "time": 6.8333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 206,
+      "time": 6.8667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 207,
+      "time": 6.9,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 208,
+      "time": 6.9333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 209,
+      "time": 6.9667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 210,
+      "time": 7.0,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 211,
+      "time": 7.0333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 212,
+      "time": 7.0667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 213,
+      "time": 7.1,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 214,
+      "time": 7.1333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 215,
+      "time": 7.1667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 216,
+      "time": 7.2,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 217,
+      "time": 7.2333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 218,
+      "time": 7.2667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 219,
+      "time": 7.3,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 220,
+      "time": 7.3333,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 221,
+      "time": 7.3667,
+      "speaker": "narrator",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 245,
+      "time": 8.16,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 246,
+      "time": 8.1933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 247,
+      "time": 8.2267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 248,
+      "time": 8.26,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 249,
+      "time": 8.2933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 250,
+      "time": 8.3267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 251,
+      "time": 8.36,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.1111
+    },
+    {
+      "frame": 252,
+      "time": 8.3933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3591
+    },
+    {
+      "frame": 253,
+      "time": 8.4267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5667
+    },
+    {
+      "frame": 254,
+      "time": 8.46,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.8129
+    },
+    {
+      "frame": 255,
+      "time": 8.4933,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.855
+    },
+    {
+      "frame": 256,
+      "time": 8.5267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5788
+    },
+    {
+      "frame": 257,
+      "time": 8.56,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3232
+    },
+    {
+      "frame": 258,
+      "time": 8.5933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4058
+    },
+    {
+      "frame": 259,
+      "time": 8.6267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6853
+    },
+    {
+      "frame": 260,
+      "time": 8.66,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7693
+    },
+    {
+      "frame": 261,
+      "time": 8.6933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5853
+    },
+    {
+      "frame": 262,
+      "time": 8.7267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4016
+    },
+    {
+      "frame": 263,
+      "time": 8.76,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 264,
+      "time": 8.7933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 265,
+      "time": 8.8267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 266,
+      "time": 8.86,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 267,
+      "time": 8.8933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 268,
+      "time": 8.9267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 269,
+      "time": 8.96,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 270,
+      "time": 8.9933,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2053
+    },
+    {
+      "frame": 271,
+      "time": 9.0267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3556
+    },
+    {
+      "frame": 272,
+      "time": 9.06,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6991
+    },
+    {
+      "frame": 273,
+      "time": 9.0933,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.9097
+    },
+    {
+      "frame": 274,
+      "time": 9.1267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6936
+    },
+    {
+      "frame": 275,
+      "time": 9.16,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6157
+    },
+    {
+      "frame": 276,
+      "time": 9.1933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5243
+    },
+    {
+      "frame": 277,
+      "time": 9.2267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4139
+    },
+    {
+      "frame": 278,
+      "time": 9.26,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4728
+    },
+    {
+      "frame": 279,
+      "time": 9.2933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6859
+    },
+    {
+      "frame": 280,
+      "time": 9.3267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7414
+    },
+    {
+      "frame": 281,
+      "time": 9.36,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6216
+    },
+    {
+      "frame": 282,
+      "time": 9.3933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5649
+    },
+    {
+      "frame": 283,
+      "time": 9.4267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.464
+    },
+    {
+      "frame": 284,
+      "time": 9.46,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3039
+    },
+    {
+      "frame": 285,
+      "time": 9.4933,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2205
+    },
+    {
+      "frame": 286,
+      "time": 9.5267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 287,
+      "time": 9.56,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 288,
+      "time": 9.5933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 289,
+      "time": 9.6267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 290,
+      "time": 9.66,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 291,
+      "time": 9.6933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 292,
+      "time": 9.7267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 293,
+      "time": 9.76,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 294,
+      "time": 9.7933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 295,
+      "time": 9.8267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 296,
+      "time": 9.86,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 297,
+      "time": 9.8933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 298,
+      "time": 9.9267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 299,
+      "time": 9.96,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 300,
+      "time": 9.9933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 301,
+      "time": 10.0267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 302,
+      "time": 10.06,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 303,
+      "time": 10.0933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 304,
+      "time": 10.1267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 305,
+      "time": 10.16,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 306,
+      "time": 10.1933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 307,
+      "time": 10.2267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 308,
+      "time": 10.26,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 309,
+      "time": 10.2933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 310,
+      "time": 10.3267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 311,
+      "time": 10.36,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 312,
+      "time": 10.3933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4517
+    },
+    {
+      "frame": 313,
+      "time": 10.4267,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7828
+    },
+    {
+      "frame": 314,
+      "time": 10.46,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.8443
+    },
+    {
+      "frame": 315,
+      "time": 10.4933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6291
+    },
+    {
+      "frame": 316,
+      "time": 10.5267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4463
+    },
+    {
+      "frame": 317,
+      "time": 10.56,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4126
+    },
+    {
+      "frame": 318,
+      "time": 10.5933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3418
+    },
+    {
+      "frame": 319,
+      "time": 10.6267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 320,
+      "time": 10.66,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.1127
+    },
+    {
+      "frame": 321,
+      "time": 10.6933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4289
+    },
+    {
+      "frame": 322,
+      "time": 10.7267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7224
+    },
+    {
+      "frame": 323,
+      "time": 10.76,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6263
+    },
+    {
+      "frame": 324,
+      "time": 10.7933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 325,
+      "time": 10.8267,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.1558
+    },
+    {
+      "frame": 326,
+      "time": 10.86,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4348
+    },
+    {
+      "frame": 327,
+      "time": 10.8933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5349
+    },
+    {
+      "frame": 328,
+      "time": 10.9267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6627
+    },
+    {
+      "frame": 329,
+      "time": 10.96,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5772
+    },
+    {
+      "frame": 330,
+      "time": 10.9933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4489
+    },
+    {
+      "frame": 331,
+      "time": 11.0267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.2862
+    },
+    {
+      "frame": 332,
+      "time": 11.06,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 333,
+      "time": 11.0933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 334,
+      "time": 11.1267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 335,
+      "time": 11.16,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 336,
+      "time": 11.1933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 337,
+      "time": 11.2267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 338,
+      "time": 11.26,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 339,
+      "time": 11.2933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 340,
+      "time": 11.3267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 341,
+      "time": 11.36,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 342,
+      "time": 11.3933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 343,
+      "time": 11.4267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 344,
+      "time": 11.46,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 345,
+      "time": 11.4933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 346,
+      "time": 11.5267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 347,
+      "time": 11.56,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 348,
+      "time": 11.5933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 349,
+      "time": 11.6267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 350,
+      "time": 11.66,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 351,
+      "time": 11.6933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 352,
+      "time": 11.7267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 353,
+      "time": 11.76,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 354,
+      "time": 11.7933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 355,
+      "time": 11.8267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 356,
+      "time": 11.86,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 357,
+      "time": 11.8933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 358,
+      "time": 11.9267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 359,
+      "time": 11.96,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3331
+    },
+    {
+      "frame": 360,
+      "time": 11.9933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4894
+    },
+    {
+      "frame": 361,
+      "time": 12.0267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7469
+    },
+    {
+      "frame": 362,
+      "time": 12.06,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7614
+    },
+    {
+      "frame": 363,
+      "time": 12.0933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6764
+    },
+    {
+      "frame": 364,
+      "time": 12.1267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5874
+    },
+    {
+      "frame": 365,
+      "time": 12.16,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5231
+    },
+    {
+      "frame": 366,
+      "time": 12.1933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4575
+    },
+    {
+      "frame": 367,
+      "time": 12.2267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4273
+    },
+    {
+      "frame": 368,
+      "time": 12.26,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3645
+    },
+    {
+      "frame": 369,
+      "time": 12.2933,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2321
+    },
+    {
+      "frame": 370,
+      "time": 12.3267,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2201
+    },
+    {
+      "frame": 371,
+      "time": 12.36,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4996
+    },
+    {
+      "frame": 372,
+      "time": 12.3933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7231
+    },
+    {
+      "frame": 373,
+      "time": 12.4267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.678
+    },
+    {
+      "frame": 374,
+      "time": 12.46,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6159
+    },
+    {
+      "frame": 375,
+      "time": 12.4933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5749
+    },
+    {
+      "frame": 376,
+      "time": 12.5267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5288
+    },
+    {
+      "frame": 377,
+      "time": 12.56,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.2727
+    },
+    {
+      "frame": 378,
+      "time": 12.5933,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2068
+    },
+    {
+      "frame": 379,
+      "time": 12.6267,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.1848
+    },
+    {
+      "frame": 380,
+      "time": 12.66,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5288
+    },
+    {
+      "frame": 381,
+      "time": 12.6933,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7691
+    },
+    {
+      "frame": 382,
+      "time": 12.7267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7477
+    },
+    {
+      "frame": 383,
+      "time": 12.76,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7365
+    },
+    {
+      "frame": 384,
+      "time": 12.7933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6856
+    },
+    {
+      "frame": 385,
+      "time": 12.8267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6876
+    },
+    {
+      "frame": 386,
+      "time": 12.86,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5412
+    },
+    {
+      "frame": 387,
+      "time": 12.8933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4094
+    },
+    {
+      "frame": 388,
+      "time": 12.9267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5755
+    },
+    {
+      "frame": 389,
+      "time": 12.96,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6644
+    },
+    {
+      "frame": 390,
+      "time": 12.9933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.556
+    },
+    {
+      "frame": 391,
+      "time": 13.0267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4455
+    },
+    {
+      "frame": 392,
+      "time": 13.06,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3391
+    },
+    {
+      "frame": 393,
+      "time": 13.0933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5465
+    },
+    {
+      "frame": 394,
+      "time": 13.1267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6884
+    },
+    {
+      "frame": 395,
+      "time": 13.16,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6692
+    },
+    {
+      "frame": 396,
+      "time": 13.1933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6274
+    },
+    {
+      "frame": 397,
+      "time": 13.2267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.556
+    },
+    {
+      "frame": 398,
+      "time": 13.26,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4247
+    },
+    {
+      "frame": 399,
+      "time": 13.2933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3549
+    },
+    {
+      "frame": 400,
+      "time": 13.3267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.423
+    },
+    {
+      "frame": 401,
+      "time": 13.36,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5079
+    },
+    {
+      "frame": 402,
+      "time": 13.3933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5104
+    },
+    {
+      "frame": 403,
+      "time": 13.4267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.615
+    },
+    {
+      "frame": 404,
+      "time": 13.46,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4991
+    },
+    {
+      "frame": 405,
+      "time": 13.4933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5329
+    },
+    {
+      "frame": 406,
+      "time": 13.5267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6918
+    },
+    {
+      "frame": 407,
+      "time": 13.56,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6975
+    },
+    {
+      "frame": 408,
+      "time": 13.5933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6702
+    },
+    {
+      "frame": 409,
+      "time": 13.6267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6259
+    },
+    {
+      "frame": 410,
+      "time": 13.66,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5012
+    },
+    {
+      "frame": 411,
+      "time": 13.6933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 412,
+      "time": 13.7267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 413,
+      "time": 13.76,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 414,
+      "time": 13.7933,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2028
+    },
+    {
+      "frame": 415,
+      "time": 13.8267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.577
+    },
+    {
+      "frame": 416,
+      "time": 13.86,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7543
+    },
+    {
+      "frame": 417,
+      "time": 13.8933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5553
+    },
+    {
+      "frame": 418,
+      "time": 13.9267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5348
+    },
+    {
+      "frame": 419,
+      "time": 13.96,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7414
+    },
+    {
+      "frame": 420,
+      "time": 13.9933,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6087
+    },
+    {
+      "frame": 421,
+      "time": 14.0267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6857
+    },
+    {
+      "frame": 422,
+      "time": 14.06,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.695
+    },
+    {
+      "frame": 423,
+      "time": 14.0933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3553
+    },
+    {
+      "frame": 424,
+      "time": 14.1267,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2216
+    },
+    {
+      "frame": 425,
+      "time": 14.16,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.1957
+    },
+    {
+      "frame": 426,
+      "time": 14.1933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4505
+    },
+    {
+      "frame": 427,
+      "time": 14.2267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5495
+    },
+    {
+      "frame": 428,
+      "time": 14.26,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4181
+    },
+    {
+      "frame": 429,
+      "time": 14.2933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3998
+    },
+    {
+      "frame": 430,
+      "time": 14.3267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.2968
+    },
+    {
+      "frame": 431,
+      "time": 14.36,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2445
+    },
+    {
+      "frame": 432,
+      "time": 14.3933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4505
+    },
+    {
+      "frame": 433,
+      "time": 14.4267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5329
+    },
+    {
+      "frame": 434,
+      "time": 14.46,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5024
+    },
+    {
+      "frame": 435,
+      "time": 14.4933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3969
+    },
+    {
+      "frame": 436,
+      "time": 14.5267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3553
+    },
+    {
+      "frame": 437,
+      "time": 14.56,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4096
+    },
+    {
+      "frame": 438,
+      "time": 14.5933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3838
+    },
+    {
+      "frame": 439,
+      "time": 14.6267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 440,
+      "time": 14.66,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.154
+    },
+    {
+      "frame": 441,
+      "time": 14.6933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4454
+    },
+    {
+      "frame": 442,
+      "time": 14.7267,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.603
+    },
+    {
+      "frame": 443,
+      "time": 14.76,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5436
+    },
+    {
+      "frame": 444,
+      "time": 14.7933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4574
+    },
+    {
+      "frame": 445,
+      "time": 14.8267,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3574
+    },
+    {
+      "frame": 446,
+      "time": 14.86,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.2786
+    },
+    {
+      "frame": 447,
+      "time": 14.8933,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.2598
+    },
+    {
+      "frame": 448,
+      "time": 14.9267,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2304
+    },
+    {
+      "frame": 449,
+      "time": 14.96,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 450,
+      "time": 14.9933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 451,
+      "time": 15.0267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 452,
+      "time": 15.06,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 453,
+      "time": 15.0933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 454,
+      "time": 15.1267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 455,
+      "time": 15.16,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 456,
+      "time": 15.1933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 457,
+      "time": 15.2267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 458,
+      "time": 15.26,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 459,
+      "time": 15.2933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 460,
+      "time": 15.3267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 461,
+      "time": 15.36,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 462,
+      "time": 15.3933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 463,
+      "time": 15.4267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 464,
+      "time": 15.46,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 465,
+      "time": 15.4933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 466,
+      "time": 15.5267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 467,
+      "time": 15.56,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 468,
+      "time": 15.5933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 469,
+      "time": 15.6267,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 470,
+      "time": 15.66,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 471,
+      "time": 15.6933,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 481,
+      "time": 16.044,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 482,
+      "time": 16.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 483,
+      "time": 16.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 484,
+      "time": 16.144,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 485,
+      "time": 16.1773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 486,
+      "time": 16.2107,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1498
+    },
+    {
+      "frame": 487,
+      "time": 16.244,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3148
+    },
+    {
+      "frame": 488,
+      "time": 16.2773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3515
+    },
+    {
+      "frame": 489,
+      "time": 16.3107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.461
+    },
+    {
+      "frame": 490,
+      "time": 16.344,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7752
+    },
+    {
+      "frame": 491,
+      "time": 16.3773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.867
+    },
+    {
+      "frame": 492,
+      "time": 16.4107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7907
+    },
+    {
+      "frame": 493,
+      "time": 16.444,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7302
+    },
+    {
+      "frame": 494,
+      "time": 16.4773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6104
+    },
+    {
+      "frame": 495,
+      "time": 16.5107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4825
+    },
+    {
+      "frame": 496,
+      "time": 16.544,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 497,
+      "time": 16.5773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 498,
+      "time": 16.6107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 499,
+      "time": 16.644,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 500,
+      "time": 16.6773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 501,
+      "time": 16.7107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 502,
+      "time": 16.744,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 503,
+      "time": 16.7773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 504,
+      "time": 16.8107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 505,
+      "time": 16.844,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 506,
+      "time": 16.8773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 507,
+      "time": 16.9107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 508,
+      "time": 16.944,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 509,
+      "time": 16.9773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 510,
+      "time": 17.0107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 511,
+      "time": 17.044,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 512,
+      "time": 17.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 513,
+      "time": 17.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 514,
+      "time": 17.144,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 515,
+      "time": 17.1773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 516,
+      "time": 17.2107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 517,
+      "time": 17.244,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 518,
+      "time": 17.2773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 519,
+      "time": 17.3107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 520,
+      "time": 17.344,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 521,
+      "time": 17.3773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 522,
+      "time": 17.4107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 523,
+      "time": 17.444,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 524,
+      "time": 17.4773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 525,
+      "time": 17.5107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 526,
+      "time": 17.544,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 527,
+      "time": 17.5773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 528,
+      "time": 17.6107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 529,
+      "time": 17.644,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 530,
+      "time": 17.6773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 531,
+      "time": 17.7107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 532,
+      "time": 17.744,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 533,
+      "time": 17.7773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 534,
+      "time": 17.8107,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.2374
+    },
+    {
+      "frame": 535,
+      "time": 17.844,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.517
+    },
+    {
+      "frame": 536,
+      "time": 17.8773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8156
+    },
+    {
+      "frame": 537,
+      "time": 17.9107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5849
+    },
+    {
+      "frame": 538,
+      "time": 17.944,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3016
+    },
+    {
+      "frame": 539,
+      "time": 17.9773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 540,
+      "time": 18.0107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 541,
+      "time": 18.044,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 542,
+      "time": 18.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1164
+    },
+    {
+      "frame": 543,
+      "time": 18.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5125
+    },
+    {
+      "frame": 544,
+      "time": 18.144,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7163
+    },
+    {
+      "frame": 545,
+      "time": 18.1773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8037
+    },
+    {
+      "frame": 546,
+      "time": 18.2107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.814
+    },
+    {
+      "frame": 547,
+      "time": 18.244,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7201
+    },
+    {
+      "frame": 548,
+      "time": 18.2773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4606
+    },
+    {
+      "frame": 549,
+      "time": 18.3107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 550,
+      "time": 18.344,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 551,
+      "time": 18.3773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 552,
+      "time": 18.4107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 553,
+      "time": 18.444,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 554,
+      "time": 18.4773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 555,
+      "time": 18.5107,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1987
+    },
+    {
+      "frame": 556,
+      "time": 18.544,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4565
+    },
+    {
+      "frame": 557,
+      "time": 18.5773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5549
+    },
+    {
+      "frame": 558,
+      "time": 18.6107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5735
+    },
+    {
+      "frame": 559,
+      "time": 18.644,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7751
+    },
+    {
+      "frame": 560,
+      "time": 18.6773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.9325
+    },
+    {
+      "frame": 561,
+      "time": 18.7107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.918
+    },
+    {
+      "frame": 562,
+      "time": 18.744,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5897
+    },
+    {
+      "frame": 563,
+      "time": 18.7773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2849
+    },
+    {
+      "frame": 564,
+      "time": 18.8107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 565,
+      "time": 18.844,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 566,
+      "time": 18.8773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 567,
+      "time": 18.9107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2571
+    },
+    {
+      "frame": 568,
+      "time": 18.944,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3902
+    },
+    {
+      "frame": 569,
+      "time": 18.9773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3282
+    },
+    {
+      "frame": 570,
+      "time": 19.0107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3762
+    },
+    {
+      "frame": 571,
+      "time": 19.044,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7056
+    },
+    {
+      "frame": 572,
+      "time": 19.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8666
+    },
+    {
+      "frame": 573,
+      "time": 19.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8557
+    },
+    {
+      "frame": 574,
+      "time": 19.144,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8021
+    },
+    {
+      "frame": 575,
+      "time": 19.1773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7659
+    },
+    {
+      "frame": 576,
+      "time": 19.2107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6844
+    },
+    {
+      "frame": 577,
+      "time": 19.244,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3696
+    },
+    {
+      "frame": 578,
+      "time": 19.2773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2876
+    },
+    {
+      "frame": 579,
+      "time": 19.3107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4173
+    },
+    {
+      "frame": 580,
+      "time": 19.344,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5736
+    },
+    {
+      "frame": 581,
+      "time": 19.3773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7381
+    },
+    {
+      "frame": 582,
+      "time": 19.4107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7713
+    },
+    {
+      "frame": 583,
+      "time": 19.444,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8139
+    },
+    {
+      "frame": 584,
+      "time": 19.4773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5551
+    },
+    {
+      "frame": 585,
+      "time": 19.5107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4852
+    },
+    {
+      "frame": 586,
+      "time": 19.544,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4544
+    },
+    {
+      "frame": 587,
+      "time": 19.5773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7695
+    },
+    {
+      "frame": 588,
+      "time": 19.6107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8185
+    },
+    {
+      "frame": 589,
+      "time": 19.644,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.79
+    },
+    {
+      "frame": 590,
+      "time": 19.6773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7393
+    },
+    {
+      "frame": 591,
+      "time": 19.7107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7206
+    },
+    {
+      "frame": 592,
+      "time": 19.744,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7034
+    },
+    {
+      "frame": 593,
+      "time": 19.7773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7067
+    },
+    {
+      "frame": 594,
+      "time": 19.8107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7351
+    },
+    {
+      "frame": 595,
+      "time": 19.844,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7976
+    },
+    {
+      "frame": 596,
+      "time": 19.8773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8369
+    },
+    {
+      "frame": 597,
+      "time": 19.9107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8061
+    },
+    {
+      "frame": 598,
+      "time": 19.944,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6436
+    },
+    {
+      "frame": 599,
+      "time": 19.9773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2932
+    },
+    {
+      "frame": 600,
+      "time": 20.0107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 601,
+      "time": 20.044,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 602,
+      "time": 20.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 603,
+      "time": 20.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 604,
+      "time": 20.144,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 605,
+      "time": 20.1773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 606,
+      "time": 20.2107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 607,
+      "time": 20.244,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 608,
+      "time": 20.2773,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.2359
+    },
+    {
+      "frame": 609,
+      "time": 20.3107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3235
+    },
+    {
+      "frame": 610,
+      "time": 20.344,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6597
+    },
+    {
+      "frame": 611,
+      "time": 20.3773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7268
+    },
+    {
+      "frame": 612,
+      "time": 20.4107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6911
+    },
+    {
+      "frame": 613,
+      "time": 20.444,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6595
+    },
+    {
+      "frame": 614,
+      "time": 20.4773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6079
+    },
+    {
+      "frame": 615,
+      "time": 20.5107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.355
+    },
+    {
+      "frame": 616,
+      "time": 20.544,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 617,
+      "time": 20.5773,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.2024
+    },
+    {
+      "frame": 618,
+      "time": 20.6107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3544
+    },
+    {
+      "frame": 619,
+      "time": 20.644,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4099
+    },
+    {
+      "frame": 620,
+      "time": 20.6773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3389
+    },
+    {
+      "frame": 621,
+      "time": 20.7107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 622,
+      "time": 20.744,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 623,
+      "time": 20.7773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3621
+    },
+    {
+      "frame": 624,
+      "time": 20.8107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6875
+    },
+    {
+      "frame": 625,
+      "time": 20.844,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7326
+    },
+    {
+      "frame": 626,
+      "time": 20.8773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6811
+    },
+    {
+      "frame": 627,
+      "time": 20.9107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6183
+    },
+    {
+      "frame": 628,
+      "time": 20.944,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5597
+    },
+    {
+      "frame": 629,
+      "time": 20.9773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5336
+    },
+    {
+      "frame": 630,
+      "time": 21.0107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5347
+    },
+    {
+      "frame": 631,
+      "time": 21.044,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.582
+    },
+    {
+      "frame": 632,
+      "time": 21.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5619
+    },
+    {
+      "frame": 633,
+      "time": 21.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5123
+    },
+    {
+      "frame": 634,
+      "time": 21.144,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3784
+    },
+    {
+      "frame": 635,
+      "time": 21.1773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 636,
+      "time": 21.2107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 637,
+      "time": 21.244,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 638,
+      "time": 21.2773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 639,
+      "time": 21.3107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 640,
+      "time": 21.344,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 641,
+      "time": 21.3773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 642,
+      "time": 21.4107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 643,
+      "time": 21.444,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 644,
+      "time": 21.4773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4574
+    },
+    {
+      "frame": 645,
+      "time": 21.5107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6638
+    },
+    {
+      "frame": 646,
+      "time": 21.544,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6662
+    },
+    {
+      "frame": 647,
+      "time": 21.5773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3388
+    },
+    {
+      "frame": 648,
+      "time": 21.6107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 649,
+      "time": 21.644,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 650,
+      "time": 21.6773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5366
+    },
+    {
+      "frame": 651,
+      "time": 21.7107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6883
+    },
+    {
+      "frame": 652,
+      "time": 21.744,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7201
+    },
+    {
+      "frame": 653,
+      "time": 21.7773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.763
+    },
+    {
+      "frame": 654,
+      "time": 21.8107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.754
+    },
+    {
+      "frame": 655,
+      "time": 21.844,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7217
+    },
+    {
+      "frame": 656,
+      "time": 21.8773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7346
+    },
+    {
+      "frame": 657,
+      "time": 21.9107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7644
+    },
+    {
+      "frame": 658,
+      "time": 21.944,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7908
+    },
+    {
+      "frame": 659,
+      "time": 21.9773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7768
+    },
+    {
+      "frame": 660,
+      "time": 22.0107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7457
+    },
+    {
+      "frame": 661,
+      "time": 22.044,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7591
+    },
+    {
+      "frame": 662,
+      "time": 22.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6867
+    },
+    {
+      "frame": 663,
+      "time": 22.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6157
+    },
+    {
+      "frame": 664,
+      "time": 22.144,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6792
+    },
+    {
+      "frame": 665,
+      "time": 22.1773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8493
+    },
+    {
+      "frame": 666,
+      "time": 22.2107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8616
+    },
+    {
+      "frame": 667,
+      "time": 22.244,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.786
+    },
+    {
+      "frame": 668,
+      "time": 22.2773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5259
+    },
+    {
+      "frame": 669,
+      "time": 22.3107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 670,
+      "time": 22.344,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 671,
+      "time": 22.3773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5512
+    },
+    {
+      "frame": 672,
+      "time": 22.4107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6772
+    },
+    {
+      "frame": 673,
+      "time": 22.444,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5325
+    },
+    {
+      "frame": 674,
+      "time": 22.4773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4456
+    },
+    {
+      "frame": 675,
+      "time": 22.5107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.44
+    },
+    {
+      "frame": 676,
+      "time": 22.544,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4009
+    },
+    {
+      "frame": 677,
+      "time": 22.5773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3076
+    },
+    {
+      "frame": 678,
+      "time": 22.6107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2543
+    },
+    {
+      "frame": 679,
+      "time": 22.644,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.2345
+    },
+    {
+      "frame": 680,
+      "time": 22.6773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 681,
+      "time": 22.7107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 682,
+      "time": 22.744,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3128
+    },
+    {
+      "frame": 683,
+      "time": 22.7773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6568
+    },
+    {
+      "frame": 684,
+      "time": 22.8107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7387
+    },
+    {
+      "frame": 685,
+      "time": 22.844,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7452
+    },
+    {
+      "frame": 686,
+      "time": 22.8773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7338
+    },
+    {
+      "frame": 687,
+      "time": 22.9107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7133
+    },
+    {
+      "frame": 688,
+      "time": 22.944,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.691
+    },
+    {
+      "frame": 689,
+      "time": 22.9773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6541
+    },
+    {
+      "frame": 690,
+      "time": 23.0107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5622
+    },
+    {
+      "frame": 691,
+      "time": 23.044,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4272
+    },
+    {
+      "frame": 692,
+      "time": 23.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 693,
+      "time": 23.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 694,
+      "time": 23.144,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 695,
+      "time": 23.1773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 696,
+      "time": 23.2107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4289
+    },
+    {
+      "frame": 697,
+      "time": 23.244,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7424
+    },
+    {
+      "frame": 698,
+      "time": 23.2773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8237
+    },
+    {
+      "frame": 699,
+      "time": 23.3107,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7506
+    },
+    {
+      "frame": 700,
+      "time": 23.344,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.531
+    },
+    {
+      "frame": 701,
+      "time": 23.3773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4792
+    },
+    {
+      "frame": 702,
+      "time": 23.4107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3743
+    },
+    {
+      "frame": 703,
+      "time": 23.444,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 704,
+      "time": 23.4773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 705,
+      "time": 23.5107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 706,
+      "time": 23.544,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1442
+    },
+    {
+      "frame": 707,
+      "time": 23.5773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3501
+    },
+    {
+      "frame": 708,
+      "time": 23.6107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6682
+    },
+    {
+      "frame": 709,
+      "time": 23.644,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7171
+    },
+    {
+      "frame": 710,
+      "time": 23.6773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7002
+    },
+    {
+      "frame": 711,
+      "time": 23.7107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6906
+    },
+    {
+      "frame": 712,
+      "time": 23.744,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6784
+    },
+    {
+      "frame": 713,
+      "time": 23.7773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6929
+    },
+    {
+      "frame": 714,
+      "time": 23.8107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3999
+    },
+    {
+      "frame": 715,
+      "time": 23.844,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 716,
+      "time": 23.8773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 717,
+      "time": 23.9107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 718,
+      "time": 23.944,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 719,
+      "time": 23.9773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 720,
+      "time": 24.0107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 721,
+      "time": 24.044,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 722,
+      "time": 24.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 723,
+      "time": 24.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3816
+    },
+    {
+      "frame": 724,
+      "time": 24.144,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5901
+    },
+    {
+      "frame": 725,
+      "time": 24.1773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6433
+    },
+    {
+      "frame": 726,
+      "time": 24.2107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7124
+    },
+    {
+      "frame": 727,
+      "time": 24.244,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7777
+    },
+    {
+      "frame": 728,
+      "time": 24.2773,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7601
+    },
+    {
+      "frame": 729,
+      "time": 24.3107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7257
+    },
+    {
+      "frame": 730,
+      "time": 24.344,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6564
+    },
+    {
+      "frame": 731,
+      "time": 24.3773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.469
+    },
+    {
+      "frame": 732,
+      "time": 24.4107,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3479
+    },
+    {
+      "frame": 733,
+      "time": 24.444,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3778
+    },
+    {
+      "frame": 734,
+      "time": 24.4773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6294
+    },
+    {
+      "frame": 735,
+      "time": 24.5107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6411
+    },
+    {
+      "frame": 736,
+      "time": 24.544,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6078
+    },
+    {
+      "frame": 737,
+      "time": 24.5773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6073
+    },
+    {
+      "frame": 738,
+      "time": 24.6107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6056
+    },
+    {
+      "frame": 739,
+      "time": 24.644,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4398
+    },
+    {
+      "frame": 740,
+      "time": 24.6773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4238
+    },
+    {
+      "frame": 741,
+      "time": 24.7107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6932
+    },
+    {
+      "frame": 742,
+      "time": 24.744,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7045
+    },
+    {
+      "frame": 743,
+      "time": 24.7773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7154
+    },
+    {
+      "frame": 744,
+      "time": 24.8107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7303
+    },
+    {
+      "frame": 745,
+      "time": 24.844,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7183
+    },
+    {
+      "frame": 746,
+      "time": 24.8773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6921
+    },
+    {
+      "frame": 747,
+      "time": 24.9107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6416
+    },
+    {
+      "frame": 748,
+      "time": 24.944,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6055
+    },
+    {
+      "frame": 749,
+      "time": 24.9773,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6641
+    },
+    {
+      "frame": 750,
+      "time": 25.0107,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6077
+    },
+    {
+      "frame": 751,
+      "time": 25.044,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4277
+    },
+    {
+      "frame": 752,
+      "time": 25.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2598
+    },
+    {
+      "frame": 753,
+      "time": 25.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 754,
+      "time": 25.144,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 755,
+      "time": 25.1773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 756,
+      "time": 25.2107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 757,
+      "time": 25.244,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 758,
+      "time": 25.2773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 759,
+      "time": 25.3107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 760,
+      "time": 25.344,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 761,
+      "time": 25.3773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 762,
+      "time": 25.4107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 763,
+      "time": 25.444,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 764,
+      "time": 25.4773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 765,
+      "time": 25.5107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 766,
+      "time": 25.544,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 767,
+      "time": 25.5773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 768,
+      "time": 25.6107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 769,
+      "time": 25.644,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 770,
+      "time": 25.6773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 771,
+      "time": 25.7107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 772,
+      "time": 25.744,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 773,
+      "time": 25.7773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 774,
+      "time": 25.8107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 775,
+      "time": 25.844,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 776,
+      "time": 25.8773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 777,
+      "time": 25.9107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 778,
+      "time": 25.944,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 779,
+      "time": 25.9773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 780,
+      "time": 26.0107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 781,
+      "time": 26.044,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 782,
+      "time": 26.0773,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 783,
+      "time": 26.1107,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 784,
+      "time": 26.144,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 811,
+      "time": 27.024,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 812,
+      "time": 27.0573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 813,
+      "time": 27.0907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 814,
+      "time": 27.124,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 815,
+      "time": 27.1573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 816,
+      "time": 27.1907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 817,
+      "time": 27.224,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 818,
+      "time": 27.2573,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.1711
+    },
+    {
+      "frame": 819,
+      "time": 27.2907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.2819
+    },
+    {
+      "frame": 820,
+      "time": 27.324,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6646
+    },
+    {
+      "frame": 821,
+      "time": 27.3573,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.8913
+    },
+    {
+      "frame": 822,
+      "time": 27.3907,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.9087
+    },
+    {
+      "frame": 823,
+      "time": 27.424,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7925
+    },
+    {
+      "frame": 824,
+      "time": 27.4573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7015
+    },
+    {
+      "frame": 825,
+      "time": 27.4907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5645
+    },
+    {
+      "frame": 826,
+      "time": 27.524,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3592
+    },
+    {
+      "frame": 827,
+      "time": 27.5573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.2612
+    },
+    {
+      "frame": 828,
+      "time": 27.5907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 829,
+      "time": 27.624,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 830,
+      "time": 27.6573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 831,
+      "time": 27.6907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 832,
+      "time": 27.724,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 833,
+      "time": 27.7573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 834,
+      "time": 27.7907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 835,
+      "time": 27.824,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 836,
+      "time": 27.8573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 837,
+      "time": 27.8907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 838,
+      "time": 27.924,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 839,
+      "time": 27.9573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 840,
+      "time": 27.9907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 841,
+      "time": 28.024,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 842,
+      "time": 28.0573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 843,
+      "time": 28.0907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 844,
+      "time": 28.124,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 845,
+      "time": 28.1573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 846,
+      "time": 28.1907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 847,
+      "time": 28.224,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 848,
+      "time": 28.2573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 849,
+      "time": 28.2907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 850,
+      "time": 28.324,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 851,
+      "time": 28.3573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 852,
+      "time": 28.3907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 853,
+      "time": 28.424,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 854,
+      "time": 28.4573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 855,
+      "time": 28.4907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 856,
+      "time": 28.524,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.1688
+    },
+    {
+      "frame": 857,
+      "time": 28.5573,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2371
+    },
+    {
+      "frame": 858,
+      "time": 28.5907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4178
+    },
+    {
+      "frame": 859,
+      "time": 28.624,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.703
+    },
+    {
+      "frame": 860,
+      "time": 28.6573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6822
+    },
+    {
+      "frame": 861,
+      "time": 28.6907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6717
+    },
+    {
+      "frame": 862,
+      "time": 28.724,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5805
+    },
+    {
+      "frame": 863,
+      "time": 28.7573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.546
+    },
+    {
+      "frame": 864,
+      "time": 28.7907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4971
+    },
+    {
+      "frame": 865,
+      "time": 28.824,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.418
+    },
+    {
+      "frame": 866,
+      "time": 28.8573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3004
+    },
+    {
+      "frame": 867,
+      "time": 28.8907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3267
+    },
+    {
+      "frame": 868,
+      "time": 28.924,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4964
+    },
+    {
+      "frame": 869,
+      "time": 28.9573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.687
+    },
+    {
+      "frame": 870,
+      "time": 28.9907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7426
+    },
+    {
+      "frame": 871,
+      "time": 29.024,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4079
+    },
+    {
+      "frame": 872,
+      "time": 29.0573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6065
+    },
+    {
+      "frame": 873,
+      "time": 29.0907,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.8406
+    },
+    {
+      "frame": 874,
+      "time": 29.124,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.8982
+    },
+    {
+      "frame": 875,
+      "time": 29.1573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6784
+    },
+    {
+      "frame": 876,
+      "time": 29.1907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 877,
+      "time": 29.224,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 878,
+      "time": 29.2573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5911
+    },
+    {
+      "frame": 879,
+      "time": 29.2907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7106
+    },
+    {
+      "frame": 880,
+      "time": 29.324,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6629
+    },
+    {
+      "frame": 881,
+      "time": 29.3573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.516
+    },
+    {
+      "frame": 882,
+      "time": 29.3907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5231
+    },
+    {
+      "frame": 883,
+      "time": 29.424,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.792
+    },
+    {
+      "frame": 884,
+      "time": 29.4573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6987
+    },
+    {
+      "frame": 885,
+      "time": 29.4907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5731
+    },
+    {
+      "frame": 886,
+      "time": 29.524,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4663
+    },
+    {
+      "frame": 887,
+      "time": 29.5573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4024
+    },
+    {
+      "frame": 888,
+      "time": 29.5907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4334
+    },
+    {
+      "frame": 889,
+      "time": 29.624,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7345
+    },
+    {
+      "frame": 890,
+      "time": 29.6573,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7795
+    },
+    {
+      "frame": 891,
+      "time": 29.6907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6737
+    },
+    {
+      "frame": 892,
+      "time": 29.724,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4922
+    },
+    {
+      "frame": 893,
+      "time": 29.7573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.451
+    },
+    {
+      "frame": 894,
+      "time": 29.7907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5461
+    },
+    {
+      "frame": 895,
+      "time": 29.824,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5022
+    },
+    {
+      "frame": 896,
+      "time": 29.8573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7353
+    },
+    {
+      "frame": 897,
+      "time": 29.8907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7102
+    },
+    {
+      "frame": 898,
+      "time": 29.924,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6411
+    },
+    {
+      "frame": 899,
+      "time": 29.9573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5996
+    },
+    {
+      "frame": 900,
+      "time": 29.9907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6709
+    },
+    {
+      "frame": 901,
+      "time": 30.024,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.9013
+    },
+    {
+      "frame": 902,
+      "time": 30.0573,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7868
+    },
+    {
+      "frame": 903,
+      "time": 30.0907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6183
+    },
+    {
+      "frame": 904,
+      "time": 30.124,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3869
+    },
+    {
+      "frame": 905,
+      "time": 30.1573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 906,
+      "time": 30.1907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3891
+    },
+    {
+      "frame": 907,
+      "time": 30.224,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5967
+    },
+    {
+      "frame": 908,
+      "time": 30.2573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6267
+    },
+    {
+      "frame": 909,
+      "time": 30.2907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4518
+    },
+    {
+      "frame": 910,
+      "time": 30.324,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4456
+    },
+    {
+      "frame": 911,
+      "time": 30.3573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3217
+    },
+    {
+      "frame": 912,
+      "time": 30.3907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 913,
+      "time": 30.424,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 914,
+      "time": 30.4573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3888
+    },
+    {
+      "frame": 915,
+      "time": 30.4907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5232
+    },
+    {
+      "frame": 916,
+      "time": 30.524,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5408
+    },
+    {
+      "frame": 917,
+      "time": 30.5573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5803
+    },
+    {
+      "frame": 918,
+      "time": 30.5907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6005
+    },
+    {
+      "frame": 919,
+      "time": 30.624,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5354
+    },
+    {
+      "frame": 920,
+      "time": 30.6573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5384
+    },
+    {
+      "frame": 921,
+      "time": 30.6907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5044
+    },
+    {
+      "frame": 922,
+      "time": 30.724,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3919
+    },
+    {
+      "frame": 923,
+      "time": 30.7573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3778
+    },
+    {
+      "frame": 924,
+      "time": 30.7907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3145
+    },
+    {
+      "frame": 925,
+      "time": 30.824,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 926,
+      "time": 30.8573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3964
+    },
+    {
+      "frame": 927,
+      "time": 30.8907,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7602
+    },
+    {
+      "frame": 928,
+      "time": 30.924,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7232
+    },
+    {
+      "frame": 929,
+      "time": 30.9573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6829
+    },
+    {
+      "frame": 930,
+      "time": 30.9907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5832
+    },
+    {
+      "frame": 931,
+      "time": 31.024,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5151
+    },
+    {
+      "frame": 932,
+      "time": 31.0573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4564
+    },
+    {
+      "frame": 933,
+      "time": 31.0907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4185
+    },
+    {
+      "frame": 934,
+      "time": 31.124,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3144
+    },
+    {
+      "frame": 935,
+      "time": 31.1573,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2286
+    },
+    {
+      "frame": 936,
+      "time": 31.1907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.2946
+    },
+    {
+      "frame": 937,
+      "time": 31.224,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3528
+    },
+    {
+      "frame": 938,
+      "time": 31.2573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3671
+    },
+    {
+      "frame": 939,
+      "time": 31.2907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.339
+    },
+    {
+      "frame": 940,
+      "time": 31.324,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 941,
+      "time": 31.3573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 942,
+      "time": 31.3907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 943,
+      "time": 31.424,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 944,
+      "time": 31.4573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 945,
+      "time": 31.4907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 946,
+      "time": 31.524,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 947,
+      "time": 31.5573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 948,
+      "time": 31.5907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 949,
+      "time": 31.624,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 950,
+      "time": 31.6573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 951,
+      "time": 31.6907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 952,
+      "time": 31.724,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 953,
+      "time": 31.7573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 954,
+      "time": 31.7907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 955,
+      "time": 31.824,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 956,
+      "time": 31.8573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 957,
+      "time": 31.8907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 958,
+      "time": 31.924,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 959,
+      "time": 31.9573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 960,
+      "time": 31.9907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 961,
+      "time": 32.024,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 962,
+      "time": 32.0573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 963,
+      "time": 32.0907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 964,
+      "time": 32.124,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 965,
+      "time": 32.1573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 966,
+      "time": 32.1907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 967,
+      "time": 32.224,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 968,
+      "time": 32.2573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3328
+    },
+    {
+      "frame": 969,
+      "time": 32.2907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.519
+    },
+    {
+      "frame": 970,
+      "time": 32.324,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7328
+    },
+    {
+      "frame": 971,
+      "time": 32.3573,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.884
+    },
+    {
+      "frame": 972,
+      "time": 32.3907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.743
+    },
+    {
+      "frame": 973,
+      "time": 32.424,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.683
+    },
+    {
+      "frame": 974,
+      "time": 32.4573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4011
+    },
+    {
+      "frame": 975,
+      "time": 32.4907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5185
+    },
+    {
+      "frame": 976,
+      "time": 32.524,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7511
+    },
+    {
+      "frame": 977,
+      "time": 32.5573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5711
+    },
+    {
+      "frame": 978,
+      "time": 32.5907,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7806
+    },
+    {
+      "frame": 979,
+      "time": 32.624,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.8978
+    },
+    {
+      "frame": 980,
+      "time": 32.6573,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.8951
+    },
+    {
+      "frame": 981,
+      "time": 32.6907,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.8176
+    },
+    {
+      "frame": 982,
+      "time": 32.724,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4986
+    },
+    {
+      "frame": 983,
+      "time": 32.7573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4684
+    },
+    {
+      "frame": 984,
+      "time": 32.7907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3955
+    },
+    {
+      "frame": 985,
+      "time": 32.824,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6065
+    },
+    {
+      "frame": 986,
+      "time": 32.8573,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7668
+    },
+    {
+      "frame": 987,
+      "time": 32.8907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5627
+    },
+    {
+      "frame": 988,
+      "time": 32.924,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3994
+    },
+    {
+      "frame": 989,
+      "time": 32.9573,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3841
+    },
+    {
+      "frame": 990,
+      "time": 32.9907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3606
+    },
+    {
+      "frame": 991,
+      "time": 33.024,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5437
+    },
+    {
+      "frame": 992,
+      "time": 33.0573,
+      "speaker": "chikki_squirrel",
+      "viseme": "open",
+      "openness": 0.7544
+    },
+    {
+      "frame": 993,
+      "time": 33.0907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.742
+    },
+    {
+      "frame": 994,
+      "time": 33.124,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6788
+    },
+    {
+      "frame": 995,
+      "time": 33.1573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5518
+    },
+    {
+      "frame": 996,
+      "time": 33.1907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4652
+    },
+    {
+      "frame": 997,
+      "time": 33.224,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.572
+    },
+    {
+      "frame": 998,
+      "time": 33.2573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.6715
+    },
+    {
+      "frame": 999,
+      "time": 33.2907,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7237
+    },
+    {
+      "frame": 1000,
+      "time": 33.324,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.7021
+    },
+    {
+      "frame": 1001,
+      "time": 33.3573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.579
+    },
+    {
+      "frame": 1002,
+      "time": 33.3907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.324
+    },
+    {
+      "frame": 1003,
+      "time": 33.424,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1004,
+      "time": 33.4573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1005,
+      "time": 33.4907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4591
+    },
+    {
+      "frame": 1006,
+      "time": 33.524,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5886
+    },
+    {
+      "frame": 1007,
+      "time": 33.5573,
+      "speaker": "chikki_squirrel",
+      "viseme": "rounded",
+      "openness": 0.5653
+    },
+    {
+      "frame": 1008,
+      "time": 33.5907,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.4567
+    },
+    {
+      "frame": 1009,
+      "time": 33.624,
+      "speaker": "chikki_squirrel",
+      "viseme": "wide",
+      "openness": 0.3027
+    },
+    {
+      "frame": 1010,
+      "time": 33.6573,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.2476
+    },
+    {
+      "frame": 1011,
+      "time": 33.6907,
+      "speaker": "chikki_squirrel",
+      "viseme": "narrow",
+      "openness": 0.22
+    },
+    {
+      "frame": 1012,
+      "time": 33.724,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1013,
+      "time": 33.7573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1014,
+      "time": 33.7907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1015,
+      "time": 33.824,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1016,
+      "time": 33.8573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1017,
+      "time": 33.8907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1018,
+      "time": 33.924,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1019,
+      "time": 33.9573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1020,
+      "time": 33.9907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1021,
+      "time": 34.024,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1022,
+      "time": 34.0573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1023,
+      "time": 34.0907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1024,
+      "time": 34.124,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1025,
+      "time": 34.1573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1026,
+      "time": 34.1907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1027,
+      "time": 34.224,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1028,
+      "time": 34.2573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1029,
+      "time": 34.2907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1030,
+      "time": 34.324,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1031,
+      "time": 34.3573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1032,
+      "time": 34.3907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1033,
+      "time": 34.424,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1034,
+      "time": 34.4573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1035,
+      "time": 34.4907,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1036,
+      "time": 34.524,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1037,
+      "time": 34.5573,
+      "speaker": "chikki_squirrel",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1051,
+      "time": 35.018,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1052,
+      "time": 35.0513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1053,
+      "time": 35.0847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1054,
+      "time": 35.118,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1055,
+      "time": 35.1513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1056,
+      "time": 35.1847,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.187
+    },
+    {
+      "frame": 1057,
+      "time": 35.218,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2913
+    },
+    {
+      "frame": 1058,
+      "time": 35.2513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5049
+    },
+    {
+      "frame": 1059,
+      "time": 35.2847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7444
+    },
+    {
+      "frame": 1060,
+      "time": 35.318,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8137
+    },
+    {
+      "frame": 1061,
+      "time": 35.3513,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7745
+    },
+    {
+      "frame": 1062,
+      "time": 35.3847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7464
+    },
+    {
+      "frame": 1063,
+      "time": 35.418,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.729
+    },
+    {
+      "frame": 1064,
+      "time": 35.4513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6442
+    },
+    {
+      "frame": 1065,
+      "time": 35.4847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.604
+    },
+    {
+      "frame": 1066,
+      "time": 35.518,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4879
+    },
+    {
+      "frame": 1067,
+      "time": 35.5513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4379
+    },
+    {
+      "frame": 1068,
+      "time": 35.5847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6605
+    },
+    {
+      "frame": 1069,
+      "time": 35.618,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8797
+    },
+    {
+      "frame": 1070,
+      "time": 35.6513,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.9049
+    },
+    {
+      "frame": 1071,
+      "time": 35.6847,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7609
+    },
+    {
+      "frame": 1072,
+      "time": 35.718,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4817
+    },
+    {
+      "frame": 1073,
+      "time": 35.7513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.288
+    },
+    {
+      "frame": 1074,
+      "time": 35.7847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.366
+    },
+    {
+      "frame": 1075,
+      "time": 35.818,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6729
+    },
+    {
+      "frame": 1076,
+      "time": 35.8513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6885
+    },
+    {
+      "frame": 1077,
+      "time": 35.8847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6231
+    },
+    {
+      "frame": 1078,
+      "time": 35.918,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4359
+    },
+    {
+      "frame": 1079,
+      "time": 35.9513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.256
+    },
+    {
+      "frame": 1080,
+      "time": 35.9847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1081,
+      "time": 36.018,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1082,
+      "time": 36.0513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1083,
+      "time": 36.0847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1084,
+      "time": 36.118,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1085,
+      "time": 36.1513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1086,
+      "time": 36.1847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1087,
+      "time": 36.218,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1088,
+      "time": 36.2513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1089,
+      "time": 36.2847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1090,
+      "time": 36.318,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1091,
+      "time": 36.3513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1092,
+      "time": 36.3847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1093,
+      "time": 36.418,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1094,
+      "time": 36.4513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1095,
+      "time": 36.4847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1096,
+      "time": 36.518,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1097,
+      "time": 36.5513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1098,
+      "time": 36.5847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1099,
+      "time": 36.618,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1100,
+      "time": 36.6513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1101,
+      "time": 36.6847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1102,
+      "time": 36.718,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1103,
+      "time": 36.7513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1104,
+      "time": 36.7847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1105,
+      "time": 36.818,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1106,
+      "time": 36.8513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1107,
+      "time": 36.8847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1108,
+      "time": 36.918,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1109,
+      "time": 36.9513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1110,
+      "time": 36.9847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1111,
+      "time": 37.018,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5546
+    },
+    {
+      "frame": 1112,
+      "time": 37.0513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6283
+    },
+    {
+      "frame": 1113,
+      "time": 37.0847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4052
+    },
+    {
+      "frame": 1114,
+      "time": 37.118,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3123
+    },
+    {
+      "frame": 1115,
+      "time": 37.1513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6087
+    },
+    {
+      "frame": 1116,
+      "time": 37.1847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6861
+    },
+    {
+      "frame": 1117,
+      "time": 37.218,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6612
+    },
+    {
+      "frame": 1118,
+      "time": 37.2513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5351
+    },
+    {
+      "frame": 1119,
+      "time": 37.2847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3252
+    },
+    {
+      "frame": 1120,
+      "time": 37.318,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5606
+    },
+    {
+      "frame": 1121,
+      "time": 37.3513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6273
+    },
+    {
+      "frame": 1122,
+      "time": 37.3847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6392
+    },
+    {
+      "frame": 1123,
+      "time": 37.418,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5444
+    },
+    {
+      "frame": 1124,
+      "time": 37.4513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.505
+    },
+    {
+      "frame": 1125,
+      "time": 37.4847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3985
+    },
+    {
+      "frame": 1126,
+      "time": 37.518,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3885
+    },
+    {
+      "frame": 1127,
+      "time": 37.5513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4289
+    },
+    {
+      "frame": 1128,
+      "time": 37.5847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6718
+    },
+    {
+      "frame": 1129,
+      "time": 37.618,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.7916
+    },
+    {
+      "frame": 1130,
+      "time": 37.6513,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8127
+    },
+    {
+      "frame": 1131,
+      "time": 37.6847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6071
+    },
+    {
+      "frame": 1132,
+      "time": 37.718,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5219
+    },
+    {
+      "frame": 1133,
+      "time": 37.7513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5623
+    },
+    {
+      "frame": 1134,
+      "time": 37.7847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6894
+    },
+    {
+      "frame": 1135,
+      "time": 37.818,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6375
+    },
+    {
+      "frame": 1136,
+      "time": 37.8513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3306
+    },
+    {
+      "frame": 1137,
+      "time": 37.8847,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.2136
+    },
+    {
+      "frame": 1138,
+      "time": 37.918,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1139,
+      "time": 37.9513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1140,
+      "time": 37.9847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2598
+    },
+    {
+      "frame": 1141,
+      "time": 38.018,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6295
+    },
+    {
+      "frame": 1142,
+      "time": 38.0513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7333
+    },
+    {
+      "frame": 1143,
+      "time": 38.0847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5918
+    },
+    {
+      "frame": 1144,
+      "time": 38.118,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4703
+    },
+    {
+      "frame": 1145,
+      "time": 38.1513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.37
+    },
+    {
+      "frame": 1146,
+      "time": 38.1847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3396
+    },
+    {
+      "frame": 1147,
+      "time": 38.218,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4834
+    },
+    {
+      "frame": 1148,
+      "time": 38.2513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6889
+    },
+    {
+      "frame": 1149,
+      "time": 38.2847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5681
+    },
+    {
+      "frame": 1150,
+      "time": 38.318,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4089
+    },
+    {
+      "frame": 1151,
+      "time": 38.3513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3405
+    },
+    {
+      "frame": 1152,
+      "time": 38.3847,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.2277
+    },
+    {
+      "frame": 1153,
+      "time": 38.418,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1154,
+      "time": 38.4513,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1085
+    },
+    {
+      "frame": 1155,
+      "time": 38.4847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5227
+    },
+    {
+      "frame": 1156,
+      "time": 38.518,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6562
+    },
+    {
+      "frame": 1157,
+      "time": 38.5513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6895
+    },
+    {
+      "frame": 1158,
+      "time": 38.5847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7072
+    },
+    {
+      "frame": 1159,
+      "time": 38.618,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7019
+    },
+    {
+      "frame": 1160,
+      "time": 38.6513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6569
+    },
+    {
+      "frame": 1161,
+      "time": 38.6847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6041
+    },
+    {
+      "frame": 1162,
+      "time": 38.718,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3644
+    },
+    {
+      "frame": 1163,
+      "time": 38.7513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1164,
+      "time": 38.7847,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1384
+    },
+    {
+      "frame": 1165,
+      "time": 38.818,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.302
+    },
+    {
+      "frame": 1166,
+      "time": 38.8513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4718
+    },
+    {
+      "frame": 1167,
+      "time": 38.8847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6657
+    },
+    {
+      "frame": 1168,
+      "time": 38.918,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6231
+    },
+    {
+      "frame": 1169,
+      "time": 38.9513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5748
+    },
+    {
+      "frame": 1170,
+      "time": 38.9847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5571
+    },
+    {
+      "frame": 1171,
+      "time": 39.018,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5257
+    },
+    {
+      "frame": 1172,
+      "time": 39.0513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4859
+    },
+    {
+      "frame": 1173,
+      "time": 39.0847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4438
+    },
+    {
+      "frame": 1174,
+      "time": 39.118,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3621
+    },
+    {
+      "frame": 1175,
+      "time": 39.1513,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.235
+    },
+    {
+      "frame": 1176,
+      "time": 39.1847,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1564
+    },
+    {
+      "frame": 1177,
+      "time": 39.218,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1178,
+      "time": 39.2513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1179,
+      "time": 39.2847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1180,
+      "time": 39.318,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1181,
+      "time": 39.3513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1182,
+      "time": 39.3847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1183,
+      "time": 39.418,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1184,
+      "time": 39.4513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1185,
+      "time": 39.4847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1186,
+      "time": 39.518,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1187,
+      "time": 39.5513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1188,
+      "time": 39.5847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1189,
+      "time": 39.618,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1190,
+      "time": 39.6513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1191,
+      "time": 39.6847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1192,
+      "time": 39.718,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1193,
+      "time": 39.7513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1194,
+      "time": 39.7847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1195,
+      "time": 39.818,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1196,
+      "time": 39.8513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1197,
+      "time": 39.8847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1198,
+      "time": 39.918,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1199,
+      "time": 39.9513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1200,
+      "time": 39.9847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1201,
+      "time": 40.018,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1202,
+      "time": 40.0513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1203,
+      "time": 40.0847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1204,
+      "time": 40.118,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1205,
+      "time": 40.1513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3311
+    },
+    {
+      "frame": 1206,
+      "time": 40.1847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4796
+    },
+    {
+      "frame": 1207,
+      "time": 40.218,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7463
+    },
+    {
+      "frame": 1208,
+      "time": 40.2513,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.9239
+    },
+    {
+      "frame": 1209,
+      "time": 40.2847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7102
+    },
+    {
+      "frame": 1210,
+      "time": 40.318,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1211,
+      "time": 40.3513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1212,
+      "time": 40.3847,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1212
+    },
+    {
+      "frame": 1213,
+      "time": 40.418,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1709
+    },
+    {
+      "frame": 1214,
+      "time": 40.4513,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.2098
+    },
+    {
+      "frame": 1215,
+      "time": 40.4847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4857
+    },
+    {
+      "frame": 1216,
+      "time": 40.518,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6355
+    },
+    {
+      "frame": 1217,
+      "time": 40.5513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7132
+    },
+    {
+      "frame": 1218,
+      "time": 40.5847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7006
+    },
+    {
+      "frame": 1219,
+      "time": 40.618,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6606
+    },
+    {
+      "frame": 1220,
+      "time": 40.6513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.494
+    },
+    {
+      "frame": 1221,
+      "time": 40.6847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3816
+    },
+    {
+      "frame": 1222,
+      "time": 40.718,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4363
+    },
+    {
+      "frame": 1223,
+      "time": 40.7513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5884
+    },
+    {
+      "frame": 1224,
+      "time": 40.7847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7114
+    },
+    {
+      "frame": 1225,
+      "time": 40.818,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6969
+    },
+    {
+      "frame": 1226,
+      "time": 40.8513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6457
+    },
+    {
+      "frame": 1227,
+      "time": 40.8847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6879
+    },
+    {
+      "frame": 1228,
+      "time": 40.918,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5877
+    },
+    {
+      "frame": 1229,
+      "time": 40.9513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2815
+    },
+    {
+      "frame": 1230,
+      "time": 40.9847,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.2097
+    },
+    {
+      "frame": 1231,
+      "time": 41.018,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2985
+    },
+    {
+      "frame": 1232,
+      "time": 41.0513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4516
+    },
+    {
+      "frame": 1233,
+      "time": 41.0847,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.776
+    },
+    {
+      "frame": 1234,
+      "time": 41.118,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8669
+    },
+    {
+      "frame": 1235,
+      "time": 41.1513,
+      "speaker": "gajju_elephant",
+      "viseme": "open",
+      "openness": 0.8443
+    },
+    {
+      "frame": 1236,
+      "time": 41.1847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5129
+    },
+    {
+      "frame": 1237,
+      "time": 41.218,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4117
+    },
+    {
+      "frame": 1238,
+      "time": 41.2513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6573
+    },
+    {
+      "frame": 1239,
+      "time": 41.2847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6802
+    },
+    {
+      "frame": 1240,
+      "time": 41.318,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3539
+    },
+    {
+      "frame": 1241,
+      "time": 41.3513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1242,
+      "time": 41.3847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1243,
+      "time": 41.418,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3897
+    },
+    {
+      "frame": 1244,
+      "time": 41.4513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5975
+    },
+    {
+      "frame": 1245,
+      "time": 41.4847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.689
+    },
+    {
+      "frame": 1246,
+      "time": 41.518,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7093
+    },
+    {
+      "frame": 1247,
+      "time": 41.5513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.692
+    },
+    {
+      "frame": 1248,
+      "time": 41.5847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.678
+    },
+    {
+      "frame": 1249,
+      "time": 41.618,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.7415
+    },
+    {
+      "frame": 1250,
+      "time": 41.6513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.692
+    },
+    {
+      "frame": 1251,
+      "time": 41.6847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4456
+    },
+    {
+      "frame": 1252,
+      "time": 41.718,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3768
+    },
+    {
+      "frame": 1253,
+      "time": 41.7513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3713
+    },
+    {
+      "frame": 1254,
+      "time": 41.7847,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.2495
+    },
+    {
+      "frame": 1255,
+      "time": 41.818,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3117
+    },
+    {
+      "frame": 1256,
+      "time": 41.8513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5979
+    },
+    {
+      "frame": 1257,
+      "time": 41.8847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6568
+    },
+    {
+      "frame": 1258,
+      "time": 41.918,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6119
+    },
+    {
+      "frame": 1259,
+      "time": 41.9513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.608
+    },
+    {
+      "frame": 1260,
+      "time": 41.9847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.636
+    },
+    {
+      "frame": 1261,
+      "time": 42.018,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6648
+    },
+    {
+      "frame": 1262,
+      "time": 42.0513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.6212
+    },
+    {
+      "frame": 1263,
+      "time": 42.0847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.469
+    },
+    {
+      "frame": 1264,
+      "time": 42.118,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.367
+    },
+    {
+      "frame": 1265,
+      "time": 42.1513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3511
+    },
+    {
+      "frame": 1266,
+      "time": 42.1847,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.2414
+    },
+    {
+      "frame": 1267,
+      "time": 42.218,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3557
+    },
+    {
+      "frame": 1268,
+      "time": 42.2513,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5365
+    },
+    {
+      "frame": 1269,
+      "time": 42.2847,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5601
+    },
+    {
+      "frame": 1270,
+      "time": 42.318,
+      "speaker": "gajju_elephant",
+      "viseme": "rounded",
+      "openness": 0.5488
+    },
+    {
+      "frame": 1271,
+      "time": 42.3513,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.4904
+    },
+    {
+      "frame": 1272,
+      "time": 42.3847,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.3626
+    },
+    {
+      "frame": 1273,
+      "time": 42.418,
+      "speaker": "gajju_elephant",
+      "viseme": "wide",
+      "openness": 0.2647
+    },
+    {
+      "frame": 1274,
+      "time": 42.4513,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1766
+    },
+    {
+      "frame": 1275,
+      "time": 42.4847,
+      "speaker": "gajju_elephant",
+      "viseme": "narrow",
+      "openness": 0.1516
+    },
+    {
+      "frame": 1276,
+      "time": 42.518,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1277,
+      "time": 42.5513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1278,
+      "time": 42.5847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1279,
+      "time": 42.618,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1280,
+      "time": 42.6513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1281,
+      "time": 42.6847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1282,
+      "time": 42.718,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1283,
+      "time": 42.7513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1284,
+      "time": 42.7847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1285,
+      "time": 42.818,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1286,
+      "time": 42.8513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1287,
+      "time": 42.8847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1288,
+      "time": 42.918,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1289,
+      "time": 42.9513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1290,
+      "time": 42.9847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1291,
+      "time": 43.018,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1292,
+      "time": 43.0513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1293,
+      "time": 43.0847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1294,
+      "time": 43.118,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1295,
+      "time": 43.1513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1296,
+      "time": 43.1847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1297,
+      "time": 43.218,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1298,
+      "time": 43.2513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1299,
+      "time": 43.2847,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1300,
+      "time": 43.318,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    },
+    {
+      "frame": 1301,
+      "time": 43.3513,
+      "speaker": "gajju_elephant",
+      "viseme": "closed",
+      "openness": 0.0
+    }
+  ]
+}

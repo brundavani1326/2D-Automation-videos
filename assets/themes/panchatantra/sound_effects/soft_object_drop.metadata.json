@@ -1,0 +1,22 @@
+{
+  "sfx_id": "soft_object_drop",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "display_name": "Soft Object Drop",
+  "category": "prop",
+  "tags": [
+    "drop",
+    "place",
+    "prop"
+  ],
+  "generation_method": "procedural_sound_synthesis_48khz",
+  "asset_path": "assets/themes/panchatantra/sound_effects/soft_object_drop.mp3",
+  "ffmpeg_verified": true,
+  "duration_seconds": 0.85,
+  "sample_rate": 48000,
+  "peak_linear": 0.8,
+  "rms_linear": 0.105,
+  "file_size_bytes": 21932,
+  "source_attribution": "StoryToon Phase 2C Procedural Sound Effect",
+  "licensing_info": "Project Original Procedural Audio - Internal StoryToon License",
+  "approval_status": "pending_review"
+}

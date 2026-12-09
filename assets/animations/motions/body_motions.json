@@ -1,0 +1,22 @@
+{
+  "standing": {
+    "period": 3.0,
+    "height": 0
+  },
+  "jumping": {
+    "period": 1.6,
+    "height": 65
+  },
+  "sitting": {
+    "period": 3.0,
+    "height": 0
+  },
+  "excited": {
+    "period": 0.8,
+    "height": 22
+  },
+  "surprised": {
+    "period": 2.0,
+    "height": 12
+  }
+}

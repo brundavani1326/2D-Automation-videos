@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+
+  
+  <ellipse cx="200" cy="560" rx="100" ry="13" fill="#000000" opacity="0.10" />
+
+  
+  <g id="left_leg">
+    <rect x="145" y="380" width="48" height="145" rx="20" fill="#374151" stroke="#263238" stroke-width="4" />
+    <rect x="130" y="510" width="65" height="40" rx="15" fill="#634735" />
+  </g>
+
+  
+  <g id="right_leg">
+    <rect x="207" y="380" width="48" height="145" rx="20" fill="#374151" stroke="#263238" stroke-width="4" />
+    <rect x="205" y="510" width="65" height="40" rx="15" fill="#634735" />
+  </g>
+
+  
+  <g id="torso">
+
+    <rect x="130" y="235" width="140" height="205" rx="28" fill="#F5F7FA" stroke="#AAB4C0" stroke-width="4" />
+
+    
+    <path d="M175 240 H225 V422 H175 Z" fill="#218D91" />
+
+    
+    <path d="M160 240 L190 290 L169 315              L190 345 L150 265 Z              M240 240 L210 290 L231 315              L210 345 L250 265 Z" fill="#DCE4EA" stroke="#AAB4C0" stroke-width="2" />
+
+    
+    <rect x="230" y="328" width="30" height="36" rx="4" fill="#E5EAF0" stroke="#AAB4C0" stroke-width="2" />
+
+    
+    <path d="M239 328 V311 M249 328 V316" stroke="#2563EB" stroke-width="5" stroke-linecap="round" />
+
+    
+    <circle cx="200" cy="360" r="4" fill="#B5BEC8" />
+    <circle cx="200" cy="390" r="4" fill="#B5BEC8" />
+
+  </g>
+
+  
+  <g id="left_arm">
+    <rect x="95" y="255" width="42" height="130" rx="20" fill="#F5F7FA" stroke="#AAB4C0" stroke-width="4" />
+
+    <circle cx="116" cy="393" r="20" fill="#F0C3A0" stroke="#CA9875" stroke-width="3" />
+  </g>
+
+  
+  <g id="right_arm" transform="rotate(-85 284 275)">
+    <rect x="263" y="255" width="42" height="130" rx="20" fill="#F5F7FA" stroke="#AAB4C0" stroke-width="4" />
+
+    <circle cx="284" cy="393" r="20" fill="#F0C3A0" stroke="#CA9875" stroke-width="3" />
+  </g>
+
+  
+  <rect x="180" y="205" width="40" height="45" rx="10" fill="#F0C3A0" />
+
+  
+  <g id="head" transform="rotate(-3 200 220)">
+
+    
+    <circle cx="119" cy="150" r="18" fill="#F0C3A0" />
+    <circle cx="281" cy="150" r="18" fill="#F0C3A0" />
+
+    
+    <ellipse cx="200" cy="145" rx="83" ry="92" fill="#F0C3A0" stroke="#CA9875" stroke-width="4" />
+
+    
+    <g id="hair">
+      <path d="M118 150                Q82 125 106 78                Q91 42 137 48                Q162 10 195 42                Q235 10 251 48                Q299 33 291 80                Q316 112 282 151                L269 105                Q200 126 131 105 Z" fill="#F0F2F5" stroke="#ADB5BD" stroke-width="4" />
+    </g>
+
+    
+    <g id="eyebrows" stroke="#F5F5F5" stroke-width="10" stroke-linecap="round">
+
+      <path d="M144 121 Q162 110 181 121" fill="none" />
+      <path d="M219 121 Q238 110 256 121" fill="none" />
+    </g>
+
+    
+    <g id="eyes">
+      <ellipse cx="165" cy="145" rx="18" ry="21" fill="#FFFFFF" />
+
+      <ellipse cx="235" cy="145" rx="18" ry="21" fill="#FFFFFF" />
+
+      <circle cx="168" cy="148" r="9" fill="#303030" />
+      <circle cx="232" cy="148" r="9" fill="#303030" />
+
+      <circle cx="171" cy="144" r="3" fill="#FFFFFF" />
+      <circle cx="235" cy="144" r="3" fill="#FFFFFF" />
+    </g>
+
+    
+    <path d="M200 151 Q188 177 205 177" fill="none" stroke="#CA9875" stroke-width="4" stroke-linecap="round" />
+
+    
+    <g id="moustache">
+      <path d="M200 183                Q181 168 154 190                Q170 204 200 190                Q230 204 246 190                Q219 168 200 183 Z" fill="#F5F5F5" stroke="#C4C9CE" stroke-width="2" />
+    </g>
+
+    
+    <g id="mouth">
+      <path d="M180 203 Q200 226 220 203 Z" fill="#8B3535" />
+
+      <path d="M184 204 Q200 210 216 204" fill="none" stroke="#FFFFFF" stroke-width="3" />
+    </g>
+
+    
+    <path d="M137 176 L145 180              M263 176 L255 180" stroke="#CA9875" stroke-width="2" />
+
+  </g>
+
+</svg>

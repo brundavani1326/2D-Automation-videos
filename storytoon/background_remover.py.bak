@@ -1,0 +1,105 @@
+
+"""Custom character background removal."""
+
+from pathlib import Path
+from PIL import Image
+from rembg import remove, new_session
+
+ROOT = Path(__file__).resolve().parent.parent
+
+CHARACTER_DIR = (
+    ROOT / "assets" / "characters"
+    / "custom" / "raju"
+)
+
+
+def remove_background():
+
+    original_dir = CHARACTER_DIR / "original"
+
+    supported = {".png", ".jpg", ".jpeg", ".webp"}
+
+    images = [
+        file for file in original_dir.iterdir()
+        if file.is_file()
+        and file.suffix.lower() in supported
+    ]
+
+    if not images:
+        raise FileNotFoundError(
+            "No character image found in original folder"
+        )
+
+    if len(images) != 1:
+        raise ValueError(
+            "Keep exactly one character image in original folder"
+        )
+
+    source = images[0]
+
+    processed_dir = CHARACTER_DIR / "processed"
+
+    processed_dir.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    print(f"[INPUT] {source.name}")
+
+    with Image.open(source) as original:
+
+        image = original.convert("RGBA")
+
+    print(f"[OK] Original dimensions: {image.size}")
+
+    print("[PROCESSING] Loading background removal model")
+
+    session = new_session(
+        "u2net",
+        providers=["CPUExecutionProvider"]
+    )
+
+    print("[PROCESSING] Removing background")
+
+    result = remove(
+        image,
+        session=session
+    ).convert("RGBA")
+
+    alpha = result.getchannel("A")
+
+    bounds = alpha.getbbox()
+
+    if bounds is None:
+        raise ValueError("Character could not be detected")
+
+    if alpha.getextrema()[0] == 255:
+        raise ValueError("Background was not removed")
+
+    transparent_path = (
+        processed_dir / "raju_transparent.png"
+    )
+
+    result.save(transparent_path)
+
+    cropped = result.crop(bounds)
+
+    cropped_path = (
+        processed_dir / "raju_cropped.png"
+    )
+
+    cropped.save(cropped_path)
+
+    print(f"[OK] Transparent image: {transparent_path}")
+
+    print(f"[OK] Cropped image: {cropped_path}")
+
+    print(f"[OK] Cropped dimensions: {cropped.size}")
+
+    print("[OK] Original image preserved")
+
+    print("[SUCCESS] Background removal completed")
+
+
+if __name__ == "__main__":
+    remove_background()

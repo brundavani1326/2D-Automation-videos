@@ -1,0 +1,71 @@
+{
+  "prop_id": "fallen_branch",
+  "display_name": "Fallen Branch",
+  "category": "forest_object",
+  "width": 320,
+  "height": 160,
+  "ground_anchor": {
+    "x": 160,
+    "y": 128
+  },
+  "hold_anchor": {
+    "x": 160,
+    "y": 94
+  },
+  "default_state": "normal",
+  "states": [
+    "normal"
+  ],
+  "supported_interactions": [
+    "pick_up",
+    "carry",
+    "drop",
+    "place",
+    "push"
+  ],
+  "is_animated": false,
+  "recommended_depth": "midground",
+  "tags": [
+    "branch",
+    "forest",
+    "obstacle",
+    "wood",
+    "panchatantra"
+  ],
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "asset_path": "assets/themes/panchatantra/props/fallen_branch/prop.svg",
+  "state_files": {
+    "normal": "assets/themes/panchatantra/props/fallen_branch/normal.svg"
+  },
+  "preview_path": "assets/themes/panchatantra/props/fallen_branch/preview.png",
+  "attachment_points": {
+    "gajju_trunk": {
+      "character_id": "gajju_elephant",
+      "joint": "trunk_tip",
+      "local_anchor": {
+        "x": 160,
+        "y": 94
+      },
+      "recommended_scale": 0.88
+    },
+    "chikki_paw": {
+      "character_id": "chikki_squirrel",
+      "joint": "right_paw",
+      "local_anchor": {
+        "x": 160,
+        "y": 94
+      },
+      "recommended_scale": 0.56
+    },
+    "ground_front": {
+      "local_anchor": {
+        "x": 160,
+        "y": 128
+      },
+      "recommended_scale": 1.0
+    }
+  },
+  "source_attribution": "StoryToon Phase 2C Procedural Storybook SVG",
+  "licensing_info": "Project Original Asset - Internal StoryToon License",
+  "approval_status": "pending_review"
+}

@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600" viewBox="0 0 400 600">
+
+  
+  <ellipse cx="200" cy="560" rx="112" ry="13" fill="#000000" opacity="0.10" />
+
+  
+  <g id="posed_body" transform="translate(0 -35)"><g id="tail" transform="rotate(-12 260 480)">
+    <path d="M250 460 Q365 420 335 302              Q410 355 375 455              Q340 518 253 510 Z" fill="#F28B30" stroke="#A84C19" stroke-width="4" />
+
+    <path d="M335 302 Q390 341 387 392              Q360 383 349 369              Q350 334 335 302 Z" fill="#FFF0D9" />
+  </g>
+
+  
+  <g id="left_leg" transform="rotate(18 172 470)">
+    <rect x="151" y="462" width="43" height="78" rx="19" fill="#E77C27" stroke="#A84C19" stroke-width="4" />
+
+    <ellipse cx="170" cy="538" rx="28" ry="14" fill="#57382D" />
+  </g>
+
+  
+  <g id="right_leg" transform="rotate(-18 228 470)">
+    <rect x="206" y="462" width="43" height="78" rx="19" fill="#E77C27" stroke="#A84C19" stroke-width="4" />
+
+    <ellipse cx="230" cy="538" rx="28" ry="14" fill="#57382D" />
+  </g>
+
+  
+  <g id="torso">
+    <ellipse cx="200" cy="410" rx="75" ry="100" fill="#F28B30" stroke="#A84C19" stroke-width="4" />
+
+    <ellipse cx="200" cy="423" rx="44" ry="67" fill="#FFF0D9" />
+  </g>
+
+  
+  <g id="left_arm" transform="rotate(105 124 350)">
+    <rect x="105" y="342" width="38" height="105" rx="19" fill="#F28B30" stroke="#A84C19" stroke-width="4" transform="rotate(12 124 350)" />
+  </g>
+
+  
+  <g id="right_arm" transform="rotate(-105 276 350)">
+    <rect x="257" y="342" width="38" height="105" rx="19" fill="#F28B30" stroke="#A84C19" stroke-width="4" transform="rotate(-12 276 350)" />
+  </g>
+
+  
+  <g id="head">
+
+    
+    <g id="left_ear">
+      <path d="M111 237 L95 124                Q145 132 173 205 Z" fill="#F28B30" stroke="#A84C19" stroke-width="4" />
+
+      <path d="M115 202 L108 149 L151 208 Z" fill="#F3B4A4" />
+    </g>
+
+    
+    <g id="right_ear">
+      <path d="M289 237 L305 124                Q255 132 227 205 Z" fill="#F28B30" stroke="#A84C19" stroke-width="4" />
+
+      <path d="M285 202 L292 149 L249 208 Z" fill="#F3B4A4" />
+    </g>
+
+    
+    <path d="M100 246 Q110 182 200 181              Q290 182 300 246              Q310 310 200 331              Q90 310 100 246 Z" fill="#F28B30" stroke="#A84C19" stroke-width="4" />
+
+    
+    <path d="M101 268 Q150 251 200 291              Q250 251 299 268              Q287 318 200 329              Q113 318 101 268 Z" fill="#FFF0D9" />
+
+    
+    <g id="eyes">
+      <ellipse cx="160" cy="248" rx="23" ry="27" fill="#FFFFFF" />
+
+      <ellipse cx="240" cy="248" rx="23" ry="27" fill="#FFFFFF" />
+
+      <circle cx="164" cy="252" r="11" fill="#302525" />
+
+      <circle cx="236" cy="252" r="11" fill="#302525" />
+
+      <circle cx="168" cy="247" r="4" fill="#FFFFFF" />
+
+      <circle cx="240" cy="247" r="4" fill="#FFFFFF" />
+    </g>
+
+    
+    <g id="nose">
+      <path d="M185 280 Q200 271 215 280                Q207 295 200 295                Q193 295 185 280 Z" fill="#302525" />
+    </g>
+
+    
+    <g id="mouth">
+      <path d="M177 302 Q200 322 223 302                M200 295 L200 310" fill="none" stroke="#57382D" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+  </g>
+
+  
+  <g id="scarf">
+    <rect x="133" y="326" width="134" height="35" rx="14" fill="#239B56" stroke="#176D40" stroke-width="4" />
+
+    <path d="M230 347 L275 351              L263 415 L225 399 Z" fill="#239B56" stroke="#176D40" stroke-width="4" />
+
+    <circle cx="246" cy="345" r="16" fill="#31B96D" stroke="#176D40" stroke-width="3" />
+  </g>
+
+</g></svg>

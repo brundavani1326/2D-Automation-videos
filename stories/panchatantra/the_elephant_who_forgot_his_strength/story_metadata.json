@@ -1,0 +1,61 @@
+{
+  "story_id": "panchatantra_001_elephant_strength",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "title_en": "The Elephant Who Forgot His Strength",
+  "title_te": "తన బలాన్ని మరచిన ఏనుగు",
+  "normalized_title": "the elephant who forgot his strength",
+  "moral_en": "True strength comes from kindness, intelligence and helping others.",
+  "moral_te": "నిజమైన బలం దయ, తెలివి మరియు ఇతరులకు సహాయం చేయడంలోనే ఉంటుంది.",
+  "target_audience": "children_aged_4_to_12",
+  "scene_count": 10,
+  "word_counts": {
+    "en": 358,
+    "te": 296
+  },
+  "script_checksums": {
+    "en": "2882a28136115815b2abe678db244d0dedcc445fc5c43155886ce767eaf01738",
+    "te": "60de73130ec46c0c923017d7c60c84c090e57ae3f06a678856fefe090651e3cb"
+  },
+  "characters": [
+    "gajju_elephant",
+    "chikki_squirrel",
+    "narrator"
+  ],
+  "environments": [
+    "chikki_flower_garden",
+    "enchanted_forest_clearing",
+    "forest_pathway",
+    "forest_riverbank"
+  ],
+  "props": [
+    "colorful_flower_plant",
+    "fallen_branch",
+    "forest_stone",
+    "golden_seed",
+    "growing_plant",
+    "large_green_leaf",
+    "mango_fruit",
+    "soil_pile",
+    "watering_pot",
+    "wooden_basket"
+  ],
+  "environmental_assets": [
+    "butterfly",
+    "dust_particles",
+    "falling_leaves",
+    "flower_petals",
+    "magical_sparkles",
+    "water_droplets"
+  ],
+  "emotions_used": [
+    "angry",
+    "curious",
+    "excited",
+    "happy",
+    "neutral",
+    "sad",
+    "scared",
+    "surprised"
+  ],
+  "originality_note": "Local normalized-title and SHA-256 checksum deduplication verified against existing records in database/storytoon.db; local deduplication does not constitute a claim of guaranteed worldwide originality."
+}

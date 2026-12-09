@@ -1,0 +1,26 @@
+{
+  "asset_id": "water_droplets",
+  "display_name": "Water Droplets",
+  "default_x": 980.0,
+  "default_y": 720.0,
+  "default_scale": 1.0,
+  "default_speed": 1.2,
+  "default_duration": 4.0,
+  "default_intensity": 0.9,
+  "width": 220,
+  "height": 220,
+  "recommended_depth": "foreground",
+  "description": "Sparkling water drops falling from spout or splashing upward cleanly.",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "asset_path": "assets/themes/panchatantra/env_assets/water_droplets.svg",
+  "configurable_params": [
+    "x",
+    "y",
+    "scale",
+    "speed",
+    "duration",
+    "intensity",
+    "visible"
+  ],
+  "approval_status": "pending_review"
+}

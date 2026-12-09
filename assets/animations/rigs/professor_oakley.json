@@ -1,0 +1,144 @@
+{
+  "character_id": "professor_oakley",
+  "source": "assets/characters/professor_oakley/base.svg",
+  "view_box": "0 0 400 600",
+  "body_parts": {
+    "head": {
+      "group_id": "head",
+      "element_type": "g",
+      "original_transform": "",
+      "rotation": 0,
+      "translation": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    "eyes": {
+      "group_id": "eyes",
+      "element_type": "g",
+      "original_transform": "",
+      "rotation": 0,
+      "translation": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    "mouth": {
+      "group_id": "mouth",
+      "element_type": "g",
+      "original_transform": "",
+      "rotation": 0,
+      "translation": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    "torso": {
+      "group_id": "torso",
+      "element_type": "g",
+      "original_transform": "",
+      "rotation": 0,
+      "translation": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    "left_arm": {
+      "group_id": "left_arm",
+      "element_type": "g",
+      "original_transform": "",
+      "rotation": 0,
+      "translation": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    "right_arm": {
+      "group_id": "right_arm",
+      "element_type": "g",
+      "original_transform": "",
+      "rotation": 0,
+      "translation": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    "left_leg": {
+      "group_id": "left_leg",
+      "element_type": "g",
+      "original_transform": "",
+      "rotation": 0,
+      "translation": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    "right_leg": {
+      "group_id": "right_leg",
+      "element_type": "g",
+      "original_transform": "",
+      "rotation": 0,
+      "translation": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      }
+    },
+    "eyebrows": {
+      "group_id": "eyebrows",
+      "element_type": "g",
+      "original_transform": "",
+      "rotation": 0,
+      "translation": {
+        "x": 0,
+        "y": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1
+      }
+    }
+  },
+  "supported_animations": [
+    "idle",
+    "blinking",
+    "talking",
+    "walking",
+    "waving",
+    "pointing",
+    "jumping",
+    "thinking",
+    "sitting"
+  ]
+}

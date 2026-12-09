@@ -1,0 +1,26 @@
+{
+  "asset_id": "dust_particles",
+  "display_name": "Forest Dust & Pollen Motes",
+  "default_x": 960.0,
+  "default_y": 600.0,
+  "default_scale": 1.0,
+  "default_speed": 0.7,
+  "default_duration": 12.0,
+  "default_intensity": 0.65,
+  "width": 380,
+  "height": 240,
+  "recommended_depth": "foreground",
+  "description": "Warm sunlit forest dust and pollen motes gently bobbing in sunlight.",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "asset_path": "assets/themes/panchatantra/env_assets/dust_particles.svg",
+  "configurable_params": [
+    "x",
+    "y",
+    "scale",
+    "speed",
+    "duration",
+    "intensity",
+    "visible"
+  ],
+  "approval_status": "pending_review"
+}

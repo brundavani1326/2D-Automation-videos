@@ -1,0 +1,357 @@
+{
+  "refined_dimensions": {
+    "width": 301,
+    "height": 646
+  },
+  "midline_x": 150,
+  "landmarks": {
+    "chin_y": 106,
+    "neck_narrow_y": 109,
+    "shirt_top_y": 130,
+    "armpit_y": 215,
+    "shirt_bottom_y": 313,
+    "crotch_y": 349,
+    "jeans_bottom_y": 581,
+    "shoe_top_y": 586,
+    "right_wrist_y": 310,
+    "left_wrist_y": 310
+  },
+  "parts": {
+    "neck": {
+      "name": "neck",
+      "file": "assets/characters/custom/raju/refined/parts/neck.png",
+      "crop_offset_in_refined": [
+        120,
+        98,
+        181,
+        143
+      ],
+      "dimensions": {
+        "width": 61,
+        "height": 45
+      },
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "z_order": 1,
+      "parent_part": "torso",
+      "reconstructed_regions": [
+        "top_chin_overlap_cap",
+        "bottom_collar_overlap_cap"
+      ]
+    },
+    "right_leg": {
+      "name": "right_leg",
+      "file": "assets/characters/custom/raju/refined/parts/right_leg.png",
+      "crop_offset_in_refined": [
+        80,
+        289,
+        155,
+        590
+      ],
+      "dimensions": {
+        "width": 75,
+        "height": 301
+      },
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "z_order": 2,
+      "parent_part": "torso",
+      "reconstructed_regions": [
+        "rounded_denim_hip_cap",
+        "ankle_shoe_overlap"
+      ]
+    },
+    "left_leg": {
+      "name": "left_leg",
+      "file": "assets/characters/custom/raju/refined/parts/left_leg.png",
+      "crop_offset_in_refined": [
+        145,
+        289,
+        221,
+        590
+      ],
+      "dimensions": {
+        "width": 76,
+        "height": 301
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "z_order": 2,
+      "parent_part": "torso",
+      "reconstructed_regions": [
+        "rounded_denim_hip_cap",
+        "ankle_shoe_overlap"
+      ]
+    },
+    "right_shoe": {
+      "name": "right_shoe",
+      "file": "assets/characters/custom/raju/refined/parts/right_shoe.png",
+      "crop_offset_in_refined": [
+        56,
+        586,
+        112,
+        644
+      ],
+      "dimensions": {
+        "width": 56,
+        "height": 58
+      },
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "z_order": 3,
+      "parent_part": "right_leg",
+      "reconstructed_regions": [
+        "white_sneaker_alpha_fill"
+      ]
+    },
+    "left_shoe": {
+      "name": "left_shoe",
+      "file": "assets/characters/custom/raju/refined/parts/left_shoe.png",
+      "crop_offset_in_refined": [
+        189,
+        586,
+        245,
+        644
+      ],
+      "dimensions": {
+        "width": 56,
+        "height": 58
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "z_order": 3,
+      "parent_part": "left_leg",
+      "reconstructed_regions": [
+        "white_sneaker_alpha_fill"
+      ]
+    },
+    "right_arm": {
+      "name": "right_arm",
+      "file": "assets/characters/custom/raju/refined/parts/right_arm.png",
+      "crop_offset_in_refined": [
+        20,
+        135,
+        119,
+        317
+      ],
+      "dimensions": {
+        "width": 99,
+        "height": 182
+      },
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "z_order": 4,
+      "parent_part": "torso",
+      "reconstructed_regions": [
+        "rounded_green_shoulder_cap",
+        "rounded_wrist_cap"
+      ]
+    },
+    "left_arm": {
+      "name": "left_arm",
+      "file": "assets/characters/custom/raju/refined/parts/left_arm.png",
+      "crop_offset_in_refined": [
+        182,
+        136,
+        280,
+        317
+      ],
+      "dimensions": {
+        "width": 98,
+        "height": 181
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "z_order": 4,
+      "parent_part": "torso",
+      "reconstructed_regions": [
+        "rounded_green_shoulder_cap",
+        "rounded_wrist_cap"
+      ]
+    },
+    "right_hand": {
+      "name": "right_hand",
+      "file": "assets/characters/custom/raju/refined/parts/right_hand.png",
+      "crop_offset_in_refined": [
+        2,
+        308,
+        40,
+        375
+      ],
+      "dimensions": {
+        "width": 38,
+        "height": 67
+      },
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "z_order": 5,
+      "parent_part": "right_arm",
+      "reconstructed_regions": [
+        "wrist_overlap_2px"
+      ]
+    },
+    "left_hand": {
+      "name": "left_hand",
+      "file": "assets/characters/custom/raju/refined/parts/left_hand.png",
+      "crop_offset_in_refined": [
+        260,
+        308,
+        299,
+        375
+      ],
+      "dimensions": {
+        "width": 39,
+        "height": 67
+      },
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "z_order": 5,
+      "parent_part": "left_arm",
+      "reconstructed_regions": [
+        "wrist_overlap_2px"
+      ]
+    },
+    "torso": {
+      "name": "torso",
+      "file": "assets/characters/custom/raju/refined/parts/torso.png",
+      "crop_offset_in_refined": [
+        96,
+        130,
+        205,
+        313
+      ],
+      "dimensions": {
+        "width": 109,
+        "height": 183
+      },
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "z_order": 6,
+      "parent_part": null,
+      "reconstructed_regions": [
+        "collar_skin_cleared_to_neck_layer"
+      ]
+    },
+    "head": {
+      "name": "head",
+      "file": "assets/characters/custom/raju/refined/parts/head.png",
+      "crop_offset_in_refined": [
+        106,
+        27,
+        194,
+        107
+      ],
+      "dimensions": {
+        "width": 88,
+        "height": 80
+      },
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "z_order": 7,
+      "parent_part": "neck",
+      "reconstructed_regions": [
+        "forehead_hairline_5px_overlap_inpaint"
+      ]
+    },
+    "hair": {
+      "name": "hair",
+      "file": "assets/characters/custom/raju/refined/parts/hair.png",
+      "crop_offset_in_refined": [
+        108,
+        2,
+        193,
+        68
+      ],
+      "dimensions": {
+        "width": 85,
+        "height": 66
+      },
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "z_order": 8,
+      "parent_part": "head",
+      "reconstructed_regions": []
+    }
+  },
+  "joints": {
+    "neck": {
+      "x": 150,
+      "y": 118,
+      "anatomical_side": "center",
+      "viewer_side": "center"
+    },
+    "right_shoulder": {
+      "x": 100,
+      "y": 166,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_shoulder": {
+      "x": 200,
+      "y": 166,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "right_elbow": {
+      "x": 64,
+      "y": 238,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_elbow": {
+      "x": 234,
+      "y": 238,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "right_wrist": {
+      "x": 30,
+      "y": 310,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_wrist": {
+      "x": 270,
+      "y": 310,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "right_hip": {
+      "x": 120,
+      "y": 331,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_hip": {
+      "x": 179,
+      "y": 331,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "right_knee": {
+      "x": 108,
+      "y": 458,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_knee": {
+      "x": 191,
+      "y": 458,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "right_ankle": {
+      "x": 97,
+      "y": 584,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_ankle": {
+      "x": 202,
+      "y": 584,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    }
+  },
+  "reconstructed_preview": "assets/characters/custom/raju/previews/raju_reconstructed_neutral.png"
+}

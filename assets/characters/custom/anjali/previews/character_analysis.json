@@ -1,0 +1,134 @@
+{
+  "character_id": "anjali",
+  "character_name": "Anjali",
+  "analyzed_at": "2026-12-04T10:54:55+00:00",
+  "source_image": {
+    "path": "assets/characters/custom/anjali/original/anjali_2d_character_apose_final_1796381251833.jpg",
+    "format": "JPEG",
+    "mode": "RGB",
+    "dimensions": {
+      "width": 896,
+      "height": 1200
+    },
+    "aspect_ratio": 0.7467
+  },
+  "transparent_image": {
+    "path": "assets/characters/custom/anjali/processed/character_transparent.png",
+    "mode": "RGBA",
+    "dimensions": {
+      "width": 896,
+      "height": 1200
+    },
+    "metrics": {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_nonzero_bbox": [
+        45,
+        76,
+        851,
+        1176
+      ],
+      "solid_core_threshold": 180,
+      "solid_core_bbox": [
+        46,
+        76,
+        851,
+        1175
+      ],
+      "pixel_counts": {
+        "total": 1075200,
+        "opaque_solid": 260801,
+        "semi_transparent_halo": 1051,
+        "fully_transparent": 813348
+      },
+      "pixel_percentages": {
+        "opaque_solid": 24.26,
+        "semi_transparent_halo": 0.1,
+        "fully_transparent": 75.65
+      }
+    }
+  },
+  "cropped_image": {
+    "path": "assets/characters/custom/anjali/processed/character_cropped.png",
+    "mode": "RGBA",
+    "dimensions": {
+      "width": 806,
+      "height": 1100
+    },
+    "aspect_ratio": 0.7327,
+    "crop_bbox_in_original": [
+      45,
+      76,
+      851,
+      1176
+    ],
+    "solid_core_dimensions": {
+      "width": 805,
+      "height": 1099
+    },
+    "metrics": {
+      "alpha_min": 0,
+      "alpha_max": 255,
+      "alpha_nonzero_bbox": [
+        0,
+        0,
+        806,
+        1100
+      ],
+      "solid_core_threshold": 180,
+      "solid_core_bbox": [
+        1,
+        0,
+        806,
+        1099
+      ],
+      "pixel_counts": {
+        "total": 886600,
+        "opaque_solid": 260801,
+        "semi_transparent_halo": 1051,
+        "fully_transparent": 624748
+      },
+      "pixel_percentages": {
+        "opaque_solid": 29.42,
+        "semi_transparent_halo": 0.12,
+        "fully_transparent": 70.47
+      }
+    }
+  },
+  "previews": {
+    "coordinate_grid": {
+      "preview_path": "assets/characters/custom/anjali/previews/coordinate_grid.png",
+      "preview_dimensions": {
+        "width": 906,
+        "height": 1212
+      },
+      "character_origin_in_grid": {
+        "x": 56,
+        "y": 68
+      },
+      "scale_factor": 1.0,
+      "preserves_aspect_ratio": true,
+      "major_step_px": 200,
+      "minor_step_px": 50
+    },
+    "transparency_preview": {
+      "preview_path": "assets/characters/custom/anjali/previews/transparency_preview.png",
+      "preview_dimensions": {
+        "width": 1684,
+        "height": 1192
+      }
+    }
+  },
+  "suitability": {
+    "suitable_for_manual_rigging": true,
+    "quality_tier": "ready_for_manual_segmentation",
+    "edge_clipped": false,
+    "warnings": [],
+    "rigging_readiness_note": "Analysis measures image geometry and alpha cleanliness only. Body-part segmentation and joint placement require character-specific rigging."
+  },
+  "orientation_convention": {
+    "viewer_left_corresponds_to": "character_anatomical_right",
+    "viewer_right_corresponds_to": "character_anatomical_left",
+    "note": "Existing StoryToon SVG rigs use viewer-relative IDs (left_arm on viewer left, right_arm on viewer right). Explicit mapping is required before rigging."
+  }
+}

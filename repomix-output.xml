@@ -1,0 +1,1536 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+examples/
+  expected_output.json
+  sample_story.txt
+storytoon/
+  __init__.py
+  catalog.py
+  config.py
+  exceptions.py
+  gemini_client.py
+  generator.py
+  prompt_builder.py
+  schema.py
+tests/
+  __init__.py
+  test_phase1.py
+.env.example
+.gitignore
+main.py
+README.md
+requirements.txt
+test_gemini_connection.py
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="examples/expected_output.json">
+{
+  "title": "The Lost Compass Mystery",
+  "scenes": [
+    {
+      "scene_number": 1,
+      "background_id": "sunny_park",
+      "characters": [
+        {
+          "character_id": "leo",
+          "name": "Leo",
+          "position": "left",
+          "emotion": "excited",
+          "action": "pointing"
+        },
+        {
+          "character_id": "maya",
+          "name": "Maya",
+          "position": "center",
+          "emotion": "curious",
+          "action": "walking"
+        },
+        {
+          "character_id": "pip",
+          "name": "Pip",
+          "position": "right",
+          "emotion": "happy",
+          "action": "waving"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker_id": "maya",
+          "speaker_name": "Maya",
+          "line": "Where did this compass come from, Leo?"
+        },
+        {
+          "speaker_id": "pip",
+          "speaker_name": "Pip",
+          "line": "Follow me! It points toward the old pine trees!"
+        }
+      ]
+    },
+    {
+      "scene_number": 2,
+      "background_id": "forest_clearing",
+      "characters": [
+        {
+          "character_id": "leo",
+          "name": "Leo",
+          "position": "left",
+          "emotion": "surprised",
+          "action": "standing"
+        },
+        {
+          "character_id": "maya",
+          "name": "Maya",
+          "position": "center",
+          "emotion": "scared",
+          "action": "pointing"
+        },
+        {
+          "character_id": "pip",
+          "name": "Pip",
+          "position": "right",
+          "emotion": "curious",
+          "action": "standing"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker_id": "maya",
+          "speaker_name": "Maya",
+          "line": "Look at the symbol on that gear. That belongs to Professor Oakley!"
+        }
+      ]
+    },
+    {
+      "scene_number": 3,
+      "background_id": "science_lab",
+      "characters": [
+        {
+          "character_id": "professor_oakley",
+          "name": "Professor Oakley",
+          "position": "left",
+          "emotion": "happy",
+          "action": "talking"
+        },
+        {
+          "character_id": "leo",
+          "name": "Leo",
+          "position": "center",
+          "emotion": "happy",
+          "action": "standing"
+        },
+        {
+          "character_id": "maya",
+          "name": "Maya",
+          "position": "center",
+          "emotion": "happy",
+          "action": "standing"
+        },
+        {
+          "character_id": "pip",
+          "name": "Pip",
+          "position": "right",
+          "emotion": "excited",
+          "action": "jumping"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker_id": "professor_oakley",
+          "speaker_name": "Professor Oakley",
+          "line": "Thank you, friends! My weather-tracker prototype wandered off this morning."
+        }
+      ]
+    }
+  ]
+}
+</file>
+
+<file path="examples/sample_story.txt">
+It was a bright morning in Sunny Park. Leo stood near a wooden bench, pointing excitedly at a shiny brass compass lying in the grass. Maya walked up beside him, adjusting her glasses with a curious smile. "Where did this compass come from, Leo?" Maya asked.
+
+Suddenly, Pip the little orange fox popped out from behind the bushes, waving both paws. "Follow me! It points toward the old pine trees!" Pip shouted happily.
+
+In the Forest Clearing, Leo and Maya looked around in surprise as Pip stopped beside a glowing blue gear half-buried in moss. "Look at the symbol on that gear," Maya said nervously. "That belongs to Professor Oakley!"
+
+A moment later, inside the Science Lab, Professor Oakley laughed warmly as Leo handed him the compass and gear. "Thank you, friends! My weather-tracker prototype wandered off this morning," the professor cheered. Maya grinned proudly while Pip jumped in celebration.
+</file>
+
+<file path="storytoon/__init__.py">
+"""StoryToon Phase 1: Script-to-JSON scene generation package."""
+
+from storytoon.generator import generate_scenes_from_story
+
+__all__ = ["generate_scenes_from_story"]
+</file>
+
+<file path="storytoon/catalog.py">
+"""Fixed asset catalog of allowed characters and backgrounds for Phase 1.
+
+Only IDs defined here may be referenced in generated scene JSON.
+"""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class CharacterAsset:
+    """Represents a fixed character asset available for cartoon scenes."""
+
+    id: str
+    name: str
+    description: str
+
+
+@dataclass(frozen=True)
+class BackgroundAsset:
+    """Represents a fixed background asset available for cartoon scenes."""
+
+    id: str
+    name: str
+    description: str
+
+
+CHARACTERS: dict[str, CharacterAsset] = {
+    "leo": CharacterAsset(
+        id="leo",
+        name="Leo",
+        description="A curious 10-year-old boy wearing a red hoodie and backpack.",
+    ),
+    "maya": CharacterAsset(
+        id="maya",
+        name="Maya",
+        description="A clever 10-year-old girl wearing glasses and a blue jacket.",
+    ),
+    "pip": CharacterAsset(
+        id="pip",
+        name="Pip",
+        description="A cheerful small orange fox wearing a green scarf.",
+    ),
+    "professor_oakley": CharacterAsset(
+        id="professor_oakley",
+        name="Professor Oakley",
+        description="A friendly elderly inventor with white hair and a lab coat.",
+    ),
+}
+
+BACKGROUNDS: dict[str, BackgroundAsset] = {
+    "sunny_park": BackgroundAsset(
+        id="sunny_park",
+        name="Sunny Park",
+        description="A bright green city park with walking paths, benches, and tall trees.",
+    ),
+    "school_classroom": BackgroundAsset(
+        id="school_classroom",
+        name="School Classroom",
+        description="A cozy classroom with wooden desks, a chalkboard, and sunny windows.",
+    ),
+    "forest_clearing": BackgroundAsset(
+        id="forest_clearing",
+        name="Forest Clearing",
+        description="A quiet clearing surrounded by tall pine trees, moss, and wildflowers.",
+    ),
+    "science_lab": BackgroundAsset(
+        id="science_lab",
+        name="Science Lab",
+        description="A colorful workshop filled with glowing flasks, gears, and blueprints.",
+    ),
+    "cozy_living_room": BackgroundAsset(
+        id="cozy_living_room",
+        name="Cozy Living Room",
+        description="A warm living room with a sofa, bookshelf, and soft lamp light.",
+    ),
+}
+
+ALLOWED_POSITIONS: tuple[str, ...] = ("left", "center", "right")
+ALLOWED_EMOTIONS: tuple[str, ...] = (
+    "neutral",
+    "happy",
+    "sad",
+    "angry",
+    "surprised",
+    "curious",
+    "scared",
+    "excited",
+)
+SUGGESTED_ACTIONS: tuple[str, ...] = (
+    "standing",
+    "walking",
+    "waving",
+    "pointing",
+    "talking",
+    "sitting",
+    "thinking",
+    "jumping",
+)
+
+
+def format_catalog_for_prompt() -> str:
+    """Return a readable catalog summary to embed in the AI system prompt."""
+    lines: list[str] = ["ALLOWED CHARACTERS (use exact 'id' and 'name'):"]
+    for char in CHARACTERS.values():
+        lines.append(f'- id: "{char.id}" | name: "{char.name}" | {char.description}')
+
+    lines.append("")
+    lines.append("ALLOWED BACKGROUNDS (use exact 'id'):")
+    for bg in BACKGROUNDS.values():
+        lines.append(f'- id: "{bg.id}" | name: "{bg.name}" | {bg.description}')
+
+    return "\n".join(lines)
+</file>
+
+<file path="storytoon/config.py">
+"""Configuration management for StoryToon.
+
+Loads Google Gemini API credentials and model settings from `.env` / environment variables.
+"""
+
+from dataclasses import dataclass
+import os
+
+from dotenv import load_dotenv
+
+from storytoon.exceptions import ConfigurationError
+
+DEFAULT_GEMINI_MODEL = "gemini-3.8-flash"
+DEFAULT_MAX_OUTPUT_TOKENS = 4096
+
+
+@dataclass(frozen=True)
+class Settings:
+    """Runtime settings loaded from environment variables."""
+
+    gemini_api_key: str
+    gemini_model: str = DEFAULT_GEMINI_MODEL
+    max_output_tokens: int = DEFAULT_MAX_OUTPUT_TOKENS
+
+
+def load_settings(env_file: str | None = None) -> Settings:
+    """Load and validate StoryToon settings from `.env` and process environment.
+
+    Args:
+        env_file: Optional path to a `.env` file. If omitted, python-dotenv
+            searches upward from the current working directory.
+
+    Raises:
+        ConfigurationError: If `GEMINI_API_KEY` is missing or still set to
+            the placeholder value.
+    """
+    load_dotenv(dotenv_path=env_file, override=False)
+
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not api_key or api_key == "your_gemini_api_key_here":
+        raise ConfigurationError(
+            "GEMINI_API_KEY is missing. Copy '.env.example' to '.env' and "
+            "set your real Google Gemini API key."
+        )
+
+    model = os.getenv("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
+    return Settings(gemini_api_key=api_key, gemini_model=model)
+</file>
+
+<file path="storytoon/exceptions.py">
+"""Custom exception hierarchy for StoryToon Phase 1."""
+
+
+class StoryToonError(Exception):
+    """Base exception for all StoryToon errors."""
+
+
+class ConfigurationError(StoryToonError):
+    """Raised when required environment variables or settings are missing."""
+
+
+class InputValidationError(StoryToonError):
+    """Raised when the user-provided story input is missing or invalid."""
+
+
+class GeminiAPIError(StoryToonError):
+    """Raised when a call to the Google Gemini API fails."""
+
+
+class InvalidModelOutputError(StoryToonError):
+    """Raised when the AI model returns output that cannot be parsed as valid JSON."""
+
+
+class SchemaValidationError(StoryToonError):
+    """Raised when generated JSON violates the schema or asset catalog rules."""
+</file>
+
+<file path="storytoon/gemini_client.py">
+"""Google Gemini API client wrapper for StoryToon Phase 1."""
+
+import json
+import re
+from typing import Any
+
+from storytoon.config import Settings
+from storytoon.exceptions import (
+    ConfigurationError,
+    GeminiAPIError,
+    InvalidModelOutputError,
+)
+from storytoon.schema import get_gemini_response_schema
+
+_CODE_FENCE_RE = re.compile(r"^```(?:json)?\s*\n?(.*?)\n?```$", re.DOTALL | re.IGNORECASE)
+
+
+def extract_json_payload(raw_text: str) -> dict[str, Any]:
+    """Parse raw model text into a JSON object, stripping optional code fences.
+
+    Args:
+        raw_text: Raw text returned by Gemini.
+
+    Returns:
+        Parsed dictionary object.
+
+    Raises:
+        InvalidModelOutputError: If the text is empty, invalid JSON, or not a JSON object.
+    """
+    cleaned = raw_text.strip()
+    if not cleaned:
+        raise InvalidModelOutputError("Gemini returned an empty response.")
+
+    fence_match = _CODE_FENCE_RE.match(cleaned)
+    if fence_match:
+        cleaned = fence_match.group(1).strip()
+
+    try:
+        parsed = json.loads(cleaned)
+    except json.JSONDecodeError as exc:
+        raise InvalidModelOutputError(
+            f"Gemini returned invalid JSON: {exc.msg} (line {exc.lineno}, column {exc.colno})."
+        ) from exc
+
+    if not isinstance(parsed, dict):
+        raise InvalidModelOutputError(
+            f"Expected a JSON object at the top level, got {type(parsed).__name__}."
+        )
+
+    return parsed
+
+
+class GeminiScriptClient:
+    """Thin wrapper around the official google-genai SDK for scene extraction."""
+
+    def __init__(self, settings: Settings, client: Any | None = None) -> None:
+        self._settings = settings
+        self._types: Any = None
+        self._api_error_cls: type[Exception] | None = None
+
+        try:
+            from google import genai
+            from google.genai import errors as genai_errors
+            from google.genai import types
+        except ImportError as exc:
+            if client is None:
+                raise ConfigurationError(
+                    "The 'google-genai' package is not installed. Run "
+                    "'pip install -r requirements.txt' first."
+                ) from exc
+            genai = None
+            genai_errors = None
+            types = None
+
+        self._types = types
+        if genai_errors is not None:
+            self._api_error_cls = genai_errors.APIError
+
+        if client is not None:
+            self._client = client
+        else:
+            self._client = genai.Client(api_key=settings.gemini_api_key)
+
+    def analyze_story(self, system_prompt: str, user_prompt: str) -> dict[str, Any]:
+        """Send prompts to the Gemini API with structured JSON output and return parsed JSON."""
+        config_payload: dict[str, Any] = {
+            "system_instruction": system_prompt,
+            "temperature": 0.2,
+            "max_output_tokens": self._settings.max_output_tokens,
+            "response_mime_type": "application/json",
+            "response_json_schema": get_gemini_response_schema(),
+        }
+        config: Any = (
+            self._types.GenerateContentConfig(**config_payload)
+            if self._types is not None
+            else config_payload
+        )
+
+        try:
+            response = self._client.models.generate_content(
+                model=self._settings.gemini_model,
+                contents=user_prompt,
+                config=config,
+            )
+        except Exception as exc:
+            raise GeminiAPIError(self._format_api_error(exc)) from exc
+
+        raw_text = self._extract_text_from_response(response)
+        return extract_json_payload(raw_text)
+
+    @staticmethod
+    def _extract_text_from_response(response: Any) -> str:
+        """Extract the text payload from a Gemini GenerateContentResponse."""
+        text = getattr(response, "text", None)
+        if isinstance(text, str) and text.strip():
+            return text
+        raise InvalidModelOutputError("Gemini response contained no text output.")
+
+    def _redact_secret(self, text: str) -> str:
+        """Ensure the configured API key never appears in error messages."""
+        secret = self._settings.gemini_api_key
+        if secret and secret in text:
+            return text.replace(secret, "[REDACTED]")
+        return text
+
+    def _format_api_error(self, exc: Exception) -> str:
+        """Convert google-genai errors into concise, secret-free messages."""
+        if self._api_error_cls is not None and isinstance(exc, self._api_error_cls):
+            status_code = getattr(exc, "code", None)
+            message = self._redact_secret(str(getattr(exc, "message", None) or exc))
+            if status_code in (401, 403):
+                return (
+                    "Gemini API authentication failed. Verify GEMINI_API_KEY in your .env file."
+                )
+            if status_code == 429:
+                return (
+                    "Gemini API free-tier rate limit or quota exceeded. Wait a moment and try again."
+                )
+            if status_code == 404:
+                return (
+                    f"Gemini model '{self._settings.gemini_model}' was not found. "
+                    "Check GEMINI_MODEL in your .env file."
+                )
+            return f"Gemini API returned status {status_code}: {message}"
+
+        return f"Gemini API call failed: {self._redact_secret(str(exc))}"
+</file>
+
+<file path="storytoon/generator.py">
+"""Core orchestrator for StoryToon Phase 1: Script-to-JSON scene generation."""
+
+from typing import Any, Protocol
+
+from storytoon.config import Settings, load_settings
+from storytoon.exceptions import InputValidationError
+from storytoon.gemini_client import GeminiScriptClient
+from storytoon.prompt_builder import build_system_prompt, build_user_prompt
+from storytoon.schema import validate_scene_script
+
+MIN_STORY_LENGTH = 10
+MAX_STORY_LENGTH = 20000
+
+
+class StoryAnalyzer(Protocol):
+    """Protocol for any client capable of analyzing a story prompt into JSON."""
+
+    def analyze_story(self, system_prompt: str, user_prompt: str) -> dict[str, Any]:
+        """Analyze prompts and return a parsed JSON dictionary."""
+
+
+def validate_story_text(story_text: str) -> str:
+    """Validate and normalize raw story text input."""
+    if not isinstance(story_text, str):
+        raise InputValidationError("Story input must be a string.")
+
+    cleaned = story_text.strip()
+    if len(cleaned) < MIN_STORY_LENGTH:
+        raise InputValidationError(
+            f"Story input is too short (minimum {MIN_STORY_LENGTH} characters)."
+        )
+    if len(cleaned) > MAX_STORY_LENGTH:
+        raise InputValidationError(
+            f"Story input is too long (maximum {MAX_STORY_LENGTH} characters)."
+        )
+    return cleaned
+
+
+def generate_scenes_from_story(
+    story_text: str,
+    settings: Settings | None = None,
+    analyzer: StoryAnalyzer | None = None,
+) -> dict[str, Any]:
+    """Convert a short story into a validated StoryToon scene script dictionary.
+
+    Args:
+        story_text: Plain-text short story input.
+        settings: Optional pre-loaded Settings object. If omitted and no analyzer
+            is provided, settings are loaded from `.env`.
+        analyzer: Optional custom StoryAnalyzer (useful for testing/mocking).
+
+    Returns:
+        Validated dictionary matching `SCENE_SCRIPT_SCHEMA` and the asset catalog.
+    """
+    cleaned_story = validate_story_text(story_text)
+
+    if analyzer is None:
+        resolved_settings = settings or load_settings()
+        analyzer = GeminiScriptClient(resolved_settings)
+
+    system_prompt = build_system_prompt()
+    user_prompt = build_user_prompt(cleaned_story)
+
+    raw_script = analyzer.analyze_story(system_prompt=system_prompt, user_prompt=user_prompt)
+    return validate_scene_script(raw_script)
+</file>
+
+<file path="storytoon/prompt_builder.py">
+"""Prompt construction for converting a short story into StoryToon scene JSON."""
+
+from storytoon.catalog import (
+    ALLOWED_EMOTIONS,
+    ALLOWED_POSITIONS,
+    SUGGESTED_ACTIONS,
+    format_catalog_for_prompt,
+)
+
+
+def build_system_prompt() -> str:
+    """Build the system prompt with fixed catalog constraints and JSON rules."""
+    catalog_text = format_catalog_for_prompt()
+    positions = ", ".join(f'"{pos}"' for pos in ALLOWED_POSITIONS)
+    emotions = ", ".join(f'"{emo}"' for emo in ALLOWED_EMOTIONS)
+    actions = ", ".join(f'"{act}"' for act in SUGGESTED_ACTIONS)
+
+    return f"""You are StoryToon's script-to-scene analyzer.
+Your job is to break a short story into structured 2D cartoon scenes and return ONLY valid JSON.
+
+STRICT OUTPUT RULES:
+1. Return ONLY a single valid JSON object. Do NOT include markdown code fences, explanations, or extra text.
+2. You MUST ONLY use character IDs and background IDs from the fixed asset catalog below. Never invent new IDs.
+3. For every character in a scene, "name" MUST exactly match the catalog name for that "character_id".
+4. For every line in "dialogue", "speaker_id" MUST be a valid catalog character_id, "speaker_name" MUST match its catalog name, and that character MUST also be listed in that scene's "characters" array.
+5. Do not list the same "character_id" twice in the same scene's "characters" array.
+6. "scene_number" must start at 1 and increment by 1 for each scene.
+7. "position" must be one of: {positions}.
+8. "emotion" must be one of: {emotions}.
+9. "action" should be a short lowercase verb/phrase (examples: {actions}).
+
+{catalog_text}
+
+REQUIRED JSON FORMAT:
+{{
+  "title": "Short Story Title",
+  "scenes": [
+    {{
+      "scene_number": 1,
+      "background_id": "sunny_park",
+      "characters": [
+        {{
+          "character_id": "leo",
+          "name": "Leo",
+          "position": "left",
+          "emotion": "curious",
+          "action": "pointing"
+        }}
+      ],
+      "dialogue": [
+        {{
+          "speaker_id": "leo",
+          "speaker_name": "Leo",
+          "line": "Dialogue spoken by the character."
+        }}
+      ]
+    }}
+  ]
+}}"""
+
+
+def build_user_prompt(story_text: str) -> str:
+    """Build the user prompt containing the story text to analyze."""
+    return (
+        "Analyze the following short story and divide it into sequential cartoon scenes "
+        "using ONLY the allowed characters and backgrounds from the catalog.\n\n"
+        f"STORY:\n{story_text.strip()}"
+    )
+</file>
+
+<file path="storytoon/schema.py">
+"""JSON Schema definition and catalog validation for StoryToon scene scripts."""
+
+from typing import Any
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+from storytoon.catalog import (
+    ALLOWED_EMOTIONS,
+    ALLOWED_POSITIONS,
+    BACKGROUNDS,
+    CHARACTERS,
+)
+from storytoon.exceptions import SchemaValidationError
+
+SCENE_SCRIPT_SCHEMA: dict[str, Any] = {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "StoryToonSceneScript",
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["title", "scenes"],
+    "properties": {
+        "title": {
+            "type": "string",
+            "minLength": 1,
+        },
+        "scenes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": [
+                    "scene_number",
+                    "background_id",
+                    "characters",
+                    "dialogue",
+                ],
+                "properties": {
+                    "scene_number": {
+                        "type": "integer",
+                        "minimum": 1,
+                    },
+                    "background_id": {
+                        "type": "string",
+                        "enum": list(BACKGROUNDS.keys()),
+                    },
+                    "characters": {
+                        "type": "array",
+                        "minItems": 1,
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": False,
+                            "required": [
+                                "character_id",
+                                "name",
+                                "position",
+                                "emotion",
+                                "action",
+                            ],
+                            "properties": {
+                                "character_id": {
+                                    "type": "string",
+                                    "enum": list(CHARACTERS.keys()),
+                                },
+                                "name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                },
+                                "position": {
+                                    "type": "string",
+                                    "enum": list(ALLOWED_POSITIONS),
+                                },
+                                "emotion": {
+                                    "type": "string",
+                                    "enum": list(ALLOWED_EMOTIONS),
+                                },
+                                "action": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                },
+                            },
+                        },
+                    },
+                    "dialogue": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": False,
+                            "required": ["speaker_id", "speaker_name", "line"],
+                            "properties": {
+                                "speaker_id": {
+                                    "type": "string",
+                                    "enum": list(CHARACTERS.keys()),
+                                },
+                                "speaker_name": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                },
+                                "line": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+        },
+    },
+}
+
+_VALIDATOR = Draft202012Validator(SCENE_SCRIPT_SCHEMA, format_checker=FormatChecker())
+
+
+def _format_jsonschema_path(path_parts: list[Any]) -> str:
+    """Format a jsonschema error path into a readable dot/bracket notation."""
+    if not path_parts:
+        return "<root>"
+    formatted = ""
+    for part in path_parts:
+        if isinstance(part, int):
+            formatted += f"[{part}]"
+        elif not formatted:
+            formatted = str(part)
+        else:
+            formatted += f".{part}"
+    return formatted
+
+
+def _validate_catalog_consistency(data: dict[str, Any]) -> list[str]:
+    """Validate semantic consistency rules beyond structural JSON Schema checks."""
+    errors: list[str] = []
+    scenes = data.get("scenes", [])
+
+    for index, scene in enumerate(scenes):
+        expected_number = index + 1
+        actual_number = scene.get("scene_number")
+        if actual_number != expected_number:
+            errors.append(
+                f"scenes[{index}].scene_number: expected {expected_number}, got {actual_number}"
+            )
+
+        scene_character_ids: set[str] = set()
+        for char_index, char_entry in enumerate(scene.get("characters", [])):
+            char_id = char_entry["character_id"]
+            char_name = char_entry["name"]
+            if char_id in scene_character_ids:
+                errors.append(
+                    f"scenes[{index}].characters[{char_index}]: duplicate character_id '{char_id}' in the same scene"
+                )
+            scene_character_ids.add(char_id)
+
+            expected_name = CHARACTERS[char_id].name
+            if char_name != expected_name:
+                errors.append(
+                    f"scenes[{index}].characters[{char_index}].name: expected '{expected_name}' for '{char_id}', got '{char_name}'"
+                )
+
+        for dlg_index, dlg_entry in enumerate(scene.get("dialogue", [])):
+            speaker_id = dlg_entry["speaker_id"]
+            speaker_name = dlg_entry["speaker_name"]
+            expected_speaker_name = CHARACTERS[speaker_id].name
+
+            if speaker_name != expected_speaker_name:
+                errors.append(
+                    f"scenes[{index}].dialogue[{dlg_index}].speaker_name: expected '{expected_speaker_name}' for '{speaker_id}', got '{speaker_name}'"
+                )
+            if speaker_id not in scene_character_ids:
+                errors.append(
+                    f"scenes[{index}].dialogue[{dlg_index}].speaker_id: speaker '{speaker_id}' must also appear in the scene's characters list"
+                )
+
+    return errors
+
+
+def validate_scene_script(data: Any) -> dict[str, Any]:
+    """Validate parsed JSON data against StoryToon's schema and asset catalog.
+
+    Args:
+        data: Parsed Python object produced from JSON.
+
+    Returns:
+        The validated scene script dictionary.
+
+    Raises:
+        SchemaValidationError: If any structural or catalog rule is violated.
+    """
+    schema_errors = sorted(_VALIDATOR.iter_errors(data), key=lambda err: list(err.path))
+    if schema_errors:
+        messages = [
+            f"{_format_jsonschema_path(list(err.path))}: {err.message}"
+            for err in schema_errors
+        ]
+        raise SchemaValidationError(
+            "JSON schema validation failed:\n- " + "\n- ".join(messages)
+        )
+
+    semantic_errors = _validate_catalog_consistency(data)
+    if semantic_errors:
+        raise SchemaValidationError(
+            "Asset catalog validation failed:\n- " + "\n- ".join(semantic_errors)
+        )
+
+    return data
+
+
+_GEMINI_UNSUPPORTED_SCHEMA_KEYS = {"$schema", "minLength"}
+
+
+def _strip_unsupported_gemini_keys(node: Any) -> Any:
+    """Recursively remove JSON Schema keys unsupported by Gemini response_json_schema."""
+    if isinstance(node, dict):
+        return {
+            key: _strip_unsupported_gemini_keys(value)
+            for key, value in node.items()
+            if key not in _GEMINI_UNSUPPORTED_SCHEMA_KEYS
+        }
+    if isinstance(node, list):
+        return [_strip_unsupported_gemini_keys(item) for item in node]
+    return node
+
+
+def get_gemini_response_schema() -> dict[str, Any]:
+    """Return a Gemini-compatible JSON Schema derived from SCENE_SCRIPT_SCHEMA."""
+    return _strip_unsupported_gemini_keys(SCENE_SCRIPT_SCHEMA)
+</file>
+
+<file path="tests/__init__.py">
+"""Test package for StoryToon Phase 1."""
+</file>
+
+<file path="tests/test_phase1.py">
+"""Command-line tests for StoryToon Phase 1 (Script-to-JSON scene generation)."""
+
+from copy import deepcopy
+from io import StringIO
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+import main as cli_main
+from storytoon.config import DEFAULT_GEMINI_MODEL, Settings, load_settings
+from storytoon.exceptions import (
+    ConfigurationError,
+    GeminiAPIError,
+    InputValidationError,
+    InvalidModelOutputError,
+    SchemaValidationError,
+)
+from storytoon.gemini_client import GeminiScriptClient, extract_json_payload
+from storytoon.generator import generate_scenes_from_story
+from storytoon.schema import get_gemini_response_schema, validate_scene_script
+import test_gemini_connection
+
+SAMPLE_STORY_PATH = PROJECT_ROOT / "examples" / "sample_story.txt"
+EXPECTED_OUTPUT_PATH = PROJECT_ROOT / "examples" / "expected_output.json"
+
+
+class _FakeAnalyzer:
+    """Stub analyzer that returns a canned dictionary without calling Gemini."""
+
+    def __init__(self, payload: dict) -> None:
+        self.payload = payload
+        self.captured_system_prompt = ""
+        self.captured_user_prompt = ""
+
+    def analyze_story(self, system_prompt: str, user_prompt: str) -> dict:
+        self.captured_system_prompt = system_prompt
+        self.captured_user_prompt = user_prompt
+        return deepcopy(self.payload)
+
+
+class _FakeGeminiModels:
+    """Fake google-genai client.models namespace for unit tests."""
+
+    def __init__(self, response_text: str | None = None, error: Exception | None = None) -> None:
+        self.response_text = response_text
+        self.error = error
+        self.last_call: dict = {}
+
+    def generate_content(self, **kwargs) -> object:
+        self.last_call = kwargs
+        if self.error is not None:
+            raise self.error
+        return type("FakeResponse", (), {"text": self.response_text})()
+
+
+class _FakeGeminiSDKClient:
+    """Fake google.genai.Client wrapper."""
+
+    def __init__(self, response_text: str | None = None, error: Exception | None = None) -> None:
+        self.models = _FakeGeminiModels(response_text=response_text, error=error)
+
+
+class TestStoryToonPhase1(unittest.TestCase):
+    """Verify schema validation, catalog enforcement, Gemini integration, and CLI."""
+
+    def setUp(self) -> None:
+        self.valid_payload = json.loads(EXPECTED_OUTPUT_PATH.read_text(encoding="utf-8"))
+
+    def test_expected_example_output_is_valid(self) -> None:
+        validated = validate_scene_script(self.valid_payload)
+        self.assertEqual(validated["title"], "The Lost Compass Mystery")
+        self.assertEqual(len(validated["scenes"]), 3)
+
+    def test_gemini_response_schema_strips_unsupported_keywords(self) -> None:
+        gemini_schema = get_gemini_response_schema()
+        self.assertNotIn("$schema", gemini_schema)
+        self.assertNotIn("minLength", gemini_schema["properties"]["title"])
+        self.assertIn("enum", gemini_schema["properties"]["scenes"]["items"]["properties"]["background_id"])
+
+    def test_rejects_unknown_background_id(self) -> None:
+        bad = deepcopy(self.valid_payload)
+        bad["scenes"][0]["background_id"] = "outer_space"
+        with self.assertRaises(SchemaValidationError):
+            validate_scene_script(bad)
+
+    def test_rejects_unknown_character_id(self) -> None:
+        bad = deepcopy(self.valid_payload)
+        bad["scenes"][0]["characters"][0]["character_id"] = "captain_zog"
+        with self.assertRaises(SchemaValidationError):
+            validate_scene_script(bad)
+
+    def test_rejects_mismatched_character_name(self) -> None:
+        bad = deepcopy(self.valid_payload)
+        bad["scenes"][0]["characters"][0]["name"] = "Wrong Name"
+        with self.assertRaises(SchemaValidationError):
+            validate_scene_script(bad)
+
+    def test_rejects_speaker_not_in_scene_characters(self) -> None:
+        bad = deepcopy(self.valid_payload)
+        bad["scenes"][0]["dialogue"].append(
+            {
+                "speaker_id": "professor_oakley",
+                "speaker_name": "Professor Oakley",
+                "line": "I am not in this scene yet!",
+            }
+        )
+        with self.assertRaises(SchemaValidationError):
+            validate_scene_script(bad)
+
+    def test_rejects_non_sequential_scene_numbers(self) -> None:
+        bad = deepcopy(self.valid_payload)
+        bad["scenes"][1]["scene_number"] = 5
+        with self.assertRaises(SchemaValidationError):
+            validate_scene_script(bad)
+
+    def test_extract_json_payload_handles_code_fences_and_errors(self) -> None:
+        fenced = '```json\n{"title": "Test", "scenes": []}\n```'
+        parsed = extract_json_payload(fenced)
+        self.assertEqual(parsed["title"], "Test")
+
+        with self.assertRaises(InvalidModelOutputError):
+            extract_json_payload("This is not JSON at all.")
+
+    def test_gemini_script_client_structured_output_and_secret_redaction(self) -> None:
+        settings = Settings(gemini_api_key="AIzaFakeSecretKey12345", gemini_model="gemini-3.8-flash")
+        fake_sdk_client = _FakeGeminiSDKClient(response_text=json.dumps(self.valid_payload))
+        client = GeminiScriptClient(settings=settings, client=fake_sdk_client)
+
+        parsed = client.analyze_story(system_prompt="SYS", user_prompt="USER")
+        self.assertEqual(parsed["title"], "The Lost Compass Mystery")
+        self.assertEqual(fake_sdk_client.models.last_call["model"], "gemini-3.8-flash")
+        self.assertEqual(fake_sdk_client.models.last_call["contents"], "USER")
+
+        failing_sdk = _FakeGeminiSDKClient(
+            error=RuntimeError("Upstream failure for key AIzaFakeSecretKey12345")
+        )
+        failing_client = GeminiScriptClient(settings=settings, client=failing_sdk)
+        with self.assertRaises(GeminiAPIError) as ctx:
+            failing_client.analyze_story(system_prompt="SYS", user_prompt="USER")
+        self.assertNotIn("AIzaFakeSecretKey12345", str(ctx.exception))
+        self.assertIn("[REDACTED]", str(ctx.exception))
+
+    def test_generate_scenes_from_story_with_fake_analyzer(self) -> None:
+        story_text = SAMPLE_STORY_PATH.read_text(encoding="utf-8")
+        fake_analyzer = _FakeAnalyzer(self.valid_payload)
+
+        result = generate_scenes_from_story(story_text, analyzer=fake_analyzer)
+
+        self.assertEqual(result["title"], "The Lost Compass Mystery")
+        self.assertIn("ALLOWED CHARACTERS", fake_analyzer.captured_system_prompt)
+        self.assertIn("sunny_park", fake_analyzer.captured_system_prompt)
+        self.assertIn("Sunny Park", fake_analyzer.captured_user_prompt)
+
+    def test_rejects_empty_or_short_story(self) -> None:
+        with self.assertRaises(InputValidationError):
+            generate_scenes_from_story("   too short   ", analyzer=_FakeAnalyzer(self.valid_payload))
+
+    def test_missing_api_key_and_model_override_in_env(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            env_path = Path(tmp_dir) / ".env"
+            env_path.write_text("GEMINI_API_KEY=your_gemini_api_key_here\n", encoding="utf-8")
+            with patch.dict(os.environ, {}, clear=True):
+                with self.assertRaises(ConfigurationError):
+                    load_settings(env_file=str(env_path))
+
+            env_path.write_text(
+                "GEMINI_API_KEY=test-key-value\nGEMINI_MODEL=gemini-3.5-flash-lite\n",
+                encoding="utf-8",
+            )
+            with patch.dict(os.environ, {}, clear=True):
+                loaded = load_settings(env_file=str(env_path))
+                self.assertEqual(loaded.gemini_model, "gemini-3.5-flash-lite")
+
+            env_path.write_text("GEMINI_API_KEY=test-key-value\n", encoding="utf-8")
+            with patch.dict(os.environ, {}, clear=True):
+                loaded_default = load_settings(env_file=str(env_path))
+                self.assertEqual(loaded_default.gemini_model, DEFAULT_GEMINI_MODEL)
+
+    def test_standalone_connection_check_with_fake_client(self) -> None:
+        settings = Settings(gemini_api_key="AIzaFakeSecretKey12345", gemini_model="gemini-3.8-flash")
+        fake_sdk = _FakeGeminiSDKClient(response_text='{"status": "ok"}')
+        result = test_gemini_connection.check_gemini_connection(settings=settings, client=fake_sdk)
+        self.assertEqual(result["model"], "gemini-3.8-flash")
+        self.assertEqual(result["response"], {"status": "ok"})
+
+    def test_cli_validate_json_and_show_catalog(self) -> None:
+        stdout_buffer = StringIO()
+        with patch("sys.stdout", stdout_buffer):
+            exit_code = cli_main.main(["--validate-json", str(EXPECTED_OUTPUT_PATH)])
+        self.assertEqual(exit_code, 0)
+        self.assertIn("VALID:", stdout_buffer.getvalue())
+
+        catalog_buffer = StringIO()
+        with patch("sys.stdout", catalog_buffer):
+            catalog_code = cli_main.main(["--show-catalog"])
+        self.assertEqual(catalog_code, 0)
+        catalog_data = json.loads(catalog_buffer.getvalue())
+        self.assertIn("leo", [c["id"] for c in catalog_data["characters"]])
+        self.assertIn("sunny_park", [b["id"] for b in catalog_data["backgrounds"]])
+
+    def test_cli_file_execution_with_mocked_generator(self) -> None:
+        stdout_buffer = StringIO()
+        with patch("main.generate_scenes_from_story", return_value=self.valid_payload):
+            with patch("sys.stdout", stdout_buffer):
+                exit_code = cli_main.main(["--file", str(SAMPLE_STORY_PATH)])
+        self.assertEqual(exit_code, 0)
+        cli_output = json.loads(stdout_buffer.getvalue())
+        self.assertEqual(len(cli_output["scenes"]), 3)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+</file>
+
+<file path=".env.example">
+# Copy this file to .env and fill in your real Google Gemini API key from Google AI Studio.
+# Never commit .env to version control.
+GEMINI_API_KEY=your_gemini_api_key_here
+
+# Optional: override the Gemini model used for scene generation (free-tier compatible)
+GEMINI_MODEL=gemini-3.8-flash
+</file>
+
+<file path=".gitignore">
+# Environment secrets
+.env
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Generated outputs
+output/
+*.tmp
+</file>
+
+<file path="main.py">
+"""Command-line interface for StoryToon Phase 1 (Script-to-JSON)."""
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+from storytoon.catalog import BACKGROUNDS, CHARACTERS
+from storytoon.exceptions import InputValidationError, StoryToonError
+from storytoon.generator import generate_scenes_from_story
+from storytoon.schema import validate_scene_script
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="storytoon",
+        description="StoryToon Phase 1: Convert a short story into validated cartoon scene JSON.",
+    )
+    input_group = parser.add_mutually_exclusive_group()
+    input_group.add_argument(
+        "-f",
+        "--file",
+        type=Path,
+        help="Path to a UTF-8 text file containing the short story.",
+    )
+    input_group.add_argument(
+        "-s",
+        "--story",
+        type=str,
+        help="Short story text passed directly on the command line.",
+    )
+    input_group.add_argument(
+        "--validate-json",
+        type=Path,
+        help="Validate an existing JSON file against the schema and asset catalog.",
+    )
+    input_group.add_argument(
+        "--show-catalog",
+        action="store_true",
+        help="Print the fixed catalog of allowed characters and backgrounds.",
+    )
+    parser.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        help="Optional file path to save the generated JSON output.",
+    )
+    return parser
+
+
+def _print_catalog() -> None:
+    payload = {
+        "characters": [
+            {"id": char.id, "name": char.name, "description": char.description}
+            for char in CHARACTERS.values()
+        ],
+        "backgrounds": [
+            {"id": bg.id, "name": bg.name, "description": bg.description}
+            for bg in BACKGROUNDS.values()
+        ],
+    }
+    print(json.dumps(payload, indent=2))
+
+
+def _read_story_file(path: Path) -> str:
+    if not path.is_file():
+        raise InputValidationError(f"Story file not found: {path}")
+    return path.read_text(encoding="utf-8")
+
+
+def _validate_existing_json(path: Path) -> None:
+    if not path.is_file():
+        raise InputValidationError(f"JSON file not found: {path}")
+    try:
+        parsed = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise InputValidationError(
+            f"File '{path}' is not valid JSON: {exc.msg} (line {exc.lineno}, column {exc.colno})."
+        ) from exc
+
+    validated = validate_scene_script(parsed)
+    print(f"VALID: '{path}' passed schema and catalog validation ({len(validated['scenes'])} scenes).")
+
+
+def main(argv: list[str] | None = None) -> int:
+    """Run the StoryToon CLI and return a process exit code."""
+    parser = _build_parser()
+    args = parser.parse_args(argv)
+
+    try:
+        if args.show_catalog:
+            _print_catalog()
+            return 0
+
+        if args.validate_json is not None:
+            _validate_existing_json(args.validate_json)
+            return 0
+
+        if args.file is not None:
+            story_text = _read_story_file(args.file)
+        elif args.story is not None:
+            story_text = args.story
+        else:
+            parser.print_help()
+            return 2
+
+        result = generate_scenes_from_story(story_text)
+        formatted_json = json.dumps(result, indent=2, ensure_ascii=False)
+
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(formatted_json + "\n", encoding="utf-8")
+
+        print(formatted_json)
+        return 0
+    except StoryToonError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+</file>
+
+<file path="README.md">
+# StoryToon — Phase 1: Script-to-JSON Scene Generator
+
+StoryToon is an AI-powered script-to-cartoon generator. **Phase 1** implements the backend prototype that accepts a short story as plain text, sends it to the **Google Gemini API** (free tier via the official `google-genai` SDK with structured JSON output), and returns strictly validated scene JSON constrained to a fixed asset catalog.
+
+## Phase 1 Scope
+
+**Included in Phase 1:**
+- Modular Python backend (`storytoon/` package)
+- Fixed asset catalog of characters and backgrounds (`storytoon/catalog.py`)
+- Google Gemini API integration with `.env` credential management (`storytoon/gemini_client.py`, `storytoon/config.py`)
+- JSON Schema + asset catalog validation and clear error handling (`storytoon/schema.py`, `storytoon/exceptions.py`)
+- Standalone Gemini API connection test (`test_gemini_connection.py`)
+- Command-line interface (`main.py`), sample story & expected output (`examples/`), and automated unit tests (`tests/test_phase1.py`)
+
+**Not included yet (planned for later phases):**
+- Frontend UI
+- Text-to-speech (TTS)
+- Video rendering or animation
+- User authentication or database
+
+---
+
+## Project Structure
+
+```text
+2d-cartoon-website/
+├── .env.example                 # Template for GEMINI_API_KEY and GEMINI_MODEL
+├── .gitignore                   # Ignores .env, .venv, caches, and output/
+├── README.md
+├── requirements.txt
+├── main.py                      # CLI entry point
+├── test_gemini_connection.py    # Standalone Gemini API connectivity check
+├── storytoon/
+│   ├── __init__.py
+│   ├── catalog.py               # Fixed characters & backgrounds catalog
+│   ├── config.py                # Loads .env credentials & model safely
+│   ├── exceptions.py            # Clear custom error classes
+│   ├── gemini_client.py         # Google GenAI SDK wrapper & JSON extraction
+│   ├── generator.py             # Core story -> validated scene JSON pipeline
+│   ├── prompt_builder.py        # System & user prompts enforcing catalog IDs
+│   └── schema.py                # JSON Schema + Gemini schema + catalog validation
+├── examples/
+│   ├── sample_story.txt         # Sample short story
+│   └── expected_output.json     # Example validated JSON output
+└── tests/
+    ├── __init__.py
+    └── test_phase1.py           # Offline unit and CLI verification tests
+```
+
+---
+
+## Windows PowerShell Setup
+
+1. **Open PowerShell in the project root:**
+   ```powershell
+   cd "C:\Users\SAI TEJA\OneDrive\Documents\Desktop\2d-cartoon-website"
+   ```
+
+2. **Create and activate a virtual environment:**
+   ```powershell
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+   > If PowerShell blocks script activation, run:
+   > `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
+
+3. **Install dependencies:**
+   ```powershell
+   pip install -r requirements.txt
+   ```
+
+4. **Configure your `.env` file:**
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+   Open `.env` and set your Google AI Studio key and free-tier model:
+   ```env
+   GEMINI_API_KEY=your_actual_gemini_api_key
+   GEMINI_MODEL=gemini-3.8-flash
+   ```
+   Never commit `.env` to Git or print your key in terminal output.
+
+---
+
+## Testing & Running Phase 1 (PowerShell)
+
+### 1. Run the offline unit test suite (no API calls)
+```powershell
+python -m unittest discover -s tests -v
+```
+
+### 2. Run the standalone Gemini API connection test
+```powershell
+python test_gemini_connection.py
+```
+
+### 3. View the fixed asset catalog
+```powershell
+python main.py --show-catalog
+```
+
+### 4. Generate scenes from the sample story (live Gemini API)
+```powershell
+python main.py --file examples\sample_story.txt
+```
+
+To also save the generated JSON to a file:
+```powershell
+python main.py --file examples\sample_story.txt --output output\scenes.json
+```
+
+### 5. Pass a story directly on the command line
+```powershell
+python main.py --story "Leo and Maya met Pip in Sunny Park. Leo smiled and asked, 'Ready for an adventure?'"
+```
+
+### 6. Validate an existing JSON output file
+```powershell
+python main.py --validate-json examples\expected_output.json
+```
+
+### What Successful Output Looks Like
+
+- **Unit tests:** `Ran 15 tests ... OK`.
+- **Connection test (`test_gemini_connection.py`):**
+  ```text
+  SUCCESS: Connected to Google Gemini model 'gemini-3.8-flash'. Structured JSON response: {"status": "ok"}
+  ```
+- **JSON validation (`--validate-json`):**
+  ```text
+  VALID: 'examples\expected_output.json' passed schema and catalog validation (3 scenes).
+  ```
+- **Live generation (`--file examples\sample_story.txt`):** Prints valid JSON containing `"title"` and `"scenes"`, where every scene has `scene_number`, `background_id`, `characters` (`character_id`, `name`, `position`, `emotion`, `action`), and `dialogue` (`speaker_id`, `speaker_name`, `line`) using only IDs from `storytoon/catalog.py`.
+</file>
+
+<file path="requirements.txt">
+google-genai>=1.0.0
+python-dotenv>=1.0.0
+jsonschema>=4.20.0
+</file>
+
+<file path="test_gemini_connection.py">
+"""Standalone Google Gemini API connection test for StoryToon Phase 1.
+
+Loads GEMINI_API_KEY and GEMINI_MODEL from `.env` and verifies free-tier
+structured JSON connectivity without ever printing the API key.
+"""
+
+import json
+import sys
+from typing import Any
+
+from storytoon.config import Settings, load_settings
+from storytoon.exceptions import ConfigurationError, GeminiAPIError, StoryToonError
+from storytoon.gemini_client import extract_json_payload
+
+
+def _redact_secret(text: str, secret: str) -> str:
+    """Redact the API key from any diagnostic or error text."""
+    if secret and secret in text:
+        return text.replace(secret, "[REDACTED]")
+    return text
+
+
+def check_gemini_connection(
+    settings: Settings | None = None,
+    client: Any | None = None,
+) -> dict[str, Any]:
+    """Send a minimal structured-JSON ping to the configured Gemini model."""
+    resolved_settings = settings or load_settings()
+
+    if client is None:
+        try:
+            from google import genai
+            from google.genai import types
+        except ImportError as exc:
+            raise ConfigurationError(
+                "The 'google-genai' package is not installed. Run "
+                "'pip install -r requirements.txt' first."
+            ) from exc
+        resolved_client = genai.Client(api_key=resolved_settings.gemini_api_key)
+        config: Any = types.GenerateContentConfig(
+            temperature=0.0,
+            max_output_tokens=64,
+            response_mime_type="application/json",
+            response_json_schema={
+                "type": "object",
+                "properties": {"status": {"type": "string"}},
+                "required": ["status"],
+                "additionalProperties": False,
+            },
+        )
+    else:
+        resolved_client = client
+        config = {
+            "temperature": 0.0,
+            "max_output_tokens": 64,
+            "response_mime_type": "application/json",
+        }
+
+    try:
+        response = resolved_client.models.generate_content(
+            model=resolved_settings.gemini_model,
+            contents='Return a JSON object with {"status": "ok"}.',
+            config=config,
+        )
+    except Exception as exc:
+        safe_msg = _redact_secret(str(exc), resolved_settings.gemini_api_key)
+        raise GeminiAPIError(
+            f"Gemini connection test failed for model '{resolved_settings.gemini_model}': {safe_msg}"
+        ) from exc
+
+    raw_text = getattr(response, "text", "") or ""
+    payload = extract_json_payload(raw_text)
+    return {
+        "model": resolved_settings.gemini_model,
+        "response": payload,
+    }
+
+
+def main() -> int:
+    """Run the standalone Gemini API connection check."""
+    try:
+        result = check_gemini_connection()
+    except StoryToonError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    print(
+        f"SUCCESS: Connected to Google Gemini model '{result['model']}'. "
+        f"Structured JSON response: {json.dumps(result['response'])}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+</file>
+
+</files>

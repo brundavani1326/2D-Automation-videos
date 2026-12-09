@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="160" viewBox="0 0 320 160">
+<defs><linearGradient id="bark_grad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#A16A3F" /><stop offset="55%" stop-color="#7C4E2B" /><stop offset="100%" stop-color="#58341B" /></linearGradient></defs>
+<g id="prop_root">
+<ellipse cx="160" cy="128" rx="116" ry="12" fill="#3B2E22" opacity="0.18" /><path d="M 28 102 Q 95 84 166 90 Q 228 94 288 76 Q 294 82 288 92 Q 234 112 168 108 Q 96 104 34 118 Q 22 112 28 102 Z" fill="url(#bark_grad)" stroke="#3B2E22" stroke-width="2.6" /><path d="M 184 91 Q 204 62 232 50 Q 237 56 232 63 Q 209 73 196 93 Z" fill="url(#bark_grad)" stroke="#3B2E22" stroke-width="2.2" /><path d="M 102 90 Q 86 68 68 62 Q 66 69 72 74 Q 87 80 96 93 Z" fill="url(#bark_grad)" stroke="#3B2E22" stroke-width="2.2" /><path d="M 56 104 Q 102 95 144 98 M 162 101 Q 214 102 260 88" fill="none" stroke="#4A2B15" stroke-width="2" stroke-linecap="round" opacity="0.7" /><ellipse cx="148" cy="98" rx="8" ry="4.5" fill="#58341B" stroke="#3B2E22" stroke-width="1.4" /><path d="M 232 50 Q 254 34 268 46 Q 252 60 232 50 Z" fill="#4A8F4D" stroke="#3B2E22" stroke-width="1.8" /><path d="M 224 54 Q 232 32 248 28 Q 246 48 224 54 Z" fill="#5EAD61" stroke="#3B2E22" stroke-width="1.8" /><path d="M 68 62 Q 44 48 38 62 Q 56 72 68 62 Z" fill="#4A8F4D" stroke="#3B2E22" stroke-width="1.8" />
+</g>
+</svg>

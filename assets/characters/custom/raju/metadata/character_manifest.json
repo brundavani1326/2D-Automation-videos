@@ -1,0 +1,519 @@
+{
+  "character_id": "raju",
+  "character_name": "Raju",
+  "asset_type": "custom_raster_png",
+  "production_registered": false,
+  "folder_structure": [
+    "assets/characters/custom/raju/original",
+    "assets/characters/custom/raju/processed",
+    "assets/characters/custom/raju/parts",
+    "assets/characters/custom/raju/rig",
+    "assets/characters/custom/raju/previews",
+    "assets/characters/custom/raju/expressions",
+    "assets/characters/custom/raju/actions",
+    "assets/characters/custom/raju/variants",
+    "assets/characters/custom/raju/metadata"
+  ],
+  "source_image": "assets/characters/custom/raju/original/raju.png.png",
+  "processed_image_paths": {
+    "transparent": "assets/characters/custom/raju/processed/raju_transparent.png",
+    "cropped": "assets/characters/custom/raju/processed/raju_cropped.png",
+    "background_removal_mode": "reused_existing_valid_outputs"
+  },
+  "original_dimensions": {
+    "width": 1280,
+    "height": 720
+  },
+  "cropped_dimensions": {
+    "width": 322,
+    "height": 656
+  },
+  "crop_bbox_in_original": [
+    475,
+    33,
+    797,
+    689
+  ],
+  "solid_core_dimensions": {
+    "width": 295,
+    "height": 642
+  },
+  "orientation_convention": {
+    "pose": "front_facing_a_pose",
+    "viewer_left_corresponds_to": "character_anatomical_right",
+    "viewer_right_corresponds_to": "character_anatomical_left",
+    "note": "Anatomical left/right are from Raju's perspective facing the viewer. Existing StoryToon SVG rigs (leo/maya/pip/professor_oakley) use viewer-relative group IDs (left_arm on viewer left, right_arm on viewer right), so conversion must map side names explicitly before production rigging."
+  },
+  "previews": {
+    "coordinate_grid": "assets/characters/custom/raju/previews/raju_coordinate_grid.png",
+    "transparency_preview": "assets/characters/custom/raju/previews/raju_transparency_preview.png",
+    "segmentation_annotated": "assets/characters/custom/raju/previews/raju_segmentation_annotated.png",
+    "analysis_json": "assets/characters/custom/raju/previews/character_analysis.json"
+  },
+  "available_body_parts": {
+    "head": {
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "bbox": [
+        115,
+        6,
+        206,
+        115
+      ],
+      "confidence": "high",
+      "status": "candidate_generated_clean_boundary",
+      "part_file": "assets/characters/custom/raju/parts/head.png",
+      "notes": "Cleanly bounded above neck crease; facial sub-features remain baked into head pixels."
+    },
+    "hair": {
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "bbox": [
+        119,
+        7,
+        203,
+        89
+      ],
+      "confidence": "medium",
+      "status": "manual_or_layer_segmentation_required",
+      "part_file": null,
+      "notes": "Overlaps forehead/temples on the head layer; not extracted separately to avoid leaving skin holes."
+    },
+    "right_eye": {
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "bbox": [
+        124,
+        60,
+        152,
+        82
+      ],
+      "confidence": "medium",
+      "status": "manual_or_layer_segmentation_required",
+      "part_file": null,
+      "notes": "Nested inside head face; requires dedicated eye/eyelid layer + skin inpainting for blink animation."
+    },
+    "left_eye": {
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "bbox": [
+        169,
+        60,
+        197,
+        82
+      ],
+      "confidence": "medium",
+      "status": "manual_or_layer_segmentation_required",
+      "part_file": null,
+      "notes": "Nested inside head face; requires dedicated eye/eyelid layer + skin inpainting for blink animation."
+    },
+    "mouth": {
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "bbox": [
+        148,
+        98,
+        173,
+        106
+      ],
+      "confidence": "medium",
+      "status": "manual_or_layer_segmentation_required",
+      "part_file": null,
+      "notes": "Nested inside lower face; requires mouth-shape sprites + skin patch for lip-sync."
+    },
+    "neck": {
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "bbox": [
+        130,
+        115,
+        191,
+        142
+      ],
+      "confidence": "medium",
+      "status": "manual_or_layer_segmentation_required",
+      "part_file": null,
+      "notes": "Short bridge between chin shadow and t-shirt collar; overlaps head/torso pivot zone."
+    },
+    "torso": {
+      "anatomical_side": "center",
+      "viewer_side": "center",
+      "bbox": [
+        104,
+        136,
+        217,
+        318
+      ],
+      "confidence": "medium_high",
+      "status": "candidate_generated_needs_seam_review",
+      "part_file": "assets/characters/custom/raju/parts/torso.png",
+      "notes": "Cleanly separated below armpits; diagonal shoulder/armpit cut across green shirt requires manual socket cap."
+    },
+    "right_arm": {
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "bbox": [
+        10,
+        138,
+        122,
+        380
+      ],
+      "confidence": "high",
+      "status": "candidate_generated_needs_seam_review",
+      "part_file": "assets/characters/custom/raju/parts/right_arm.png",
+      "notes": "A-pose separates arm from torso cleanly; top shoulder seam needs rounded pivot cap for rotation."
+    },
+    "left_arm": {
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "bbox": [
+        199,
+        139,
+        311,
+        380
+      ],
+      "confidence": "high",
+      "status": "candidate_generated_needs_seam_review",
+      "part_file": "assets/characters/custom/raju/parts/left_arm.png",
+      "notes": "A-pose separates arm from torso cleanly; top shoulder seam needs rounded pivot cap for rotation."
+    },
+    "right_hand": {
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "bbox": [
+        10,
+        319,
+        49,
+        380
+      ],
+      "confidence": "medium_high",
+      "status": "candidate_generated_needs_seam_review",
+      "part_file": "assets/characters/custom/raju/parts/right_hand.png",
+      "notes": "Split at measured wrist narrowing; smooth skin boundary across wrist requires minor blend check."
+    },
+    "left_hand": {
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "bbox": [
+        269,
+        315,
+        311,
+        380
+      ],
+      "confidence": "medium_high",
+      "status": "candidate_generated_needs_seam_review",
+      "part_file": "assets/characters/custom/raju/parts/left_hand.png",
+      "notes": "Split at measured wrist narrowing; smooth skin boundary across wrist requires minor blend check."
+    },
+    "right_leg": {
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "bbox": [
+        87,
+        314,
+        160,
+        590
+      ],
+      "confidence": "high",
+      "status": "candidate_generated_needs_seam_review",
+      "part_file": "assets/characters/custom/raju/parts/right_leg.png",
+      "notes": "Leg separated cleanly below crotch; top hip edge under shirt hem needs rounded hip pivot cap."
+    },
+    "left_leg": {
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "bbox": [
+        160,
+        314,
+        234,
+        590
+      ],
+      "confidence": "high",
+      "status": "candidate_generated_needs_seam_review",
+      "part_file": "assets/characters/custom/raju/parts/left_leg.png",
+      "notes": "Leg separated cleanly below crotch; top hip edge under shirt hem needs rounded hip pivot cap."
+    },
+    "right_shoe": {
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left",
+      "bbox": [
+        62,
+        590,
+        124,
+        651
+      ],
+      "confidence": "medium",
+      "status": "candidate_generated_needs_alpha_cleanup",
+      "part_file": "assets/characters/custom/raju/parts/right_shoe.png",
+      "notes": "Separated below ankle; white shoe body has partial alpha bleed-through from rembg that needs solid fill."
+    },
+    "left_shoe": {
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right",
+      "bbox": [
+        196,
+        590,
+        258,
+        651
+      ],
+      "confidence": "medium",
+      "status": "candidate_generated_needs_alpha_cleanup",
+      "part_file": "assets/characters/custom/raju/parts/left_shoe.png",
+      "notes": "Separated below ankle; white shoe body has partial alpha bleed-through from rembg that needs solid fill."
+    }
+  },
+  "generated_part_files": {
+    "head": {
+      "file": "assets/characters/custom/raju/parts/head.png",
+      "crop_bbox_in_cropped_image": [
+        115,
+        6,
+        206,
+        115
+      ],
+      "dimensions": {
+        "width": 91,
+        "height": 109
+      },
+      "pixel_count": 8252
+    },
+    "torso": {
+      "file": "assets/characters/custom/raju/parts/torso.png",
+      "crop_bbox_in_cropped_image": [
+        104,
+        136,
+        217,
+        318
+      ],
+      "dimensions": {
+        "width": 113,
+        "height": 182
+      },
+      "pixel_count": 18023
+    },
+    "right_arm": {
+      "file": "assets/characters/custom/raju/parts/right_arm.png",
+      "crop_bbox_in_cropped_image": [
+        10,
+        138,
+        122,
+        380
+      ],
+      "dimensions": {
+        "width": 112,
+        "height": 242
+      },
+      "pixel_count": 7113
+    },
+    "left_arm": {
+      "file": "assets/characters/custom/raju/parts/left_arm.png",
+      "crop_bbox_in_cropped_image": [
+        199,
+        139,
+        311,
+        380
+      ],
+      "dimensions": {
+        "width": 112,
+        "height": 241
+      },
+      "pixel_count": 7022
+    },
+    "right_hand": {
+      "file": "assets/characters/custom/raju/parts/right_hand.png",
+      "crop_bbox_in_cropped_image": [
+        10,
+        319,
+        49,
+        380
+      ],
+      "dimensions": {
+        "width": 39,
+        "height": 61
+      },
+      "pixel_count": 1474
+    },
+    "left_hand": {
+      "file": "assets/characters/custom/raju/parts/left_hand.png",
+      "crop_bbox_in_cropped_image": [
+        269,
+        315,
+        311,
+        380
+      ],
+      "dimensions": {
+        "width": 42,
+        "height": 65
+      },
+      "pixel_count": 1581
+    },
+    "right_leg": {
+      "file": "assets/characters/custom/raju/parts/right_leg.png",
+      "crop_bbox_in_cropped_image": [
+        87,
+        314,
+        160,
+        590
+      ],
+      "dimensions": {
+        "width": 73,
+        "height": 276
+      },
+      "pixel_count": 13708
+    },
+    "left_leg": {
+      "file": "assets/characters/custom/raju/parts/left_leg.png",
+      "crop_bbox_in_cropped_image": [
+        160,
+        314,
+        234,
+        590
+      ],
+      "dimensions": {
+        "width": 74,
+        "height": 276
+      },
+      "pixel_count": 13893
+    },
+    "right_shoe": {
+      "file": "assets/characters/custom/raju/parts/right_shoe.png",
+      "crop_bbox_in_cropped_image": [
+        62,
+        590,
+        124,
+        651
+      ],
+      "dimensions": {
+        "width": 62,
+        "height": 61
+      },
+      "pixel_count": 2635
+    },
+    "left_shoe": {
+      "file": "assets/characters/custom/raju/parts/left_shoe.png",
+      "crop_bbox_in_cropped_image": [
+        196,
+        590,
+        258,
+        651
+      ],
+      "dimensions": {
+        "width": 62,
+        "height": 61
+      },
+      "pixel_count": 2487
+    }
+  },
+  "proposed_joint_coordinates": {
+    "neck": {
+      "x": 160,
+      "y": 125,
+      "anatomical_side": "center",
+      "viewer_side": "center"
+    },
+    "right_shoulder": {
+      "x": 109,
+      "y": 171,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_shoulder": {
+      "x": 211,
+      "y": 171,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "right_elbow": {
+      "x": 74,
+      "y": 245,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_elbow": {
+      "x": 244,
+      "y": 243,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "right_wrist": {
+      "x": 38,
+      "y": 319,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_wrist": {
+      "x": 280,
+      "y": 315,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "right_hip": {
+      "x": 130,
+      "y": 338,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_hip": {
+      "x": 190,
+      "y": 338,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "right_knee": {
+      "x": 119,
+      "y": 463,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_knee": {
+      "x": 200,
+      "y": 463,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    },
+    "right_ankle": {
+      "x": 107,
+      "y": 588,
+      "anatomical_side": "anatomical_right",
+      "viewer_side": "viewer_left"
+    },
+    "left_ankle": {
+      "x": 212,
+      "y": 588,
+      "anatomical_side": "anatomical_left",
+      "viewer_side": "viewer_right"
+    }
+  },
+  "segmentation_status": "preliminary_assessment_completed_manual_cleanup_required",
+  "rigging_readiness": "not_ready_pending_manual_review",
+  "existing_engine_compatibility": {
+    "character_rig.py": {
+      "compatible": false,
+      "reason": "Existing CharacterRig expects SVG files at assets/characters/<id>/base.svg with required <g id='...'> groups (head, eyes, mouth, torso, left_arm, right_arm, left_leg, right_leg) and viewer-relative left/right naming."
+    },
+    "expression_engine.py": {
+      "compatible": false,
+      "reason": "Existing expression_engine mutates SVG mouth, eyes, and eyebrows groups; Raju is a flat raster PNG whose facial features are currently baked into head.png."
+    },
+    "action_engine.py": {
+      "compatible": false,
+      "reason": "Existing action_engine rotates SVG <g> groups around hardcoded 400x600 SVG HUMAN_PIVOTS and assumes viewer-left=left_arm, viewer-right=right_arm."
+    },
+    "animation_engine.py": {
+      "compatible_with_adapter": true,
+      "reason": "animation_engine outputs frame-level transforms (translate, limb angles, eye_openness, mouth_openness); once Raju has a reviewed rig and raster/SVG renderer adapter, it can consume the same timeline states."
+    },
+    "asset_registry.py": {
+      "compatible": false,
+      "registered": false,
+      "reason": "Deliberately NOT registered in catalog.py or asset_registry.py until manual part cleanup, facial layer extraction, and rig review are complete."
+    }
+  },
+  "pending_work": [
+    "Clean up rembg white-shoe alpha bleed-through and faint outer shadow halo in processed PNGs.",
+    "Paint rounded shoulder and hip joint caps on torso, arms, and legs to prevent gaps during limb rotation.",
+    "Separate hair, eyes (with blink states), eyebrows, and mouth (with lip-sync viseme states) from head.png with clean skin fill underneath.",
+    "Align anatomical left/right part names with StoryToon's SVG rig convention or introduce a raster rig schema in rig/.",
+    "Review preliminary joint pivots visually before registering Raju in catalog.py / asset_registry.py."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "asset_id": "magical_sparkles",
+  "display_name": "Magical Sparkles",
+  "default_x": 960.0,
+  "default_y": 700.0,
+  "default_scale": 1.0,
+  "default_speed": 1.1,
+  "default_duration": 6.0,
+  "default_intensity": 0.9,
+  "width": 240,
+  "height": 240,
+  "recommended_depth": "foreground",
+  "description": "Golden storybook starlight sparkles rising around golden seeds and restored flowers.",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "asset_path": "assets/themes/panchatantra/env_assets/magical_sparkles.svg",
+  "configurable_params": [
+    "x",
+    "y",
+    "scale",
+    "speed",
+    "duration",
+    "intensity",
+    "visible"
+  ],
+  "approval_status": "pending_review"
+}

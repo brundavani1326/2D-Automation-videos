@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "theme_name": "Panchatantra \u2013 Enchanted Indian Forest",
+  "art_direction": {
+    "style": "Premium 2D children's cartoon illustration with Indian forest and traditional rural environments",
+    "line_art": "Clean rounded dark outlines with readable character silhouettes against sunlit foliage",
+    "silhouette_readability": "High foreground-to-background value separation; unobstructed limbs for SVG rigging",
+    "palette_balance": "Vibrant natural greens, warm earthy ochres, river teals, lotus pinks, and sandstone neutrals",
+    "composition": "Landscape 16:9 composition with generous foreground ground plane for character blocking",
+    "asset_formats": {
+      "backgrounds": { "format": "SVG", "width": 1920, "height": 1080, "transparency": false },
+      "characters": { "format": "SVG", "transparent_canvas": true, "default_reference_box": { "width": 400, "height": 600 } },
+      "props": { "format": "SVG", "transparent_canvas": true }
+    },
+    "prohibited_elements": [
+      "unwanted embedded text",
+      "logos or watermarks",
+      "heavy painterly texture noise inside characters",
+      "high-contrast clutter behind character eye line"
+    ]
+  },
+  "color_palette": {
+    "canopy_emerald": "#2E7D4F",
+    "sunlit_moss": "#76B041",
+    "banyan_bark": "#6B4423",
+    "warm_sandstone": "#E9C48A",
+    "terracotta_earth": "#C86D44",
+    "lotus_rose": "#E76F8B",
+    "sacred_river_teal": "#2A9D8F",
+    "golden_dawn": "#F4B942",
+    "sky_azure": "#87CEEB",
+    "outline_ink": "#2B2118",
+    "subtitle_bg": "rgba(20, 24, 31, 0.78)",
+    "subtitle_text": "#FFFDF7"
+  },
+  "outline_thickness": {
+    "character_primary_px": 3.0,
+    "character_facial_detail_px": 2.0,
+    "prop_primary_px": 2.5,
+    "background_foreground_accent_px": 2.0,
+    "background_distant_layers_px": 0.0
+  },
+  "character_scale": {
+    "reference_canvas_height_px": 1080,
+    "small_bird_or_rodent_height_px": 240,
+    "medium_fox_or_monkey_height_px": 460,
+    "tall_deer_or_lion_height_px": 580,
+    "large_elephant_height_px": 720,
+    "human_hero_height_px": 620
+  },
+  "background_lighting": {
+    "style": "Soft natural dappled sunlight through forest canopy",
+    "ambient_temperature": "warm_daylight_4800K_to_5600K",
+    "shadow_softness": "subtle ground ambient occlusion band; avoid harsh pitch-black shadows"
+  },
+  "camera_framing": {
+    "aspect_ratio": "16:9",
+    "resolution": { "width": 1920, "height": 1080 },
+    "safe_action_margin_pct": 6,
+    "safe_title_margin_pct": 8,
+    "foreground_clearance_y_range": [760, 1020]
+  },
+  "ground_position": {
+    "default_ground_y": 950,
+    "acceptable_ground_y_range": [900, 985],
+    "placement_zones_x": {
+      "far_left": 320,
+      "left": 560,
+      "center": 960,
+      "right": 1360,
+      "far_right": 1600
+    }
+  },
+  "subtitle_styling": {
+    "en_font_family": "Nunito, Segoe UI, Arial, sans-serif",
+    "te_font_family": "Noto Sans Telugu, Nirmala UI, sans-serif",
+    "font_size_px": 36,
+    "line_height": 1.45,
+    "bottom_offset_px": 38,
+    "max_width_pct": 82,
+    "text_color": "#FFFDF7",
+    "background_color": "rgba(20, 24, 31, 0.78)"
+  },
+  "default_scene_transitions": {
+    "intro_fade_seconds": 0.6,
+    "scene_crossfade_seconds": 0.45,
+    "closing_fade_seconds": 0.8
+  },
+  "audience_and_duration_standards": {
+    "target_audience": "children_aged_4_to_12",
+    "minimum_age": 4,
+    "maximum_age": 12,
+    "preferred_scene_count": { "min": 8, "max": 12 },
+    "target_duration_seconds": 225,
+    "preferred_duration_range_seconds": { "min": 180, "max": 270 },
+    "maximum_duration_seconds": 300,
+    "truncation_allowed": false,
+    "excessive_speedup_allowed": false,
+    "pre_and_post_duration_validation_required": true
+  },
+  "voice_standards": {
+    "languages": ["en", "te"],
+    "separate_narrator_and_character_voices": true,
+    "narrator_voice_id": "panchatantra_narrator_en_v1",
+    "narrator_voice_profiles": {
+      "en": {
+        "voice_profile_id": "panchatantra_narrator_en_v1",
+        "voice_id": "en-IN-NeerjaNeural",
+        "voice_personality": "warm_storyteller_motherly_calm",
+        "speaking_rate": "-4%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_duration": 0.65,
+        "supported_emotions": ["warm", "calm", "curious", "happy", "gentle_warning"],
+        "voice_approval_status": "configured_default"
+      },
+      "te": {
+        "voice_profile_id": "panchatantra_narrator_te_v1",
+        "voice_id": "te-IN-ShrutiNeural",
+        "voice_personality": "warm_telugu_grandmotherly_storyteller",
+        "speaking_rate": "-4%",
+        "pitch": "+2Hz",
+        "volume": "+0%",
+        "pause_duration": 0.65,
+        "supported_emotions": ["warm", "calm", "curious", "happy", "gentle_warning"],
+        "voice_approval_status": "configured_default"
+      }
+    },
+    "character_voice_profiles": {
+      "wise_gentle_giant_template": {
+        "voice_personality": "deep_warm_gentle",
+        "speaking_rate": "-6%",
+        "pitch": "-12Hz",
+        "volume": "+0%",
+        "pause_duration": 0.55,
+        "supported_emotions": ["calm", "sad", "kind", "happy", "determined"]
+      },
+      "clever_energetic_small_template": {
+        "voice_personality": "lively_curious_bright",
+        "speaking_rate": "+4%",
+        "pitch": "+10Hz",
+        "volume": "+0%",
+        "pause_duration": 0.4,
+        "supported_emotions": ["curious", "happy", "excited", "surprised", "calm"]
+      }
+    },
+    "speech_mix_clear_above_bgm": true,
+    "bgm_duck_db": -16,
+    "voice_preview_required_before_render": true
+  }
+}

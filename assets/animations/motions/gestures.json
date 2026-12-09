@@ -1,0 +1,44 @@
+{
+  "standing": {
+    "left_base": 0,
+    "right_base": 0,
+    "left_swing": 1.5,
+    "right_swing": 1.5,
+    "period": 3.0
+  },
+  "waving": {
+    "left_base": 0,
+    "right_base": -135,
+    "left_swing": 2,
+    "right_swing": 12,
+    "period": 0.8
+  },
+  "pointing": {
+    "left_base": 0,
+    "right_base": -80,
+    "left_swing": 2,
+    "right_swing": 3,
+    "period": 2.0
+  },
+  "talking": {
+    "left_base": 25,
+    "right_base": -35,
+    "left_swing": 12,
+    "right_swing": 15,
+    "period": 1.8
+  },
+  "thinking": {
+    "left_base": 0,
+    "right_base": -150,
+    "left_swing": 1,
+    "right_swing": 3,
+    "period": 3.0
+  },
+  "excited": {
+    "left_base": 135,
+    "right_base": -135,
+    "left_swing": 10,
+    "right_swing": 10,
+    "period": 0.9
+  }
+}

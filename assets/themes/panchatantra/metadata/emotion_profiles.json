@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.0",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "provisional_voice_policy": {
+    "default_variation": 1,
+    "voice_approval_status": "pending_review",
+    "note": "Variation 1 for Gajju, Chikki, and Narrator (EN & TE) is used strictly as a provisional default after initial listening review; individual voice profiles remain pending_review until explicit final approval."
+  },
+  "provisional_base_voices": {
+    "gajju_elephant": {
+      "en": {
+        "voice_profile_id": "gajju_en_v1",
+        "voice_id": "en-IN-PrabhatNeural",
+        "base_rate_pct": -6,
+        "base_pitch_hz": -6,
+        "base_volume_pct": 0,
+        "base_pause_seconds": 0.60,
+        "voice_approval_status": "pending_review"
+      },
+      "te": {
+        "voice_profile_id": "gajju_te_v1",
+        "voice_id": "te-IN-MohanNeural",
+        "base_rate_pct": -6,
+        "base_pitch_hz": -5,
+        "base_volume_pct": 0,
+        "base_pause_seconds": 0.60,
+        "voice_approval_status": "pending_review"
+      }
+    },
+    "chikki_squirrel": {
+      "en": {
+        "voice_profile_id": "chikki_en_v1",
+        "voice_id": "en-IN-NeerjaNeural",
+        "base_rate_pct": 5,
+        "base_pitch_hz": 6,
+        "base_volume_pct": 0,
+        "base_pause_seconds": 0.40,
+        "voice_approval_status": "pending_review"
+      },
+      "te": {
+        "voice_profile_id": "chikki_te_v1",
+        "voice_id": "te-IN-ShrutiNeural",
+        "base_rate_pct": 5,
+        "base_pitch_hz": 6,
+        "base_volume_pct": 0,
+        "base_pause_seconds": 0.40,
+        "voice_approval_status": "pending_review"
+      }
+    },
+    "narrator": {
+      "en": {
+        "voice_profile_id": "narrator_en_v1",
+        "voice_id": "en-IN-NeerjaNeural",
+        "base_rate_pct": -4,
+        "base_pitch_hz": 0,
+        "base_volume_pct": 0,
+        "base_pause_seconds": 0.65,
+        "voice_approval_status": "pending_review"
+      },
+      "te": {
+        "voice_profile_id": "narrator_te_v1",
+        "voice_id": "te-IN-ShrutiNeural",
+        "base_rate_pct": -5,
+        "base_pitch_hz": 0,
+        "base_volume_pct": 0,
+        "base_pause_seconds": 0.70,
+        "voice_approval_status": "pending_review"
+      }
+    }
+  },
+  "emotions": {
+    "neutral": {
+      "description": "Balanced calm baseline suitable for conversational clarity.",
+      "voice_adjustments": {
+        "speed_pct": 0,
+        "pitch_hz": 0,
+        "volume_pct": 0,
+        "pause_ms": 0,
+        "punctuation_style": "balanced"
+      },
+      "animation": {
+        "facial_expression": "neutral",
+        "speaking_motion_quadruped": "talking",
+        "speaking_motion_small_mammal": "talking",
+        "listening_motion": "idle",
+        "motion_amplitude_scale": 1.0,
+        "blink_rate_scale": 1.0
+      }
+    },
+    "happy": {
+      "description": "Warm, friendly and cheerful storybook tone.",
+      "voice_adjustments": {
+        "speed_pct": 4,
+        "pitch_hz": 5,
+        "volume_pct": 2,
+        "pause_ms": -40,
+        "punctuation_style": "cheerful"
+      },
+      "animation": {
+        "facial_expression": "happy",
+        "speaking_motion_quadruped": "talking",
+        "speaking_motion_small_mammal": "talking",
+        "listening_motion": "tail_movement",
+        "motion_amplitude_scale": 1.10,
+        "blink_rate_scale": 1.0
+      }
+    },
+    "excited": {
+      "description": "Energetic and joyful enthusiasm without shrill distortion.",
+      "voice_adjustments": {
+        "speed_pct": 10,
+        "pitch_hz": 10,
+        "volume_pct": 5,
+        "pause_ms": -80,
+        "punctuation_style": "energetic"
+      },
+      "animation": {
+        "facial_expression": "excited",
+        "speaking_motion_quadruped": "happy_reaction",
+        "speaking_motion_small_mammal": "happy_reaction",
+        "listening_motion": "happy_reaction",
+        "motion_amplitude_scale": 1.25,
+        "blink_rate_scale": 0.9
+      }
+    },
+    "sad": {
+      "description": "Gentle, emotional and soft tone expressing empathy and care.",
+      "voice_adjustments": {
+        "speed_pct": -12,
+        "pitch_hz": -8,
+        "volume_pct": -6,
+        "pause_ms": 220,
+        "punctuation_style": "gentle_slow"
+      },
+      "animation": {
+        "facial_expression": "sad",
+        "speaking_motion_quadruped": "head_nodding",
+        "speaking_motion_small_mammal": "talking",
+        "listening_motion": "idle",
+        "motion_amplitude_scale": 0.72,
+        "blink_rate_scale": 1.35
+      }
+    },
+    "angry": {
+      "description": "Firm and expressive resolve without frightening young children.",
+      "voice_adjustments": {
+        "speed_pct": 5,
+        "pitch_hz": -4,
+        "volume_pct": 4,
+        "pause_ms": 40,
+        "punctuation_style": "firm"
+      },
+      "animation": {
+        "facial_expression": "angry",
+        "speaking_motion_quadruped": "head_nodding",
+        "speaking_motion_small_mammal": "paw_gestures",
+        "listening_motion": "idle",
+        "motion_amplitude_scale": 1.15,
+        "blink_rate_scale": 0.8
+      }
+    },
+    "surprised": {
+      "description": "Bright, wide-eyed wonder and playful amazement.",
+      "voice_adjustments": {
+        "speed_pct": 7,
+        "pitch_hz": 10,
+        "volume_pct": 4,
+        "pause_ms": 60,
+        "punctuation_style": "surprised"
+      },
+      "animation": {
+        "facial_expression": "surprised",
+        "speaking_motion_quadruped": "ear_movement",
+        "speaking_motion_small_mammal": "jumping",
+        "listening_motion": "ear_movement",
+        "motion_amplitude_scale": 1.20,
+        "blink_rate_scale": 0.7
+      }
+    },
+    "scared": {
+      "description": "Cautious, hesitant concern suitable for children without panic.",
+      "voice_adjustments": {
+        "speed_pct": 6,
+        "pitch_hz": 6,
+        "volume_pct": -3,
+        "pause_ms": 90,
+        "punctuation_style": "hesitant"
+      },
+      "animation": {
+        "facial_expression": "scared",
+        "speaking_motion_quadruped": "ear_movement",
+        "speaking_motion_small_mammal": "tail_movement",
+        "listening_motion": "idle",
+        "motion_amplitude_scale": 0.85,
+        "blink_rate_scale": 1.3
+      }
+    },
+    "curious": {
+      "description": "Thoughtful, inquisitive, wondering tone inviting discovery.",
+      "voice_adjustments": {
+        "speed_pct": -3,
+        "pitch_hz": 3,
+        "volume_pct": 0,
+        "pause_ms": 110,
+        "punctuation_style": "curious"
+      },
+      "animation": {
+        "facial_expression": "curious",
+        "speaking_motion_quadruped": "trunk_movement",
+        "speaking_motion_small_mammal": "thinking",
+        "listening_motion": "head_nodding",
+        "motion_amplitude_scale": 0.95,
+        "blink_rate_scale": 1.0
+      }
+    }
+  },
+  "character_overrides": {
+    "gajju_elephant": {
+      "rig_category": "quadruped",
+      "speed_delta_scale": 0.90,
+      "pitch_delta_scale": 0.90,
+      "rate_clamp_pct": [-24, 14],
+      "pitch_clamp_hz": [-18, 10],
+      "volume_clamp_pct": [-10, 8],
+      "emotion_overrides": {
+        "excited": { "speaking_motion_quadruped": "trunk_movement", "volume_pct": 4 },
+        "sad": { "pause_ms": 280, "volume_pct": -7 },
+        "angry": { "pitch_hz": -5, "volume_pct": 3 }
+      }
+    },
+    "chikki_squirrel": {
+      "rig_category": "small_mammal",
+      "speed_delta_scale": 1.0,
+      "pitch_delta_scale": 0.95,
+      "rate_clamp_pct": [-15, 22],
+      "pitch_clamp_hz": [-8, 18],
+      "volume_clamp_pct": [-8, 8],
+      "emotion_overrides": {
+        "excited": { "speaking_motion_small_mammal": "happy_reaction", "speed_pct": 11 },
+        "curious": { "speaking_motion_small_mammal": "thinking" },
+        "angry": { "pitch_hz": -3, "speaking_motion_small_mammal": "paw_gestures" }
+      }
+    },
+    "narrator": {
+      "rig_category": "narrator",
+      "speed_delta_scale": 0.70,
+      "pitch_delta_scale": 0.65,
+      "rate_clamp_pct": [-18, 10],
+      "pitch_clamp_hz": [-10, 10],
+      "volume_clamp_pct": [-8, 6],
+      "emotion_overrides": {
+        "excited": { "speed_pct": 7, "pitch_hz": 7 },
+        "sad": { "speed_pct": -10, "pitch_hz": -6, "volume_pct": -5 },
+        "angry": { "speed_pct": 4, "pitch_hz": -3, "volume_pct": 3 }
+      }
+    }
+  },
+  "language_overrides": {
+    "en": {
+      "speed_delta_scale": 1.0,
+      "pitch_delta_scale": 1.0,
+      "pause_scale": 1.0
+    },
+    "te": {
+      "speed_delta_scale": 0.90,
+      "pitch_delta_scale": 0.95,
+      "pause_scale": 1.08,
+      "emotion_overrides": {
+        "excited": { "speed_pct": 9, "pitch_hz": 9 },
+        "sad": { "speed_pct": -11, "pitch_hz": -7 }
+      }
+    }
+  }
+}

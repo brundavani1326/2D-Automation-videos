@@ -1,0 +1,199 @@
+{
+  "character_id": "anjali",
+  "generated_at": "2026-12-04T10:58:21+00:00",
+  "facial_animation_enabled": true,
+  "blinking_enabled": true,
+  "lip_sync_enabled": true,
+  "supported_mouth_shapes": [
+    "neutral",
+    "closed",
+    "open",
+    "wide",
+    "rounded",
+    "narrow"
+  ],
+  "disabled_reasons": [],
+  "head_base_clean": "assets/characters/custom/anjali/expressions/head_clean.png",
+  "head_skin_reconstructed": true,
+  "reconstructed_regions": [
+    "head_skin_under_left_eye",
+    "head_skin_under_right_eye",
+    "head_skin_under_mouth",
+    "head_skin_under_eyebrows",
+    "synthetic_left_eye_closed",
+    "synthetic_right_eye_closed",
+    "synthetic_mouth_closed",
+    "synthetic_mouth_open",
+    "synthetic_mouth_wide",
+    "synthetic_mouth_rounded",
+    "synthetic_mouth_narrow"
+  ],
+  "layers": {
+    "eyebrows": {
+      "file": "assets/characters/custom/anjali/expressions/eyebrows.png",
+      "bbox": [
+        332,
+        124,
+        478,
+        143
+      ],
+      "dimensions": {
+        "width": 146,
+        "height": 19
+      },
+      "source_type": "extracted",
+      "synthetic_approximation": false
+    },
+    "left_eye": {
+      "file": "assets/characters/custom/anjali/expressions/left_eye.png",
+      "bbox": [
+        333,
+        151,
+        381,
+        195
+      ],
+      "dimensions": {
+        "width": 48,
+        "height": 44
+      },
+      "source_type": "extracted",
+      "synthetic_approximation": false
+    },
+    "left_eye_closed": {
+      "file": "assets/characters/custom/anjali/expressions/left_eye_closed.png",
+      "bbox": [
+        333,
+        151,
+        381,
+        195
+      ],
+      "dimensions": {
+        "width": 48,
+        "height": 44
+      },
+      "source_type": "synthetic",
+      "synthetic_approximation": true
+    },
+    "right_eye": {
+      "file": "assets/characters/custom/anjali/expressions/right_eye.png",
+      "bbox": [
+        426,
+        151,
+        477,
+        195
+      ],
+      "dimensions": {
+        "width": 51,
+        "height": 44
+      },
+      "source_type": "extracted",
+      "synthetic_approximation": false
+    },
+    "right_eye_closed": {
+      "file": "assets/characters/custom/anjali/expressions/right_eye_closed.png",
+      "bbox": [
+        426,
+        151,
+        477,
+        195
+      ],
+      "dimensions": {
+        "width": 51,
+        "height": 44
+      },
+      "source_type": "synthetic",
+      "synthetic_approximation": true
+    },
+    "mouth_neutral": {
+      "file": "assets/characters/custom/anjali/expressions/mouth_neutral.png",
+      "bbox": [
+        374,
+        232,
+        434,
+        255
+      ],
+      "dimensions": {
+        "width": 60,
+        "height": 23
+      },
+      "source_type": "extracted",
+      "synthetic_approximation": false
+    },
+    "mouth_closed": {
+      "file": "assets/characters/custom/anjali/expressions/mouth_closed.png",
+      "bbox": [
+        374,
+        232,
+        434,
+        255
+      ],
+      "dimensions": {
+        "width": 60,
+        "height": 23
+      },
+      "source_type": "synthetic",
+      "synthetic_approximation": true
+    },
+    "mouth_open": {
+      "file": "assets/characters/custom/anjali/expressions/mouth_open.png",
+      "bbox": [
+        374,
+        232,
+        434,
+        255
+      ],
+      "dimensions": {
+        "width": 60,
+        "height": 23
+      },
+      "source_type": "synthetic",
+      "synthetic_approximation": true
+    },
+    "mouth_wide": {
+      "file": "assets/characters/custom/anjali/expressions/mouth_wide.png",
+      "bbox": [
+        374,
+        232,
+        434,
+        255
+      ],
+      "dimensions": {
+        "width": 60,
+        "height": 23
+      },
+      "source_type": "synthetic",
+      "synthetic_approximation": true
+    },
+    "mouth_rounded": {
+      "file": "assets/characters/custom/anjali/expressions/mouth_rounded.png",
+      "bbox": [
+        374,
+        232,
+        434,
+        255
+      ],
+      "dimensions": {
+        "width": 60,
+        "height": 23
+      },
+      "source_type": "synthetic",
+      "synthetic_approximation": true
+    },
+    "mouth_narrow": {
+      "file": "assets/characters/custom/anjali/expressions/mouth_narrow.png",
+      "bbox": [
+        374,
+        232,
+        434,
+        255
+      ],
+      "dimensions": {
+        "width": 60,
+        "height": 23
+      },
+      "source_type": "synthetic",
+      "synthetic_approximation": true
+    }
+  },
+  "contact_sheet_path": "assets/characters/custom/anjali/previews/facial_expression_contact_sheet.png"
+}

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+<defs><linearGradient id="seed_gold" x1="25%" y1="15%" x2="80%" y2="85%"><stop offset="0%" stop-color="#FEF08A" /><stop offset="48%" stop-color="#FBBF24" /><stop offset="100%" stop-color="#B45309" /></linearGradient><radialGradient id="seed_aura" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.92" /><stop offset="55%" stop-color="#FBBF24" stop-opacity="0.38" /><stop offset="100%" stop-color="#FBBF24" stop-opacity="0" /></radialGradient></defs>
+<g id="prop_root">
+<ellipse cx="90" cy="150" rx="32" ry="8" fill="#5D4037" opacity="0.22" /><g id="golden_seed_body"><path d="M 90 38 C 118 62, 130 96, 114 124 C 103 140, 77 140, 66 124 C 50 96, 62 62, 90 38 Z" fill="url(#seed_gold)" stroke="#3B2E22" stroke-width="2.6" /><path d="M 90 47 C 102 64, 108 92, 98 118" fill="none" stroke="#92400E" stroke-width="1.8" opacity="0.55" /><path d="M 76 74 C 70 86, 70 100, 76 112" fill="none" stroke="#FEF9C3" stroke-width="3.2" stroke-linecap="round" opacity="0.88" /><path d="M 90 38 Q 95 24 106 24 Q 98 34 90 38 Z" fill="#65A30D" stroke="#3B2E22" stroke-width="1.6" /></g>
+</g>
+</svg>

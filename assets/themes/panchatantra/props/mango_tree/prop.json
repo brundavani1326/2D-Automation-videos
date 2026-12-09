@@ -1,0 +1,22 @@
+{
+  "prop_id": "mango_tree",
+  "display_name": "Indian Mango Tree",
+  "theme": "panchatantra_enchanted_forest_v1",
+  "states": [
+    "full_of_mangoes",
+    "half_plucked",
+    "few_left"
+  ],
+  "ground_anchor": {
+    "x": 270,
+    "y": 586
+  },
+  "perch_point": {
+    "x": 385,
+    "y": 262
+  },
+  "canvas_size": {
+    "width": 540,
+    "height": 620
+  }
+}

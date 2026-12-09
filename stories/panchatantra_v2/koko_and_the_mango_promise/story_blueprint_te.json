@@ -1,0 +1,826 @@
+{
+  "story_id": "koko_and_the_mango_promise",
+  "version": "1.0",
+  "language": "te",
+  "title": "కోకో మరియు మామిడి వాగ్దానం",
+  "moral": "పంచుకున్నప్పుడే నిజమైన ఆనందం పెరుగుతుంది.",
+  "tts_provider": "google_gemini_tts",
+  "voices": {
+    "narrator": "sulafat",
+    "gajju_elephant": "achird",
+    "chikki_squirrel": "leda",
+    "koko_monkey": "puck"
+  },
+  "target_duration_seconds": {
+    "min": 180.0,
+    "max": 240.0,
+    "hard_cap": 300.0
+  },
+  "scenes": [
+    {
+      "scene_id": "scene_01_friends_intro",
+      "title": "అడవి మరియు ముగ్గురు స్నేహితులు",
+      "background_id": "forest_pathway",
+      "music_track": "happy_forest_morning",
+      "ambience_track": "peaceful_forest",
+      "tree_visible": false,
+      "tree_state": "full_of_mangoes",
+      "pre_pause_s": 0.9,
+      "post_pause_s": 1.1,
+      "camera": {
+        "zoom": 1.0,
+        "pan_x": 0.0,
+        "pan_y": 0.0
+      },
+      "dialogue": [
+        {
+          "line_id": "s1_l1",
+          "batch_group": "narrator",
+          "speaker_id": "narrator",
+          "emotion": "neutral",
+          "intensity": 0.72,
+          "gajju": {
+            "x0": 260,
+            "x1": 450,
+            "y": 835,
+            "facing": "right",
+            "action": "walking",
+            "emotion": "happy"
+          },
+          "chikki": {
+            "x0": 1350,
+            "x1": 1150,
+            "y": 838,
+            "facing": "left",
+            "action": "running",
+            "emotion": "happy"
+          },
+          "koko": {
+            "x0": 820,
+            "x1": 860,
+            "y": 834,
+            "facing": "right",
+            "action": "jumping",
+            "emotion": "happy"
+          },
+          "text": "పచ్చని పంచతంత్ర అడవిలో, మంచి మనసున్న గజ్జు ఏనుగు, ఉత్సాహవంతమైన చిక్కీ ఉడుత, ఇంకా అల్లరి కోకో కోతి మంచి స్నేహితులుగా కలిసి తిరిగేవారు."
+        },
+        {
+          "line_id": "s1_l2",
+          "batch_group": "friends_pair_1",
+          "speaker_id": "chikki_squirrel",
+          "emotion": "happy",
+          "intensity": 0.84,
+          "gajju": {
+            "x0": 450,
+            "x1": 470,
+            "y": 835,
+            "facing": "right",
+            "action": "nodding",
+            "emotion": "happy"
+          },
+          "chikki": {
+            "x0": 1150,
+            "x1": 1130,
+            "y": 838,
+            "facing": "left",
+            "action": "hopping",
+            "emotion": "happy"
+          },
+          "koko": {
+            "x0": 860,
+            "x1": 850,
+            "y": 834,
+            "facing": "right",
+            "action": "smiling",
+            "emotion": "happy"
+          },
+          "text": "శుభోదయం గజ్జూ, శుభోదయం కోకో! ఈరోజు అడవిలో ఎండ చాలా ఆనందంగా ఉంది కదూ! మనమంతా కలిసి ఆడుకుందామా?"
+        },
+        {
+          "line_id": "s1_l3",
+          "batch_group": "friends_pair_1",
+          "speaker_id": "gajju_elephant",
+          "emotion": "happy",
+          "intensity": 0.78,
+          "gajju": {
+            "x0": 470,
+            "x1": 490,
+            "y": 835,
+            "facing": "right",
+            "action": "nodding",
+            "emotion": "happy"
+          },
+          "chikki": {
+            "x0": 1130,
+            "x1": 1130,
+            "y": 838,
+            "facing": "left",
+            "action": "smiling",
+            "emotion": "happy"
+          },
+          "koko": {
+            "x0": 850,
+            "x1": 870,
+            "y": 834,
+            "facing": "left",
+            "action": "smiling",
+            "emotion": "curious"
+          },
+          "text": "తప్పకుండా చిక్కీ! ఎటు వెళ్లినా మన ముగ్గురం కలిసి ఉంటే ప్రతి రోజు ఒక అందమైన పండుగలా ఉంటుంది."
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_02_koko_finds_tree",
+      "title": "కోకో మామిడి చెట్టును చూశాడు",
+      "background_id": "enchanted_forest_clearing",
+      "music_track": "curious_adventure",
+      "ambience_track": "forest_garden_ambience",
+      "tree_visible": true,
+      "tree_pos": [
+        1260,
+        848
+      ],
+      "tree_state": "full_of_mangoes",
+      "pre_pause_s": 0.8,
+      "post_pause_s": 1.2,
+      "camera": {
+        "zoom": 1.04,
+        "pan_x": -55.0,
+        "pan_y": -10.0
+      },
+      "dialogue": [
+        {
+          "line_id": "s2_l1",
+          "batch_group": "narrator",
+          "speaker_id": "narrator",
+          "emotion": "excited",
+          "intensity": 0.76,
+          "gajju": {
+            "x0": 320,
+            "x1": 320,
+            "y": 835,
+            "facing": "right",
+            "action": "walking",
+            "emotion": "neutral",
+            "visible": false
+          },
+          "chikki": {
+            "x0": 380,
+            "x1": 380,
+            "y": 838,
+            "facing": "right",
+            "action": "hopping",
+            "emotion": "happy",
+            "visible": false
+          },
+          "koko": {
+            "x0": 720,
+            "x1": 1030,
+            "y": 834,
+            "facing": "right",
+            "action": "jumping",
+            "emotion": "excited"
+          },
+          "sfx": "squirrel_jumping",
+          "text": "అంతలో ముందుగా పరుగెత్తిన కోకోకి, బంగారు పండ్లతో నిండిన ఒక పెద్ద మామిడి చెట్టు కనిపించింది!"
+        },
+        {
+          "line_id": "s2_l2",
+          "batch_group": "koko_eager",
+          "speaker_id": "koko_monkey",
+          "emotion": "excited",
+          "intensity": 0.9,
+          "gajju": {
+            "x0": 320,
+            "x1": 320,
+            "y": 835,
+            "facing": "right",
+            "action": "walking",
+            "emotion": "neutral",
+            "visible": false
+          },
+          "chikki": {
+            "x0": 380,
+            "x1": 380,
+            "y": 838,
+            "facing": "right",
+            "action": "hopping",
+            "emotion": "happy",
+            "visible": false
+          },
+          "koko": {
+            "x0": 1030,
+            "x1": 1245,
+            "y": 605,
+            "facing": "right",
+            "action": "climbing",
+            "emotion": "excited"
+          },
+          "sfx": "magical_discovery_chime",
+          "text": "ఆహా! ఎన్ని తియ్యని బంగారు మామిడి పండ్లో! వీటి వాసనే ఇంత మధురంగా ఉందే!"
+        },
+        {
+          "line_id": "s2_l3",
+          "batch_group": "koko_eager",
+          "speaker_id": "koko_monkey",
+          "emotion": "selfish",
+          "intensity": 0.82,
+          "gajju": {
+            "x0": 320,
+            "x1": 320,
+            "y": 835,
+            "facing": "right",
+            "action": "walking",
+            "emotion": "neutral",
+            "visible": false
+          },
+          "chikki": {
+            "x0": 380,
+            "x1": 380,
+            "y": 838,
+            "facing": "right",
+            "action": "hopping",
+            "emotion": "happy",
+            "visible": false
+          },
+          "koko": {
+            "x0": 1245,
+            "x1": 1245,
+            "y": 545,
+            "facing": "left",
+            "action": "looking_selfish",
+            "emotion": "selfish"
+          },
+          "text": "హుమ్... నేను ముందే చెట్టు చూశాను కాబట్టి ఈ మామిడి పండ్లన్నీ నాకే సొంతం! ఎవ్వరికీ ఇవ్వను!"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_03_refuses_to_share",
+      "title": "కోకో పంచుకోవడానికి నిరాకరించాడు",
+      "background_id": "enchanted_forest_clearing",
+      "music_track": "light_suspense",
+      "ambience_track": "peaceful_forest",
+      "tree_visible": true,
+      "tree_pos": [
+        1320,
+        848
+      ],
+      "tree_state": "full_of_mangoes",
+      "pre_pause_s": 0.8,
+      "post_pause_s": 1.0,
+      "camera": {
+        "zoom": 1.0,
+        "pan_x": 0.0,
+        "pan_y": 0.0
+      },
+      "dialogue": [
+        {
+          "line_id": "s3_l1",
+          "batch_group": "friends_pair_1",
+          "speaker_id": "chikki_squirrel",
+          "emotion": "happy",
+          "intensity": 0.82,
+          "gajju": {
+            "x0": 300,
+            "x1": 480,
+            "y": 835,
+            "facing": "right",
+            "action": "walking",
+            "emotion": "happy"
+          },
+          "chikki": {
+            "x0": 620,
+            "x1": 800,
+            "y": 838,
+            "facing": "right",
+            "action": "hopping",
+            "emotion": "happy"
+          },
+          "koko": {
+            "x0": 1160,
+            "x1": 1160,
+            "y": 834,
+            "facing": "left",
+            "action": "looking_selfish",
+            "emotion": "selfish"
+          },
+          "text": "వావ్ కోకో, ఈ మామిడి చెట్టు ఎంత బాగుందో! మనమంతా ఒక్కొక్క పండు పంచుకొని తిందామా?"
+        },
+        {
+          "line_id": "s3_l2",
+          "batch_group": "koko_eager",
+          "speaker_id": "koko_monkey",
+          "emotion": "selfish",
+          "intensity": 0.88,
+          "gajju": {
+            "x0": 480,
+            "x1": 480,
+            "y": 835,
+            "facing": "right",
+            "action": "listening_attentive",
+            "emotion": "surprised"
+          },
+          "chikki": {
+            "x0": 800,
+            "x1": 800,
+            "y": 838,
+            "facing": "right",
+            "action": "listening_attentive",
+            "emotion": "sad"
+          },
+          "koko": {
+            "x0": 1160,
+            "x1": 1185,
+            "y": 834,
+            "facing": "left",
+            "action": "looking_selfish",
+            "emotion": "selfish"
+          },
+          "text": "ఉహుఁ, కుదరదు! ఈ తియ్యని పండ్లన్నీ నాకే! నా కోసమే దాచుకుంటాను, మీరు వేరే చెట్టు చూసుకోండి!"
+        },
+        {
+          "line_id": "s3_l3",
+          "batch_group": "friends_pair_1",
+          "speaker_id": "gajju_elephant",
+          "emotion": "neutral",
+          "intensity": 0.74,
+          "gajju": {
+            "x0": 480,
+            "x1": 470,
+            "y": 835,
+            "facing": "right",
+            "action": "nodding",
+            "emotion": "sad"
+          },
+          "chikki": {
+            "x0": 800,
+            "x1": 790,
+            "y": 838,
+            "facing": "right",
+            "action": "listening_attentive",
+            "emotion": "sad"
+          },
+          "koko": {
+            "x0": 1185,
+            "x1": 1240,
+            "y": 834,
+            "facing": "right",
+            "action": "plucking_mangoes",
+            "emotion": "selfish"
+          },
+          "text": "సరే కోకో, నీ ఇష్టం. కానీ జాగ్రత్త మిత్రమా, ఒక్కడే అన్ని మోయడం కష్టం అవుతుందేమో చూసుకో."
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_04_koko_fails",
+      "title": "కోకో పండ్లను జారవిడిచాడు",
+      "background_id": "enchanted_forest_clearing",
+      "music_track": "light_suspense",
+      "ambience_track": "gentle_wind_leaves",
+      "tree_visible": true,
+      "tree_pos": [
+        1260,
+        848
+      ],
+      "tree_state": "half_plucked",
+      "ground_mangoes": 5,
+      "pre_pause_s": 0.8,
+      "post_pause_s": 1.6,
+      "camera": {
+        "zoom": 1.06,
+        "pan_x": -45.0,
+        "pan_y": -10.0
+      },
+      "dialogue": [
+        {
+          "line_id": "s4_l1",
+          "batch_group": "narrator",
+          "speaker_id": "narrator",
+          "emotion": "curious",
+          "intensity": 0.78,
+          "gajju": {
+            "x0": 320,
+            "x1": 320,
+            "y": 835,
+            "facing": "right",
+            "action": "listening_attentive",
+            "emotion": "neutral",
+            "visible": false
+          },
+          "chikki": {
+            "x0": 420,
+            "x1": 420,
+            "y": 838,
+            "facing": "right",
+            "action": "listening_attentive",
+            "emotion": "neutral",
+            "visible": false
+          },
+          "koko": {
+            "x0": 1150,
+            "x1": 1120,
+            "y": 605,
+            "facing": "right",
+            "action": "plucking_mangoes",
+            "emotion": "excited"
+          },
+          "sfx": "branch_movement",
+          "text": "కోకో ఎవ్వరికీ దక్కకూడదని ఆశతో ఒకేసారి చాలా మామిడి పండ్లు కోయడం మొదలుపెట్టాడు."
+        },
+        {
+          "line_id": "s4_l2",
+          "batch_group": "koko_worried",
+          "speaker_id": "koko_monkey",
+          "emotion": "scared",
+          "intensity": 0.88,
+          "gajju": {
+            "x0": 320,
+            "x1": 320,
+            "y": 835,
+            "facing": "right",
+            "action": "listening_attentive",
+            "emotion": "neutral",
+            "visible": false
+          },
+          "chikki": {
+            "x0": 420,
+            "x1": 420,
+            "y": 838,
+            "facing": "right",
+            "action": "listening_attentive",
+            "emotion": "neutral",
+            "visible": false
+          },
+          "koko": {
+            "x0": 1120,
+            "x1": 960,
+            "y": 834,
+            "facing": "left",
+            "action": "looking_worried",
+            "emotion": "scared"
+          },
+          "sfx": "soft_object_drop",
+          "tree_state_override": "few_left",
+          "text": "అయ్యయ్యో! ఇవి చాలా బరువుగా ఉన్నాయి! నా చేతులు జారిపోతున్నాయి... పడిపోతున్నా!"
+        },
+        {
+          "line_id": "s4_l3",
+          "batch_group": "koko_worried",
+          "speaker_id": "koko_monkey",
+          "emotion": "sad",
+          "intensity": 0.8,
+          "gajju": {
+            "x0": 320,
+            "x1": 320,
+            "y": 835,
+            "facing": "right",
+            "action": "listening_attentive",
+            "emotion": "neutral",
+            "visible": false
+          },
+          "chikki": {
+            "x0": 420,
+            "x1": 420,
+            "y": 838,
+            "facing": "right",
+            "action": "listening_attentive",
+            "emotion": "neutral",
+            "visible": false
+          },
+          "koko": {
+            "x0": 960,
+            "x1": 980,
+            "y": 834,
+            "facing": "left",
+            "action": "looking_worried",
+            "emotion": "sad"
+          },
+          "text": "అయ్యో, మామిడి పండ్లన్నీ నేల మీద చెల్లాచెదురుగా పడిపోయాయి! నేను ఒంటరిగా వీటన్నింటినీ ఎలా ఎత్తగలను?"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_05_friends_help",
+      "title": "గజ్జు, చిక్కీ సాయం చేశారు",
+      "background_id": "enchanted_forest_clearing",
+      "music_track": "happy_forest_morning",
+      "ambience_track": "peaceful_forest",
+      "tree_visible": true,
+      "tree_pos": [
+        1320,
+        848
+      ],
+      "tree_state": "few_left",
+      "ground_mangoes": 5,
+      "pre_pause_s": 0.8,
+      "post_pause_s": 1.2,
+      "camera": {
+        "zoom": 1.0,
+        "pan_x": 0.0,
+        "pan_y": 0.0
+      },
+      "dialogue": [
+        {
+          "line_id": "s5_l1",
+          "batch_group": "friends_pair_2",
+          "speaker_id": "gajju_elephant",
+          "emotion": "happy",
+          "intensity": 0.78,
+          "gajju": {
+            "x0": 360,
+            "x1": 520,
+            "y": 835,
+            "facing": "right",
+            "action": "trunk_lifting_mangoes",
+            "emotion": "happy"
+          },
+          "chikki": {
+            "x0": 1060,
+            "x1": 930,
+            "y": 838,
+            "facing": "left",
+            "action": "gathering_mangoes",
+            "emotion": "happy"
+          },
+          "koko": {
+            "x0": 1160,
+            "x1": 1140,
+            "y": 834,
+            "facing": "left",
+            "action": "listening_attentive",
+            "emotion": "surprised"
+          },
+          "text": "బాధపడకు కోకో! మేము ఇంకా ఇక్కడే ఉన్నాము. నా తొండంతో ఈ పండ్లన్నింటినీ జాగ్రత్తగా ఏరి పెడతాను!"
+        },
+        {
+          "line_id": "s5_l2",
+          "batch_group": "friends_pair_2",
+          "speaker_id": "chikki_squirrel",
+          "emotion": "happy",
+          "intensity": 0.85,
+          "gajju": {
+            "x0": 520,
+            "x1": 520,
+            "y": 835,
+            "facing": "right",
+            "action": "nodding",
+            "emotion": "happy"
+          },
+          "chikki": {
+            "x0": 930,
+            "x1": 890,
+            "y": 838,
+            "facing": "left",
+            "action": "gathering_mangoes",
+            "emotion": "happy"
+          },
+          "koko": {
+            "x0": 1140,
+            "x1": 1120,
+            "y": 834,
+            "facing": "left",
+            "action": "listening_attentive",
+            "emotion": "surprised"
+          },
+          "sfx": "squirrel_footsteps",
+          "text": "నేను కూడా ఇక్కడున్న చిట్టి మామిడి పండ్లన్నీ త్వరగా తీసుకొస్తాను! మనమంతా కలిసి చేస్తే ఇది చాలా సులువు!"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_06_koko_apologizes",
+      "title": "కోకో క్షమాపణ కోరాడు",
+      "background_id": "enchanted_forest_clearing",
+      "music_track": "gentle_sadness",
+      "ambience_track": "peaceful_forest",
+      "tree_visible": true,
+      "tree_pos": [
+        1320,
+        848
+      ],
+      "tree_state": "few_left",
+      "ground_mangoes": 3,
+      "pre_pause_s": 0.9,
+      "post_pause_s": 1.3,
+      "camera": {
+        "zoom": 1.05,
+        "pan_x": 0.0,
+        "pan_y": -6.0
+      },
+      "dialogue": [
+        {
+          "line_id": "s6_l1",
+          "batch_group": "koko_worried",
+          "speaker_id": "koko_monkey",
+          "emotion": "sad",
+          "intensity": 0.82,
+          "gajju": {
+            "x0": 520,
+            "x1": 520,
+            "y": 835,
+            "facing": "right",
+            "action": "nodding",
+            "emotion": "neutral"
+          },
+          "chikki": {
+            "x0": 820,
+            "x1": 820,
+            "y": 838,
+            "facing": "right",
+            "action": "smiling",
+            "emotion": "happy"
+          },
+          "koko": {
+            "x0": 1120,
+            "x1": 1060,
+            "y": 834,
+            "facing": "left",
+            "action": "apologizing",
+            "emotion": "sad"
+          },
+          "text": "గజ్జూ, చిక్కీ... నన్ను క్షమించండి! నేను స్వార్థంగా ప్రవర్తించినా మీరు నాకు ఎంతో ప్రేమతో సాయం చేశారు."
+        },
+        {
+          "line_id": "s6_l2",
+          "batch_group": "koko_worried",
+          "speaker_id": "koko_monkey",
+          "emotion": "happy",
+          "intensity": 0.78,
+          "gajju": {
+            "x0": 520,
+            "x1": 520,
+            "y": 835,
+            "facing": "right",
+            "action": "nodding",
+            "emotion": "happy"
+          },
+          "chikki": {
+            "x0": 820,
+            "x1": 820,
+            "y": 838,
+            "facing": "right",
+            "action": "smiling",
+            "emotion": "happy"
+          },
+          "koko": {
+            "x0": 1060,
+            "x1": 1040,
+            "y": 834,
+            "facing": "left",
+            "action": "apologizing",
+            "emotion": "happy"
+          },
+          "text": "ఇప్పటి నుండి నేను మాట ఇస్తున్నాను—నాకు దొరికిన ప్రతి మంచి వస్తువునూ మీతో ఆనందంగా పంచుకుంటాను!"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_07_sharing_happily",
+      "title": "ముగ్గురూ ఆనందంగా పంచుకున్నారు",
+      "background_id": "enchanted_forest_clearing",
+      "music_track": "friendship_happy_ending",
+      "ambience_track": "forest_garden_ambience",
+      "tree_visible": true,
+      "tree_pos": [
+        1340,
+        848
+      ],
+      "tree_state": "few_left",
+      "ground_mangoes": 3,
+      "pre_pause_s": 0.9,
+      "post_pause_s": 1.3,
+      "camera": {
+        "zoom": 1.03,
+        "pan_x": 0.0,
+        "pan_y": -10.0
+      },
+      "dialogue": [
+        {
+          "line_id": "s7_l1",
+          "batch_group": "friends_pair_2",
+          "speaker_id": "gajju_elephant",
+          "emotion": "happy",
+          "intensity": 0.8,
+          "gajju": {
+            "x0": 500,
+            "x1": 510,
+            "y": 835,
+            "facing": "right",
+            "action": "sitting",
+            "emotion": "happy"
+          },
+          "chikki": {
+            "x0": 800,
+            "x1": 800,
+            "y": 838,
+            "facing": "right",
+            "action": "sitting",
+            "emotion": "happy"
+          },
+          "koko": {
+            "x0": 1060,
+            "x1": 1040,
+            "y": 834,
+            "facing": "left",
+            "action": "sitting",
+            "emotion": "happy"
+          },
+          "sfx": "happy_achievement_effect",
+          "text": "భలే కోకో! చల్లని చెట్టు నీడలో మనమంతా కలిసి కూర్చుని తింటుంటే ఈ మామిడి పండ్లు రెట్టింపు తియ్యగా ఉన్నాయి!"
+        },
+        {
+          "line_id": "s7_l2",
+          "batch_group": "friends_pair_2",
+          "speaker_id": "chikki_squirrel",
+          "emotion": "excited",
+          "intensity": 0.86,
+          "gajju": {
+            "x0": 510,
+            "x1": 510,
+            "y": 835,
+            "facing": "right",
+            "action": "sitting",
+            "emotion": "happy"
+          },
+          "chikki": {
+            "x0": 800,
+            "x1": 800,
+            "y": 838,
+            "facing": "right",
+            "action": "smiling",
+            "emotion": "excited"
+          },
+          "koko": {
+            "x0": 1040,
+            "x1": 1040,
+            "y": 834,
+            "facing": "left",
+            "action": "smiling",
+            "emotion": "happy"
+          },
+          "text": "నిజమే గజ్జూ! ఒక్కరే తిన్నప్పుడు కన్నా స్నేహితులతో పంచుకున్నప్పుడే మనసు నిండా నిజమైన సంతోషం ఉంటుంది!"
+        }
+      ]
+    },
+    {
+      "scene_id": "scene_08_moral_ending",
+      "title": "కథ నీతి: పంచుకుంటే ఆనందం పెరుగుతుంది",
+      "background_id": "enchanted_forest_clearing",
+      "music_track": "friendship_happy_ending",
+      "ambience_track": "peaceful_forest",
+      "tree_visible": true,
+      "tree_pos": [
+        1340,
+        848
+      ],
+      "tree_state": "few_left",
+      "ground_mangoes": 3,
+      "pre_pause_s": 0.9,
+      "post_pause_s": 2.2,
+      "camera": {
+        "zoom": 1.0,
+        "pan_x": 0.0,
+        "pan_y": 0.0
+      },
+      "dialogue": [
+        {
+          "line_id": "s8_l1",
+          "batch_group": "narrator",
+          "speaker_id": "narrator",
+          "emotion": "happy",
+          "intensity": 0.78,
+          "gajju": {
+            "x0": 510,
+            "x1": 510,
+            "y": 835,
+            "facing": "right",
+            "action": "sitting",
+            "emotion": "happy"
+          },
+          "chikki": {
+            "x0": 800,
+            "x1": 800,
+            "y": 838,
+            "facing": "right",
+            "action": "smiling",
+            "emotion": "happy"
+          },
+          "koko": {
+            "x0": 1040,
+            "x1": 1040,
+            "y": 834,
+            "facing": "left",
+            "action": "smiling",
+            "emotion": "happy"
+          },
+          "sfx": "flower_restoration_chime",
+          "text": "ఆ రోజు కోకో ఒక అందమైన జీవిత సత్యాన్ని నేర్చుకున్నాడు: మనం మన వద్ద ఉన్నదాన్ని ప్రేమతో పంచుకున్నప్పుడే, నిజమైన ఆనందం మరింతగా పెరుగుతుంది!"
+        }
+      ]
+    }
+  ]
+}

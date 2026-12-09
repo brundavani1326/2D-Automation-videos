@@ -1,0 +1,301 @@
+{
+  "character_id": "anjali",
+  "generated_at": "2026-12-04T10:54:56+00:00",
+  "source_image": {
+    "path": "assets/characters/custom/anjali/processed/character_cropped.png",
+    "sha256": "40cc20f8bafbb136604bb39f698342a0fe8a1825ccdbb7bde916786f771694a4",
+    "dimensions": {
+      "width": 806,
+      "height": 1100
+    }
+  },
+  "foreground_bbox": [
+    1,
+    0,
+    806,
+    1099
+  ],
+  "foreground_dimensions": {
+    "width": 805,
+    "height": 1099,
+    "aspect_ratio": 0.7325
+  },
+  "midline_x": 403,
+  "connected_components": {
+    "total": 1,
+    "significant": 1
+  },
+  "silhouette_heuristics": {
+    "head_peak_y": 188,
+    "neck_y": 300,
+    "shoulder_y": 391,
+    "armpit_y": 435,
+    "crotch_y": 687,
+    "hip_y": 643,
+    "knee_y": 827,
+    "ankle_y": 1011,
+    "three_segment_arm_rows": 202,
+    "two_segment_leg_rows": 247
+  },
+  "candidate_regions": {
+    "head": {
+      "bbox": [
+        263,
+        0,
+        544,
+        300
+      ],
+      "coordinate_status": "estimated"
+    },
+    "torso": {
+      "bbox": [
+        308,
+        391,
+        500,
+        643
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_left_arm": {
+      "bbox": [
+        1,
+        391,
+        308,
+        797
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_right_arm": {
+      "bbox": [
+        500,
+        391,
+        806,
+        797
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_left_leg": {
+      "bbox": [
+        1,
+        643,
+        403,
+        1099
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_right_leg": {
+      "bbox": [
+        403,
+        643,
+        806,
+        1099
+      ],
+      "coordinate_status": "estimated"
+    }
+  },
+  "estimated_landmarks": {
+    "neck": {
+      "name": "neck",
+      "x": 403,
+      "y": 300,
+      "normalized_image": [
+        0.5,
+        0.2727
+      ],
+      "normalized_foreground": [
+        0.4994,
+        0.273
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_left_shoulder": {
+      "name": "viewer_left_shoulder",
+      "x": 332,
+      "y": 391,
+      "normalized_image": [
+        0.4119,
+        0.3555
+      ],
+      "normalized_foreground": [
+        0.4112,
+        0.3558
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_right_shoulder": {
+      "name": "viewer_right_shoulder",
+      "x": 476,
+      "y": 391,
+      "normalized_image": [
+        0.5906,
+        0.3555
+      ],
+      "normalized_foreground": [
+        0.5901,
+        0.3558
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_left_elbow": {
+      "name": "viewer_left_elbow",
+      "x": 166,
+      "y": 594,
+      "normalized_image": [
+        0.206,
+        0.54
+      ],
+      "normalized_foreground": [
+        0.205,
+        0.5405
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_right_elbow": {
+      "name": "viewer_right_elbow",
+      "x": 641,
+      "y": 594,
+      "normalized_image": [
+        0.7953,
+        0.54
+      ],
+      "normalized_foreground": [
+        0.795,
+        0.5405
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_left_wrist": {
+      "name": "viewer_left_wrist",
+      "x": 108,
+      "y": 708,
+      "normalized_image": [
+        0.134,
+        0.6436
+      ],
+      "normalized_foreground": [
+        0.1329,
+        0.6442
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_right_wrist": {
+      "name": "viewer_right_wrist",
+      "x": 699,
+      "y": 708,
+      "normalized_image": [
+        0.8672,
+        0.6436
+      ],
+      "normalized_foreground": [
+        0.8671,
+        0.6442
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_left_hip": {
+      "name": "viewer_left_hip",
+      "x": 360,
+      "y": 643,
+      "normalized_image": [
+        0.4467,
+        0.5845
+      ],
+      "normalized_foreground": [
+        0.446,
+        0.5851
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_right_hip": {
+      "name": "viewer_right_hip",
+      "x": 447,
+      "y": 643,
+      "normalized_image": [
+        0.5546,
+        0.5845
+      ],
+      "normalized_foreground": [
+        0.554,
+        0.5851
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_left_knee": {
+      "name": "viewer_left_knee",
+      "x": 360,
+      "y": 827,
+      "normalized_image": [
+        0.4467,
+        0.7518
+      ],
+      "normalized_foreground": [
+        0.446,
+        0.7525
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_right_knee": {
+      "name": "viewer_right_knee",
+      "x": 447,
+      "y": 827,
+      "normalized_image": [
+        0.5546,
+        0.7518
+      ],
+      "normalized_foreground": [
+        0.554,
+        0.7525
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_left_ankle": {
+      "name": "viewer_left_ankle",
+      "x": 360,
+      "y": 1011,
+      "normalized_image": [
+        0.4467,
+        0.9191
+      ],
+      "normalized_foreground": [
+        0.446,
+        0.9199
+      ],
+      "coordinate_status": "estimated"
+    },
+    "viewer_right_ankle": {
+      "name": "viewer_right_ankle",
+      "x": 447,
+      "y": 1011,
+      "normalized_image": [
+        0.5546,
+        0.9191
+      ],
+      "normalized_foreground": [
+        0.554,
+        0.9199
+      ],
+      "coordinate_status": "estimated"
+    },
+    "ground": {
+      "name": "ground",
+      "x": 403,
+      "y": 1098,
+      "normalized_image": [
+        0.5,
+        0.9982
+      ],
+      "normalized_foreground": [
+        0.4994,
+        0.9991
+      ],
+      "coordinate_status": "estimated"
+    }
+  },
+  "confidence": "medium_requires_review",
+  "pose_supported_for_heuristic_estimate": true,
+  "warnings": [],
+  "requires_manual_review": true,
+  "auto_approved": false,
+  "manually_reviewed": false,
+  "preview_path": "assets/characters/custom/anjali/previews/estimated_landmarks.png"
+}

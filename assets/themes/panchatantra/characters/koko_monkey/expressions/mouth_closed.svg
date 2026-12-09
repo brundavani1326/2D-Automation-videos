@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="580" viewBox="0 0 560 580">
+  <defs>
+    <linearGradient id="kokoFurGrad" x1="0.2" y1="0.05" x2="0.85" y2="0.95">
+      <stop offset="0%" stop-color="#C98047" />
+      <stop offset="58%" stop-color="#A65E2B" />
+      <stop offset="100%" stop-color="#844419" />
+    </linearGradient>
+    <linearGradient id="kokoFarFurGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9B5626" />
+      <stop offset="100%" stop-color="#763C16" />
+    </linearGradient>
+    <linearGradient id="kokoFaceGrad" x1="0.1" y1="0.0" x2="0.9" y2="1.0">
+      <stop offset="0%" stop-color="#FFE6CA" />
+      <stop offset="100%" stop-color="#EDC093" />
+    </linearGradient>
+    <linearGradient id="kokoBellyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDE3C6" />
+      <stop offset="100%" stop-color="#E7B98A" />
+    </linearGradient>
+  </defs>
+
+  <g id="ground_shadow">
+    <ellipse cx="275" cy="530" rx="115" ry="15" fill="#1F2937" opacity="0.14" />
+  </g>
+
+  <g id="koko_monkey_body">
+    
+    <g id="tail">
+      <path d="M214 402 C142 422 96 364 114 294" fill="none" stroke="#2B2118" stroke-width="19" stroke-linecap="round" />
+      <path d="M214 402 C142 422 96 364 114 294" fill="none" stroke="#9B5626" stroke-width="13" stroke-linecap="round" />
+      <g id="tail_tip">
+        <path d="M114 294 C128 232 92 178 142 152 C180 132 206 168 182 194 C166 210 144 196 154 176" fill="none" stroke="#2B2118" stroke-width="17" stroke-linecap="round" />
+        <path d="M114 294 C128 232 92 178 142 152 C180 132 206 168 182 194 C166 210 144 196 154 176" fill="none" stroke="#B66D38" stroke-width="11" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g id="left_hindleg">
+      <path d="M294 406 C322 414 334 456 320 494 C332 500 356 504 358 518 C360 528 308 528 296 518 C286 498 282 446 294 406 Z" fill="url(#kokoFarFurGrad)" stroke="#2B2118" stroke-width="2.8" stroke-linejoin="round" />
+      <path d="M320 518 C332 508 350 510 356 520" fill="none" stroke="#EDC093" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="left_foreleg">
+      <path d="M312 282 C338 294 356 312 372 326 L356 344 C338 334 320 318 302 302 Z" fill="url(#kokoFarFurGrad)" stroke="#2B2118" stroke-width="2.8" stroke-linejoin="round" />
+      <g id="left_paw">
+        <path d="M358 322 C376 318 390 326 388 338 C386 348 368 352 354 344 Z" fill="#EBC094" stroke="#2B2118" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M378 327 L386 326 M380 335 L388 336" stroke="#2B2118" stroke-width="1.8" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g id="body">
+      <path d="M234 248 C264 238 308 244 324 274 C346 318 342 408 292 436 C242 458 202 424 206 362 C210 314 218 272 234 248 Z" fill="url(#kokoFurGrad)" stroke="#2B2118" stroke-width="3" stroke-linejoin="round" />
+      <path d="M266 258 C300 264 326 330 314 396 C302 426 270 426 254 396 C244 352 248 288 266 258 Z" fill="url(#kokoBellyGrad)" />
+    </g>
+
+    
+    <g id="right_hindleg">
+      <path d="M226 382 C262 378 282 426 270 472 C266 490 264 504 282 508 C302 510 316 516 316 526 C316 533 250 533 236 524 C224 512 206 462 210 422 C212 398 216 386 226 382 Z" fill="url(#kokoFurGrad)" stroke="#2B2118" stroke-width="2.8" stroke-linejoin="round" />
+      <path d="M276 520 C290 510 308 514 314 524" fill="none" stroke="#EDC093" stroke-width="4.5" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="right_foreleg">
+      <path d="M254 290 C276 300 296 322 318 338 L302 356 C280 344 256 326 240 308 Z" fill="url(#kokoFurGrad)" stroke="#2B2118" stroke-width="2.8" stroke-linejoin="round" />
+      <g id="right_paw">
+        <path d="M304 334 C324 330 340 340 338 352 C336 362 320 364 306 356 C298 352 296 342 304 334 Z" fill="#F3C9A0" stroke="#2B2118" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M328 340 L337 339 M330 348 L338 349 M326 355 L334 357" stroke="#2B2118" stroke-width="1.8" stroke-linecap="round" />
+      </g>
+    </g>
+
+    
+    <g id="head">
+      
+      <g id="right_ear">
+        <circle cx="352" cy="176" r="24" fill="#9E5727" stroke="#2B2118" stroke-width="2.8" />
+        <circle cx="352" cy="177" r="14" fill="#F0BD90" />
+      </g>
+
+      
+      <path d="M214 188 C210 128 256 102 304 110 C346 118 364 156 358 196 C352 234 324 256 284 256 C238 256 216 226 214 188 Z" fill="url(#kokoFurGrad)" stroke="#2B2118" stroke-width="3" stroke-linejoin="round" />
+      <path d="M276 110 Q284 86 296 104 Q308 86 312 112" fill="none" stroke="#2B2118" stroke-width="3" stroke-linecap="round" />
+
+      
+      <path d="M244 166 C244 140 278 134 294 152 C310 134 344 140 346 168 C354 186 364 202 356 222 C346 248 312 256 286 252 C256 248 234 228 242 200 C240 186 242 174 244 166 Z" fill="url(#kokoFaceGrad)" stroke="#2B2118" stroke-width="2.2" stroke-linejoin="round" />
+
+      
+      <g id="left_ear">
+        <circle cx="212" cy="182" r="26" fill="#BA723D" stroke="#2B2118" stroke-width="2.8" />
+        <circle cx="214" cy="183" r="15" fill="#F3C196" />
+      </g>
+
+      
+      <ellipse cx="264" cy="214" rx="12" ry="7" fill="#ED918F" opacity="0.42" />
+      <circle cx="322" cy="196" r="3" fill="#462614" />
+      <circle cx="332" cy="195" r="2.8" fill="#462614" />
+
+      
+      <g id="eyebrows" stroke="#462614" stroke-width="4.5" stroke-linecap="round">
+        <path d="M 258.0 148.0 Q 272.0 140.0 286.0 147.0" fill="none" /><path d="M 304.0 146.0 Q 318.0 138.0 332.0 146.0" fill="none" /></g>
+
+      
+      <g id="eyes">
+        <g id="left_eye">
+          <ellipse cx="274" cy="174" rx="14" ry="17" fill="#FFFFFF" stroke="#2B2118" stroke-width="2.5" />
+          <ellipse cx="277" cy="175" rx="8.5" ry="11.5" fill="#4A2A15" />
+          <circle cx="278" cy="176" r="4.8" fill="#18110B" />
+          <circle cx="274" cy="168" r="3.4" fill="#FFFFFF" />
+        </g>
+        <g id="right_eye">
+          <ellipse cx="316" cy="172" rx="13" ry="16.5" fill="#FFFFFF" stroke="#2B2118" stroke-width="2.5" />
+          <ellipse cx="319" cy="173" rx="8.2" ry="11" fill="#4A2A15" />
+          <circle cx="320" cy="174" r="4.5" fill="#18110B" />
+          <circle cx="316" cy="166" r="3.2" fill="#FFFFFF" />
+        </g>
+      </g>
+
+      
+      <g id="mouth">
+        <path d="M 290.1 224.0 Q 308.0 228.5 325.9 224.0" fill="none" stroke="#2B2118" stroke-width="3.2" stroke-linecap="round" /></g>
+    </g>
+  </g>
+</svg>

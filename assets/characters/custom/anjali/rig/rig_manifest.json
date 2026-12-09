@@ -1,0 +1,51 @@
+{
+  "character_id": "anjali",
+  "rig_version": "1.0-generic",
+  "status": "pending_review",
+  "production_registered": false,
+  "files": {
+    "base_svg": "assets/characters/custom/anjali/rig/base.svg",
+    "rig_json": "assets/characters/custom/anjali/rig/rig.json",
+    "comparison_preview": "assets/characters/custom/anjali/previews/neutral_pose_comparison.png"
+  },
+  "required_groups_present": [
+    "head",
+    "eyes",
+    "mouth",
+    "torso",
+    "left_arm",
+    "right_arm",
+    "left_leg",
+    "right_leg"
+  ],
+  "missing_required_humanoid_parts": [],
+  "supported_animations": [
+    "idle",
+    "head_movement",
+    "blinking",
+    "waving",
+    "pointing",
+    "talking",
+    "walking",
+    "jumping"
+  ],
+  "facial_capabilities": {
+    "facial_animation_enabled": true,
+    "blinking_enabled": true,
+    "lip_sync_enabled": true
+  },
+  "articulation_capabilities": {
+    "elbow_left_independent": false,
+    "elbow_right_independent": false,
+    "knee_left_independent": false,
+    "knee_right_independent": false
+  },
+  "assembly_comparison": {
+    "preview_path": "assets/characters/custom/anjali/previews/neutral_pose_comparison.png",
+    "iou": 0.9997,
+    "missing_solid_pixels": 62,
+    "extra_solid_pixels": 26,
+    "mean_rgb_diff": 0.0,
+    "reported_defects": []
+  }
+}
