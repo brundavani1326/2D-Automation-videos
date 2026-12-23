@@ -27,6 +27,8 @@ LANGUAGE_BASE_WPS: dict[str, float] = {
 CHARACTER_RATE_FACTOR: dict[str, float] = {
     "gajju_elephant": 0.90,   # deeper, gentle slower tempo
     "chikki_squirrel": 1.08,  # lively, energetic pace
+    "koko_monkey": 1.04,      # playful lively tempo
+    "meenu_deer": 0.98,       # sweet, clear gentle conversational pace
     "narrator": 0.94,         # calm storytelling cadence
 }
 
@@ -40,6 +42,7 @@ EMOTION_PACE_FACTOR: dict[str, float] = {
     "surprised": 1.05,
     "scared": 0.95,
     "curious": 0.96,
+    "shy": 0.93,
 }
 
 

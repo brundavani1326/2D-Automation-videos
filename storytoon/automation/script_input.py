@@ -14,7 +14,7 @@ _SCENE_HEADER_RE = re.compile(
     r"^(?:#{1,3}\s*|SCENE\s*\d*\s*[:\-–]\s*|దృశ్యం\s*\d*\s*[:\-–]\s*)(.+)$",
     re.IGNORECASE,
 )
-_TAG_LINE_RE = re.compile(r"^\[([A-Za-z_ ]+)\s*:\s*([^\]]+)\]$")
+_TAG_LINE_RE = re.compile(r"^\[([A-Za-z_\u0C00-\u0C7F ]+)\s*:\s*([^\]]+)\]$")
 _SPEAKER_LINE_RE = re.compile(
     r"^([^\n:()]{1,42}?)(?:\s*\(([^)]*)\))?\s*:\s*(.+)$"
 )
@@ -92,6 +92,29 @@ def _sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+_TELUGU_EMOTION_HINTS: dict[str, str] = {
+    "సంతోషం": "happy",
+    "ఆనందం": "happy",
+    "బాధ": "sad",
+    "విచారం": "sad",
+    "కోపం": "angry",
+    "ఆశ్చర్యం": "surprised",
+    "భయం": "scared",
+    "ఆసక్తి": "curious",
+    "ఉత్సాహం": "excited",
+    "సిగ్గు": "shy",
+    "సిగ్గుపడుతూ": "shy",
+}
+
+_TELUGU_ACTION_HINTS: dict[str, str] = {
+    "నడక": "walking",
+    "నడుస్తూ": "walking",
+    "మాట": "talking",
+    "మాట్లాడుతూ": "talking",
+    "వింటూ": "listening",
+}
+
+
 def _parse_parenthetical_hints(hint_str: str | None) -> tuple[str | None, str | None, str | None]:
     if not hint_str:
         return None, None, None
@@ -99,8 +122,12 @@ def _parse_parenthetical_hints(hint_str: str | None) -> tuple[str | None, str | 
     for part in [p.strip().lower() for p in hint_str.split(",") if p.strip()]:
         if part.startswith("prop="):
             prop = part.split("=", 1)[1].strip()
-        elif part in {"happy", "sad", "angry", "curious", "surprised", "scared", "excited", "neutral"}:
+        elif part in {"happy", "sad", "angry", "curious", "surprised", "scared", "excited", "shy", "neutral"}:
             emo = part
+        elif part in _TELUGU_EMOTION_HINTS:
+            emo = _TELUGU_EMOTION_HINTS[part]
+        elif part in _TELUGU_ACTION_HINTS:
+            act = _TELUGU_ACTION_HINTS[part]
         else:
             act = part
     return emo, act, prop
@@ -140,7 +167,7 @@ def _parse_text_or_markdown(raw_text: str, *, language: str) -> tuple[str, str, 
         if ln.startswith("# ") and not title:
             title = ln[2:].strip()
             continue
-        if ln.lower().startswith("title:"):
+        if ln.lower().startswith("title:") or ln.startswith("శీర్షిక:"):
             title = ln.split(":", 1)[1].strip()
             continue
         if ln.lower().startswith("moral:") or ln.startswith("నీతి:"):
@@ -151,7 +178,7 @@ def _parse_text_or_markdown(raw_text: str, *, language: str) -> tuple[str, str, 
         if tag_m:
             k = tag_m.group(1).strip().lower().replace(" ", "_")
             v = tag_m.group(2).strip()
-            if k in ("background", "setting", "location"):
+            if k in ("background", "setting", "location", "నేపథ్యం", "స్థలం"):
                 cur_bg = v
             elif k == "lighting":
                 cur_light = v

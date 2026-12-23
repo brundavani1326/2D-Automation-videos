@@ -1,0 +1,232 @@
+{
+  "schema_version": "2.0",
+  "background_id": "forest_waterfall_ai_v3",
+  "display_name": "Forest Waterfall & Plunge Pool (AI V3)",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "location_type": "forest_waterfall",
+  "location_type_alias": "forest_waterfall",
+  "environment_type": "forest_waterfall",
+  "asset_format": "raster",
+  "source": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_waterfall_day_1920x1080.png",
+  "optional_4k_asset_path": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_waterfall_day_3840x2160.png",
+  "generation_provider": "image-generator-subagent",
+  "source_attribution": "Generated via StoryToon image-generator subagent (pending human review); not Magnific AI.",
+  "scene_description": "Tropical Indian forest waterfall cascading down moss-covered basalt rocks on the right side into a sparkling plunge pool with gentle mist, rounded river stones, lush foliage, and a wide dry walking terrace.",
+  "time_of_day": "day",
+  "lighting": "soft_daylight",
+  "narrative_tags": [
+    "forest_waterfall",
+    "conversation",
+    "walkable"
+  ],
+  "environmental_features": [
+    "waterfall_cascade",
+    "mossy_basalt_rocks",
+    "plunge_pool",
+    "mist",
+    "dry_walking_terrace"
+  ],
+  "landmarks": {
+    "waterfall": {
+      "x": 1465.0,
+      "y": 560.0,
+      "keep_tall_characters_clear": true,
+      "preferred_tall_character_side": "left"
+    },
+    "water": {
+      "x": 1120.0,
+      "y": 740.0
+    }
+  },
+  "style_consistency": {
+    "art_style": "2d_hand_painted_children_storybook",
+    "line_work": "warm_dark_brown_ink_clean_outlines",
+    "shading": "soft_cel_shading",
+    "palette": "rich_balanced_indian_tropical_forest",
+    "perspective": "16_9_side_view_animation_friendly",
+    "style_reference": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_pathway_morning_1920x1080.png",
+    "no_embedded_characters_or_text": true
+  },
+  "verified_visual_inspection": {
+    "visually_inspected": true,
+    "style_consistent_with_reference": true,
+    "zero_characters_or_text": true,
+    "verified_features": [
+      "waterfall_cascade",
+      "mossy_basalt_rocks",
+      "plunge_pool",
+      "mist",
+      "dry_walking_terrace"
+    ],
+    "human_approval_required": true
+  },
+  "walkable": true,
+  "conversation_suitability": {
+    "two_characters": true,
+    "three_characters": true,
+    "recommended_zones": [
+      "left",
+      "center",
+      "right"
+    ]
+  },
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "view_box": "0 0 1920 1080",
+    "source_width": 1920,
+    "source_height": 1080
+  },
+  "foreground_layer_path": null,
+  "ground_anchors": {
+    "default_y": 940.0,
+    "left": {
+      "x": 536.0,
+      "y": 940.0
+    },
+    "center": {
+      "x": 920.0,
+      "y": 940.0
+    },
+    "right": {
+      "x": 1304.0,
+      "y": 940.0
+    }
+  },
+  "ground_profile": {
+    "type": "flat_plane",
+    "default_y": 940.0,
+    "y_min": 910,
+    "y_max": 965
+  },
+  "placement_zones": {
+    "left": {
+      "x": 536.0,
+      "y": 940.0,
+      "perspective_scale": 0.98,
+      "safe_height_px": 705,
+      "depth_order": "mid"
+    },
+    "center": {
+      "x": 920.0,
+      "y": 940.0,
+      "perspective_scale": 1.0,
+      "safe_height_px": 715,
+      "depth_order": "mid"
+    },
+    "right": {
+      "x": 1304.0,
+      "y": 940.0,
+      "perspective_scale": 0.98,
+      "safe_height_px": 705,
+      "depth_order": "mid"
+    }
+  },
+  "walkable_area": {
+    "x_min": 320,
+    "x_max": 1520,
+    "y_min": 910,
+    "y_max": 965
+  },
+  "obstacle_areas": [
+    {
+      "id": "plunge_pool_water",
+      "x_min": 520,
+      "x_max": 1820,
+      "y_min": 660,
+      "y_max": 845,
+      "reason": "Waterfall plunge pool water"
+    },
+    {
+      "id": "right_waterfall_boulders",
+      "x_min": 1540,
+      "x_max": 1920,
+      "y_min": 650,
+      "y_max": 980,
+      "reason": "Right-side shoreline boulders & cliff base"
+    },
+    {
+      "id": "left_banyan_roots",
+      "x_min": 0,
+      "x_max": 310,
+      "y_min": 650,
+      "y_max": 1000,
+      "reason": "Left banyan tree trunk & roots"
+    }
+  ],
+  "character_scaling": {
+    "gajju_elephant": {
+      "base_stage_height_px": 700,
+      "min_scale": 0.68,
+      "max_scale": 1.18
+    },
+    "meenu_deer": {
+      "base_stage_height_px": 500,
+      "min_scale": 0.68,
+      "max_scale": 1.18
+    },
+    "chikki_squirrel": {
+      "base_stage_height_px": 270,
+      "min_scale": 0.68,
+      "max_scale": 1.18
+    },
+    "koko_monkey": {
+      "base_stage_height_px": 410,
+      "min_scale": 0.68,
+      "max_scale": 1.18
+    },
+    "ratio_gajju_to_chikki": 2.593,
+    "ratio_gajju_to_meenu": 1.4
+  },
+  "environmental_animations": {
+    "sunbeam_pulse": {
+      "target_id": "lighting",
+      "min_opacity": 0.85,
+      "max_opacity": 1.0,
+      "period_s": 8.0
+    }
+  },
+  "camera_limits": {
+    "min_zoom": 1.0,
+    "max_zoom": 1.25,
+    "max_pan_x": 100,
+    "max_pan_y": 60
+  },
+  "camera_safe_bounds": {
+    "x_min": 140,
+    "x_max": 1780,
+    "y_top_min": 75,
+    "y_bottom_max": 1035
+  },
+  "lighting_presets": {
+    "morning": {
+      "label": "Soft Morning Sunlight",
+      "sky_tint": "#FFF1C9",
+      "sky_tint_opacity": 0.1,
+      "beam_color": "#FFF6CE",
+      "beam_opacity": 0.22,
+      "ambient_tint": "#FFEBC2",
+      "ambient_opacity": 0.06
+    },
+    "day": {
+      "label": "Bright Enchanted Day",
+      "sky_tint": "#E3F6FF",
+      "sky_tint_opacity": 0.05,
+      "beam_color": "#FFFBEB",
+      "beam_opacity": 0.16,
+      "ambient_tint": "#FFFFFF",
+      "ambient_opacity": 0.02
+    },
+    "sunset": {
+      "label": "Golden Forest Sunset",
+      "sky_tint": "#FF9E64",
+      "sky_tint_opacity": 0.24,
+      "beam_color": "#FFD180",
+      "beam_opacity": 0.24,
+      "ambient_tint": "#EA7B4A",
+      "ambient_opacity": 0.1
+    }
+  },
+  "review_status": "pending_review",
+  "version": 3
+}

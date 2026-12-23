@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "count": 41,
+  "count": 37,
   "actions": [
     {
       "character_id": "chikki_squirrel",
@@ -537,264 +537,179 @@
       "review_status": "pending_review"
     },
     {
-      "character_id": "koko_monkey",
+      "character_id": "meenu_deer",
+      "action": "blinking",
+      "implementation_status": "implemented",
+      "animation_handler": "storytoon/animal_animation.py",
+      "rig_requirements": {
+        "rig_type": "quadruped_deer_svg"
+      },
+      "supported_directions": [
+        "left",
+        "right"
+      ],
+      "validation_results": {
+        "verified": true
+      },
+      "known_limitations": [],
+      "review_status": "pending_review"
+    },
+    {
+      "character_id": "meenu_deer",
+      "action": "ear_movement",
+      "implementation_status": "implemented",
+      "animation_handler": "storytoon/animal_animation.py",
+      "rig_requirements": {
+        "rig_type": "quadruped_deer_svg"
+      },
+      "supported_directions": [
+        "left",
+        "right"
+      ],
+      "validation_results": {
+        "verified": true
+      },
+      "known_limitations": [],
+      "review_status": "pending_review"
+    },
+    {
+      "character_id": "meenu_deer",
+      "action": "happy_reaction",
+      "implementation_status": "implemented",
+      "animation_handler": "storytoon/animal_animation.py",
+      "rig_requirements": {
+        "rig_type": "quadruped_deer_svg"
+      },
+      "supported_directions": [
+        "left",
+        "right"
+      ],
+      "validation_results": {
+        "verified": true
+      },
+      "known_limitations": [],
+      "review_status": "pending_review"
+    },
+    {
+      "character_id": "meenu_deer",
+      "action": "head_nodding",
+      "implementation_status": "implemented",
+      "animation_handler": "storytoon/animal_animation.py",
+      "rig_requirements": {
+        "rig_type": "quadruped_deer_svg"
+      },
+      "supported_directions": [
+        "left",
+        "right"
+      ],
+      "validation_results": {
+        "verified": true
+      },
+      "known_limitations": [],
+      "review_status": "pending_review"
+    },
+    {
+      "character_id": "meenu_deer",
+      "action": "idle",
+      "implementation_status": "implemented",
+      "animation_handler": "storytoon/animal_animation.py",
+      "rig_requirements": {
+        "rig_type": "quadruped_deer_svg"
+      },
+      "supported_directions": [
+        "left",
+        "right"
+      ],
+      "validation_results": {
+        "verified": true
+      },
+      "known_limitations": [],
+      "review_status": "pending_review"
+    },
+    {
+      "character_id": "meenu_deer",
+      "action": "running",
+      "implementation_status": "implemented",
+      "animation_handler": "storytoon/animal_animation.py",
+      "rig_requirements": {
+        "rig_type": "quadruped_deer_svg"
+      },
+      "supported_directions": [
+        "left",
+        "right"
+      ],
+      "validation_results": {
+        "verified": true
+      },
+      "known_limitations": [],
+      "review_status": "pending_review"
+    },
+    {
+      "character_id": "meenu_deer",
+      "action": "tail_movement",
+      "implementation_status": "implemented",
+      "animation_handler": "storytoon/animal_animation.py",
+      "rig_requirements": {
+        "rig_type": "quadruped_deer_svg"
+      },
+      "supported_directions": [
+        "left",
+        "right"
+      ],
+      "validation_results": {
+        "verified": true
+      },
+      "known_limitations": [],
+      "review_status": "pending_review"
+    },
+    {
+      "character_id": "meenu_deer",
+      "action": "talking",
+      "implementation_status": "implemented",
+      "animation_handler": "storytoon/animal_animation.py",
+      "rig_requirements": {
+        "rig_type": "quadruped_deer_svg"
+      },
+      "supported_directions": [
+        "left",
+        "right"
+      ],
+      "validation_results": {
+        "verified": true
+      },
+      "known_limitations": [],
+      "review_status": "pending_review"
+    },
+    {
+      "character_id": "meenu_deer",
       "action": "walking",
       "implementation_status": "implemented",
       "animation_handler": "storytoon/automation/movement_engine.py",
       "rig_requirements": {
-        "rig_type": "agile_monkey_pre_tailed_svg"
+        "rig_type": "quadruped_deer_svg"
       },
       "supported_directions": [
         "left",
         "right"
       ],
       "validation_results": {
-        "character_id": "koko_monkey",
-        "gait_type": "agile_biped_walk",
-        "frame_count": 326,
-        "duration_seconds": 10.867,
-        "background_ground_alignment_y": 935.0,
+        "character_id": "meenu_deer",
+        "gait_type": "quadruped_walk",
+        "frame_count": 96,
+        "duration_seconds": 3.2,
+        "background_ground_alignment_y": 940.0,
         "max_ground_penetration_px": 0.0,
         "max_step_lift_px": 4.8,
-        "max_foot_slide_px": 0.353,
-        "max_joint_delta_deg_per_frame": 9.75,
+        "max_foot_slide_px": 0.062,
+        "max_joint_delta_deg_per_frame": 3.25,
         "facing_mismatches": 0,
         "ground_y_violations": 0,
         "zero_velocity_limb_violations": 0,
-        "chikki_excessive_jump": false,
         "passed": true
       },
       "known_limitations": [
-        "2D flat clearing walk plane; multi-level tree-branch walking remains separate from ground walk."
+        "2D orthographic horizontal ground plane; steep slopes/stairs unsupported."
       ],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "gajju_elephant",
-      "action": "state_turning",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "gajju_elephant",
-      "action": "state_talking",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "gajju_elephant",
-      "action": "state_listening",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "gajju_elephant",
-      "action": "state_reacting",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "chikki_squirrel",
-      "action": "state_turning",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "chikki_squirrel",
-      "action": "state_talking",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "chikki_squirrel",
-      "action": "state_listening",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "chikki_squirrel",
-      "action": "state_reacting",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "koko_monkey",
-      "action": "state_turning",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "koko_monkey",
-      "action": "state_talking",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "koko_monkey",
-      "action": "state_listening",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
-      "review_status": "pending_review"
-    },
-    {
-      "character_id": "koko_monkey",
-      "action": "state_reacting",
-      "implementation_status": "implemented",
-      "animation_handler": "storytoon/automation/animation_state_machine.py",
-      "rig_requirements": {
-        "rig_type": "generic_animal_svg"
-      },
-      "supported_directions": [
-        "left",
-        "right"
-      ],
-      "validation_results": {
-        "verified": true,
-        "conversation_validation_passed": true
-      },
-      "known_limitations": [],
       "review_status": "pending_review"
     }
   ]

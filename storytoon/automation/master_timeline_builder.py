@@ -22,6 +22,7 @@ from storytoon.automation.automatic_lip_sync import compute_dialogue_lip_sync_tr
 from storytoon.automation.background_engine import (
     evaluate_environmental_layer_transforms,
     evaluate_ground_y,
+    validate_walk_path,
 )
 from storytoon.automation.camera_engine import CameraShotSpec, evaluate_camera_shot
 from storytoon.automation.config_schemas import ScriptApprovalRecord
@@ -57,6 +58,14 @@ def build_master_timeline_bundle(
     dry_run: bool = False,
     db_path: Path | str = DEFAULT_DB_PATH,
     base_root: Path = ROOT,
+    quota_manager: Any | None = None,
+    job_id: str | None = None,
+    max_api_budget: int | None = None,
+    allocated_models: dict[str, str] | None = None,
+    allow_mid_episode_fallback: bool = False,
+    headroom_rpd: int | None = None,
+    cancel_check: Any | None = None,
+    checkpoint_callback: Any | None = None,
 ) -> dict[str, Any]:
     """Convert any Phase 6 resolved plan (or script/blueprint) into a synchronized 30 FPS master timeline."""
     if isinstance(resolved_or_source, dict) and "resolved_scene_plan" in resolved_or_source:
@@ -97,6 +106,14 @@ def build_master_timeline_bundle(
             output_audio_dir=audio_dir,
             api_authorized=api_authorized,
             mock_genai_client=mock_genai_client,
+            quota_manager=quota_manager,
+            job_id=job_id,
+            max_api_budget=max_api_budget,
+            allocated_models=allocated_models,
+            allow_mid_episode_fallback=allow_mid_episode_fallback,
+            headroom_rpd=headroom_rpd,
+            cancel_check=cancel_check,
+            checkpoint_callback=checkpoint_callback,
         )
         cache_report = {
             "story_id": story_id,
@@ -119,6 +136,24 @@ def build_master_timeline_bundle(
                 if not e.get("wav_path")
             ],
         }
+
+        if audio_manifest.get("paused_for_quota"):
+            return {
+                "completed": False,
+                "paused_for_quota": True,
+                "reason": "quota_exhausted",
+                "quota_pause": audio_manifest.get("quota_pause"),
+                "resolved_scene_plan": plan,
+                "audio_manifest": audio_manifest,
+                "speech_cache_report": cache_report,
+                "audio_validation_report": None,
+                "dialogue_timing": None,
+                "subtitles": None,
+                "mix_result": None,
+                "master_timeline": None,
+                "timeline_validation_report": None,
+                "output_dir": run_out_dir.as_posix(),
+            }
 
         if cache_report["missing_lines"]:
             audio_val = validate_audio_manifest_and_mix(audio_manifest=audio_manifest, base_root=base_root)
@@ -161,6 +196,7 @@ def build_master_timeline_bundle(
             mix_result=mix_result,
             fps=fps,
             base_root=base_root,
+            db_path=db_path,
         )
 
         if not dry_run:
@@ -194,6 +230,171 @@ def build_master_timeline_bundle(
             "output_dir": run_out_dir.as_posix(),
         }
 
+def _pick_safe_turn_walk_target(
+    *,
+    cid: str,
+    cur_x: float,
+    other_xs: list[float],
+    partner_center_x: float,
+    bg_meta: dict[str, Any],
+) -> tuple[float, str] | None:
+    """Choose a short obstacle-free walk target staying >=230px clear of stationary partners & facing partners."""
+    wa = bg_meta["walkable_area"]
+    x_min = float(wa["x_min"]) + 28.0
+    x_max = float(wa["x_max"]) - 28.0
+    if x_max <= x_min:
+        return None
+    # Walk toward partner side or center opening so facing stays natural AND aligned with partners
+    pref_dir = "right" if partner_center_x >= cur_x - 25.0 else "left"
+    step_candidates = [125.0, 90.0, 64.0, 48.0]
+    dirs = [pref_dir, ("left" if pref_dir == "right" else "right")]
+    for d in dirs:
+        sign = 1.0 if d == "right" else -1.0
+        for step in step_candidates:
+            cand = round(max(x_min, min(x_max, cur_x + sign * step)), 2)
+            if abs(cand - cur_x) < 42.0:
+                continue
+            # Preserve safe >= 205px spacing from all non-walking peers so characters never overlap
+            if any(abs(cand - ox) < 205.0 for ox in other_xs):
+                continue
+            # If speaking while walking, ensure at least one partner remains in front of walking direction
+            if other_xs and not any((ox >= cand - 15.0 if d == "right" else ox <= cand + 15.0) for ox in other_xs):
+                continue
+            if validate_walk_path(bg_meta, x0=cur_x, x1=cand)["valid"]:
+                return cand, d
+    return None
+
+
+def _build_scene_camera_shots(
+    *,
+    sid: str,
+    bid: str,
+    cam_type: str,
+    sc_start: float,
+    sc_end: float,
+    sc_events: list[dict[str, Any]],
+    sc_tracks: dict[str, list[StateSegment]],
+) -> list[CameraShotSpec]:
+    """Generate smooth beat-aligned camera shots subtly emphasizing speaker or scenic subject."""
+    if not sc_events or sc_end - sc_start < 1.2:
+        return [
+            CameraShotSpec(
+                shot_id=f"{sid}_shot",
+                shot_type=cam_type,
+                background_id=bid,
+                start_s=sc_start,
+                end_s=sc_end,
+                start_zoom=1.0,
+                end_zoom=1.06 if cam_type in ("slow_zoom", "medium_conversation") else 1.0,
+                start_pan_x=-14.0 if cam_type in ("pan", "establishing_pan") else 0.0,
+                end_pan_x=14.0 if cam_type in ("pan", "establishing_pan") else 0.0,
+            )
+        ]
+
+    # Sample representative actor center per turn
+    def _mid_x(cid: str, t_mid: float) -> float:
+        segs = sc_tracks.get(cid, [])
+        for seg in segs:
+            if seg.start_s <= t_mid <= seg.end_s:
+                return 0.5 * (seg.x0 + seg.x1)
+        return segs[0].x0 if segs else 960.0
+
+    shots: list[CameraShotSpec] = []
+    cur_t = sc_start
+    cur_z = 1.0
+    cur_px = -12.0 if cam_type in ("pan", "establishing_pan") else 0.0
+
+    first_es = float(sc_events[0]["start_s"])
+    if first_es > cur_t + 0.15:
+        shots.append(
+            CameraShotSpec(
+                shot_id=f"{sid}_intro_shot",
+                shot_type=cam_type,
+                background_id=bid,
+                start_s=cur_t,
+                end_s=first_es,
+                start_zoom=cur_z,
+                end_zoom=1.02,
+                start_pan_x=cur_px,
+                end_pan_x=0.0,
+            )
+        )
+        cur_t = first_es
+        cur_z = 1.02
+        cur_px = 0.0
+
+    for idx, ev in enumerate(sc_events):
+        es = float(ev["start_s"])
+        ee = float(ev["end_s"])
+        next_t = float(sc_events[idx + 1]["start_s"]) if idx + 1 < len(sc_events) else ee
+        shot_end = max(ee, next_t) if idx + 1 < len(sc_events) else ee
+        if es > cur_t + 0.05:
+            shots.append(
+                CameraShotSpec(
+                    shot_id=f"{sid}_gap_{idx}",
+                    shot_type="static_wide",
+                    background_id=bid,
+                    start_s=cur_t,
+                    end_s=es,
+                    start_zoom=cur_z,
+                    end_zoom=cur_z,
+                    start_pan_x=cur_px,
+                    end_pan_x=cur_px,
+                )
+            )
+            cur_t = es
+
+        spk = ev["speaker_id"]
+        lm_pt = ev.get("look_target_point")
+        if spk == "narrator":
+            tgt_z = 1.01
+            tgt_px = (960.0 - float(lm_pt[0])) * 0.10 if lm_pt else 0.0
+            st_type = "static_wide"
+        elif lm_pt:
+            focus_x = 0.6 * _mid_x(spk, 0.5 * (es + ee)) + 0.4 * float(lm_pt[0])
+            tgt_z = 1.06
+            tgt_px = max(-45.0, min(45.0, (960.0 - focus_x) * 0.14))
+            st_type = "medium_conversation"
+        else:
+            tgt_z = 1.07
+            tgt_px = max(-45.0, min(45.0, (960.0 - _mid_x(spk, 0.5 * (es + ee))) * 0.14))
+            st_type = "medium_conversation"
+
+        if shot_end > cur_t + 0.02:
+            shots.append(
+                CameraShotSpec(
+                    shot_id=f"{sid}_turn_{ev['turn_id']}",
+                    shot_type=st_type,
+                    background_id=bid,
+                    start_s=cur_t,
+                    end_s=shot_end,
+                    start_zoom=cur_z,
+                    end_zoom=round(tgt_z, 3),
+                    start_pan_x=cur_px,
+                    end_pan_x=round(tgt_px, 2),
+                )
+            )
+            cur_t = shot_end
+            cur_z = round(tgt_z, 3)
+            cur_px = round(tgt_px, 2)
+
+    if cur_t < sc_end - 0.02:
+        shots.append(
+            CameraShotSpec(
+                shot_id=f"{sid}_outro_shot",
+                shot_type="static_wide",
+                background_id=bid,
+                start_s=cur_t,
+                end_s=sc_end,
+                start_zoom=cur_z,
+                end_zoom=1.0,
+                start_pan_x=cur_px,
+                end_pan_x=0.0,
+            )
+        )
+    return shots
+
+
 def _assemble_and_validate_master_timeline(
     *,
     plan: dict[str, Any],
@@ -205,6 +406,7 @@ def _assemble_and_validate_master_timeline(
     mix_result: dict[str, Any],
     fps: int,
     base_root: Path,
+    db_path: Path | str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Assemble continuous 30 FPS character/camera/lip-sync frames and run full schema & audio validation."""
     story_id = plan["story_id"]
@@ -218,11 +420,11 @@ def _assemble_and_validate_master_timeline(
     for sp in timing["scene_spans"]:
         bid = sp["background_id"]
         if bid not in bg_meta_cache:
-            _, bg_meta_cache[bid] = load_background(bid, base_root=base_root)
+            _, bg_meta_cache[bid] = load_background(bid, base_root=base_root, db_path=db_path)
 
     # Construct continuous tracks per participant per scene & evaluate at 30 FPS
     tracks_by_scene: dict[str, dict[str, list[StateSegment]]] = {}
-    shots_by_scene: dict[str, CameraShotSpec] = {}
+    shots_by_scene: dict[str, list[CameraShotSpec]] = {}
     all_walk_trajs: dict[str, Any] = {}
 
     for sp in timing["scene_spans"]:
@@ -241,11 +443,16 @@ def _assemble_and_validate_master_timeline(
         cur_x = {cid: float(pos_map[cid]["start_x"]) for cid in cids}
         cur_f = {cid: str(sc["facing_targets"].get(cid, "right")) for cid in cids}
 
-        # Walk-in segment ending cleanly before first spoken beat
+        # Only execute scene-opening walk-in if no later dialogue turn in this scene handles walking directly
+        sc_ev_list = events_by_scene.get(sid, [])
+        has_turn_walk = any(
+            str(e.get("executable_action") or e.get("action") or "").lower() == "walking"
+            for e in sc_ev_list
+        )
         content_start = float(walk_end if walk_end else sc_start)
         if walk_end and content_start > sc_start:
             for cid in cids:
-                w = walk_map.get(cid)
+                w = None if has_turn_walk else walk_map.get(cid)
                 dx = float(w["x1"]) if w else cur_x[cid]
                 gy = evaluate_ground_y(bg_meta, dx)
                 if w and abs(dx - cur_x[cid]) > 2.0:
@@ -265,12 +472,14 @@ def _assemble_and_validate_master_timeline(
                             x0=cur_x[cid], x1=cur_x[cid], y=gy, facing=cur_f[cid], emotion="neutral",
                         )
                     )
-            all_walk_trajs[sid] = walk_map
+            if not has_turn_walk:
+                all_walk_trajs[sid] = dict(walk_map)
 
-        # Dialogue & inter-line listening beats
+        # Synchronized per-turn dialogue, walking, turning, & reacting beats
         cursor = content_start
         for ev in events_by_scene.get(sid, []):
             es, ee = float(ev["start_s"]), float(ev["end_s"])
+            dur_turn = max(0.05, ee - es)
             if es > cursor:
                 for cid in cids:
                     sc_tracks[cid].append(
@@ -280,24 +489,172 @@ def _assemble_and_validate_master_timeline(
                             facing=cur_f[cid], emotion="neutral",
                         )
                     )
+
             spk = ev["speaker_id"]
             fmap = ev.get("facing_map", {})
+            exe_act = str(ev.get("executable_action") or ev.get("action") or ("idle" if spk == "narrator" else "talking")).lower()
+            gst = str(ev.get("gesture") or "default")
+            lm_pt = ev.get("look_target_point")
+            tgt_partner = ev.get("target_partner_id")
+
+            # Compute desired facing & look targets per cast member for this beat
+            desired_f: dict[str, str] = {}
             for cid in cids:
-                f_use = fmap.get(cid) or (
-                    compute_facing_direction(actor_x=cur_x[cid], partner_x=cur_x[spk])
-                    if (spk in cur_x and cid != spk)
-                    else cur_f[cid]
+                if spk == "narrator":
+                    if lm_pt:
+                        desired_f[cid] = "right" if float(lm_pt[0]) > cur_x[cid] + 20.0 else (
+                            "left" if float(lm_pt[0]) < cur_x[cid] - 20.0 else cur_f[cid]
+                        )
+                    else:
+                        desired_f[cid] = cur_f[cid]
+                else:
+                    if cid in fmap:
+                        desired_f[cid] = fmap[cid]
+                    elif cid == spk:
+                        partner = tgt_partner if (tgt_partner in cur_x and tgt_partner != spk) else next(
+                            (p for p in cids if p != spk), None
+                        )
+                        desired_f[cid] = (
+                            compute_facing_direction(actor_x=cur_x[cid], partner_x=cur_x[partner])
+                            if partner
+                            else cur_f[cid]
+                        )
+                    else:
+                        desired_f[cid] = (
+                            compute_facing_direction(actor_x=cur_x[cid], partner_x=cur_x[spk])
+                            if spk in cur_x
+                            else cur_f[cid]
+                        )
+
+            # Plan turn-synchronized walk target ONLY when executable_action == "walking"
+            walk_target: tuple[float, str] | None = None
+            if exe_act == "walking" and spk in cur_x and dur_turn >= 1.2:
+                others_xs = [cur_x[c] for c in cids if c != spk]
+                partner_center = sum(others_xs) / max(1, len(others_xs)) if others_xs else 960.0
+                walk_target = _pick_safe_turn_walk_target(
+                    cid=spk,
+                    cur_x=cur_x[spk],
+                    other_xs=others_xs,
+                    partner_center_x=partner_center,
+                    bg_meta=bg_meta,
                 )
-                cur_f[cid] = f_use
-                st = "talking" if cid == spk else "listening"
-                emo = ev["emotion"] if cid == spk else ("happy" if ev["emotion"] in ("happy", "excited") else "neutral")
-                sc_tracks[cid].append(
-                    StateSegment(
-                        state=st, start_s=es, end_s=ee,
-                        x0=cur_x[cid], x1=cur_x[cid], y=evaluate_ground_y(bg_meta, cur_x[cid]),
-                        facing=f_use, emotion=emo,
+
+            for cid in cids:
+                emo_use = ev["emotion"] if cid == spk else (
+                    "happy" if ev["emotion"] in ("happy", "excited") else (
+                        "curious" if ev["emotion"] in ("curious", "surprised") else "neutral"
                     )
                 )
+                extra_info = {"executable_action": exe_act, "semantic_action": ev.get("semantic_action")}
+
+                if cid == spk and walk_target is not None:
+                    dest_x, wdir = walk_target
+                    walk_dur = min(2.2, dur_turn * 0.65)
+                    w_end = round(es + walk_dur, 4)
+                    gy_w = evaluate_ground_y(bg_meta, dest_x)
+                    sc_tracks[cid].append(
+                        StateSegment(
+                            state="walking", start_s=es, end_s=w_end,
+                            x0=cur_x[cid], x1=dest_x, y=gy_w, facing=wdir,
+                            emotion=emo_use, gesture=gst, extra=extra_info,
+                        )
+                    )
+                    all_walk_trajs[f"{sid}_{ev['turn_id']}_{cid}"] = {
+                        "x0": cur_x[cid], "x1": dest_x, "y": gy_w, "start_s": es, "end_s": w_end,
+                    }
+                    cur_x[cid] = dest_x
+                    cur_f[cid] = wdir
+                    # Update post-walk facing cleanly if desired_f differs while remaining stationary
+                    post_f = desired_f[cid]
+                    if others := [c for c in cids if c != cid]:
+                        post_f = compute_facing_direction(actor_x=cur_x[cid], partner_x=cur_x[others[0]])
+                    cur_f[cid] = post_f
+                    if w_end < ee - 0.05:
+                        sc_tracks[cid].append(
+                            StateSegment(
+                                state="talking", start_s=w_end, end_s=ee,
+                                x0=cur_x[cid], x1=cur_x[cid], y=gy_w,
+                                facing=post_f, emotion=emo_use, gesture=gst, extra=extra_info,
+                            )
+                        )
+                    continue
+
+                f_use = desired_f[cid]
+                gy_now = evaluate_ground_y(bg_meta, cur_x[cid])
+                need_turn = (f_use != cur_f[cid]) and dur_turn >= 0.65
+                turn_end = round(min(ee, es + 0.28), 4) if need_turn else es
+                if need_turn:
+                    sc_tracks[cid].append(
+                        StateSegment(
+                            state="turning", start_s=es, end_s=turn_end,
+                            x0=cur_x[cid], x1=cur_x[cid], y=gy_now,
+                            facing=f_use, turn_from_facing=cur_f[cid], target_facing=f_use,
+                            emotion=emo_use, gesture=gst, extra=extra_info,
+                        )
+                    )
+                cur_f[cid] = f_use
+                rem_start = turn_end
+                if rem_start >= ee - 0.01:
+                    continue
+
+                if cid == spk:
+                    if exe_act in ("reacting", "happy_reaction", "tail_movement") and (ee - rem_start) >= 0.7:
+                        react_end = round(min(ee, rem_start + min(1.5, (ee - rem_start) * 0.55)), 4)
+                        sc_tracks[cid].append(
+                            StateSegment(
+                                state="reacting", start_s=rem_start, end_s=react_end,
+                                x0=cur_x[cid], x1=cur_x[cid], y=gy_now,
+                                facing=f_use, emotion=emo_use, gesture=gst, extra=extra_info,
+                            )
+                        )
+                        if react_end < ee - 0.05:
+                            sc_tracks[cid].append(
+                                StateSegment(
+                                    state="talking", start_s=react_end, end_s=ee,
+                                    x0=cur_x[cid], x1=cur_x[cid], y=gy_now,
+                                    facing=f_use, emotion=emo_use, gesture=gst, extra=extra_info,
+                                )
+                            )
+                    else:
+                        sc_tracks[cid].append(
+                            StateSegment(
+                                state="talking", start_s=rem_start, end_s=ee,
+                                x0=cur_x[cid], x1=cur_x[cid], y=gy_now,
+                                facing=f_use, emotion=emo_use, gesture=gst, extra=extra_info,
+                            )
+                        )
+                else:
+                    # Non-speaking listener gently reacts when speaker reacts excitedly or nods in listening
+                    lst_state = (
+                        "reacting"
+                        if (exe_act in ("happy_reaction",) or ev["emotion"] in ("excited", "surprised")) and (ee - rem_start) >= 0.8
+                        else "listening"
+                    )
+                    if lst_state == "reacting":
+                        react_end = round(min(ee, rem_start + 1.1), 4)
+                        sc_tracks[cid].append(
+                            StateSegment(
+                                state="reacting", start_s=rem_start, end_s=react_end,
+                                x0=cur_x[cid], x1=cur_x[cid], y=gy_now,
+                                facing=f_use, emotion=emo_use, gesture="curious" if ev["emotion"] == "surprised" else "happy_nod",
+                            )
+                        )
+                        if react_end < ee - 0.05:
+                            sc_tracks[cid].append(
+                                StateSegment(
+                                    state="listening", start_s=react_end, end_s=ee,
+                                    x0=cur_x[cid], x1=cur_x[cid], y=gy_now,
+                                    facing=f_use, emotion=emo_use,
+                                )
+                            )
+                    else:
+                        sc_tracks[cid].append(
+                            StateSegment(
+                                state="listening", start_s=rem_start, end_s=ee,
+                                x0=cur_x[cid], x1=cur_x[cid], y=gy_now,
+                                facing=f_use, emotion=emo_use,
+                            )
+                        )
             cursor = ee
 
         if cursor < sc_end:
@@ -312,16 +669,14 @@ def _assemble_and_validate_master_timeline(
         tracks_by_scene[sid] = sc_tracks
 
         cam_type = sc.get("camera_configuration", {}).get("shot_type", "static_wide")
-        shots_by_scene[sid] = CameraShotSpec(
-            shot_id=f"{sid}_shot",
-            shot_type=cam_type,
-            background_id=bid,
-            start_s=sc_start,
-            end_s=sc_end,
-            start_zoom=1.0,
-            end_zoom=1.08 if cam_type in ("slow_zoom", "medium_conversation") else 1.0,
-            start_pan_x=-16.0 if cam_type in ("pan", "establishing_pan") else 0.0,
-            end_pan_x=16.0 if cam_type in ("pan", "establishing_pan") else 0.0,
+        shots_by_scene[sid] = _build_scene_camera_shots(
+            sid=sid,
+            bid=bid,
+            cam_type=cam_type,
+            sc_start=sc_start,
+            sc_end=sc_end,
+            sc_events=events_by_scene.get(sid, []),
+            sc_tracks=sc_tracks,
         )
 
     total_frames = int(timing["total_frames"])
@@ -372,14 +727,26 @@ def _assemble_and_validate_master_timeline(
 
             others = [c for c in cids if c != cid]
             tgt_cid = spk_id if (spk_id in eval_poses and spk_id != cid) else (others[0] if others else None)
+            lm_pt = active_ev.get("look_target_point") if active_ev else None
+            # Direct eyes toward scenic landmark when actor faces that side cleanly; else lock partner eye contact
+            use_landmark_gaze = bool(
+                lm_pt
+                and (
+                    (pose["facing"] == "right" and float(lm_pt[0]) >= float(pose["x"]))
+                    or (pose["facing"] == "left" and float(lm_pt[0]) <= float(pose["x"]))
+                )
+                and (cid == spk_id or spk_id == "narrator")
+            )
+            gaze_tx = float(lm_pt[0]) if use_landmark_gaze else (eval_poses[tgt_cid]["x"] if tgt_cid else None)
+            gaze_ty = float(lm_pt[1]) if use_landmark_gaze else (eval_poses[tgt_cid]["y"] if tgt_cid else None)
             gaze = compute_conversational_gaze(
                 actor_id=cid,
                 actor_x=pose["x"],
                 actor_y=pose["y"],
                 actor_facing=pose["facing"],
                 target_id=tgt_cid,
-                target_x=eval_poses[tgt_cid]["x"] if tgt_cid else None,
-                target_y=eval_poses[tgt_cid]["y"] if tgt_cid else None,
+                target_x=gaze_tx,
+                target_y=gaze_ty,
             )
             c_info = plan["selected_characters"].get(cid, {})
             emo_now = pose["emotion"]
@@ -414,6 +781,10 @@ def _assemble_and_validate_master_timeline(
                 "height": 420.0 * float(pose["scale"]),
             })
 
+        active_shot = next(
+            (sh for sh in shots_by_scene[sid] if sh.start_s <= t <= sh.end_s),
+            shots_by_scene[sid][-1],
+        )
         frames_out.append({
             "frame": f_idx,
             "time_seconds": round(t, 4),
@@ -422,7 +793,7 @@ def _assemble_and_validate_master_timeline(
             "lighting_preset": sp["lighting_preset"],
             "speaker_id": spk_id,
             "subtitle": subtitle_txt,
-            "camera": evaluate_camera_shot(bg_meta, shots_by_scene[sid], t, character_boxes=draw_boxes),
+            "camera": evaluate_camera_shot(bg_meta, active_shot, t, character_boxes=draw_boxes),
             "env_state": evaluate_environmental_layer_transforms(bg_meta, t, enabled=env_anims_enabled, intensity=0.85),
             "characters": chars_frame,
         })

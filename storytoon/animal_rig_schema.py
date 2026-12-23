@@ -21,9 +21,6 @@ CATEGORY_REQUIRED_GROUPS: dict[str, tuple[str, ...]] = {
         "eyes",
         "eyebrows",
         "mouth",
-        "trunk_base",
-        "trunk_mid",
-        "trunk_tip",
         "front_left_leg",
         "front_right_leg",
         "back_left_leg",
@@ -48,6 +45,8 @@ CATEGORY_REQUIRED_GROUPS: dict[str, tuple[str, ...]] = {
     ),
 }
 
+QUADRUPED_TRUNK_GROUPS: tuple[str, ...] = ("trunk_base", "trunk_mid", "trunk_tip")
+
 STANDARD_ANIMAL_EMOTIONS: tuple[str, ...] = (
     "neutral",
     "happy",
@@ -58,6 +57,8 @@ STANDARD_ANIMAL_EMOTIONS: tuple[str, ...] = (
     "curious",
     "excited",
 )
+
+EXTENDED_ANIMAL_EMOTIONS: tuple[str, ...] = (*STANDARD_ANIMAL_EMOTIONS, "shy")
 
 STANDARD_MOUTH_SHAPES: tuple[str, ...] = (
     "neutral",
@@ -268,7 +269,17 @@ def validate_animal_rig_metadata(
                 errors.append(f"rotation_limits.{r_key}: min_deg > max_deg")
 
         cat = data.get("character_category")
-        req_groups = CATEGORY_REQUIRED_GROUPS.get(cat, ())
+        req_groups = tuple(CATEGORY_REQUIRED_GROUPS.get(cat, ()))
+        if cat == "quadruped":
+            rig_type_l = str(data.get("rig_type", "")).lower()
+            species_l = str(data.get("species", "")).lower()
+            has_trunk_flag = data.get("has_trunk")
+            if has_trunk_flag is None:
+                needs_trunk = ("trunk" in rig_type_l) or ("elephant" in species_l) or (data.get("character_id") == "gajju_elephant")
+            else:
+                needs_trunk = bool(has_trunk_flag)
+            if needs_trunk:
+                req_groups = (*req_groups, *QUADRUPED_TRUNK_GROUPS)
         declared_groups = set(data.get("body_part_groups") or [])
         missing_declared = [g for g in req_groups if g not in declared_groups]
         if missing_declared:

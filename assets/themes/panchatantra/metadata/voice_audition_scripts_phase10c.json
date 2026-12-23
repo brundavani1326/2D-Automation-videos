@@ -1,0 +1,148 @@
+{
+  "schema_version": "1.0",
+  "phase": "10C",
+  "exclusive_provider": "google_gemini_tts",
+  "edge_tts_disabled": true,
+  "required_emotions": [
+    "happy",
+    "curious",
+    "surprised",
+    "gentle_sadness",
+    "excited",
+    "calm_conversation"
+  ],
+  "characters": [
+    {
+      "speaker_id": "narrator",
+      "voice_id": "sulafat",
+      "voice_profiles": {"en": "narrator_gemini_en", "te": "narrator_gemini_te"},
+      "compatible_models": {"en": "gemini-2.5-flash-preview-tts", "te": "gemini-3.1-flash-tts-preview"},
+      "delivery_target": "Warm, soothing, rhythmic traditional Indian storybook narrator with natural dramatic pauses.",
+      "auditions": {
+        "happy": {
+          "en": "Morning sunlight sparkles softly across the green leaves as the three friends greet the waking forest.",
+          "te": "పచ్చని ఆకులపై ఉదయపు వెలుగు మెరుస్తుంటే, ముగ్గురు నేస్తాలు అడవికి నవ్వుతూ శుభోదయం చెప్పారు."
+        },
+        "curious": {
+          "en": "Wait a moment—what is that gentle whispering sound drifting softly through the tall bamboo grove?",
+          "te": "ఒక్క నిమిషం ఆగండి—ఆ ఎత్తైన వెదురు వనంలో నుంచి వినిపిస్తున్న మెల్లని గుసగుస శబ్దం ఏమిటబ్బా?"
+        },
+        "surprised": {
+          "en": "Oh my! Even the quiet little river paused to listen when the giant banyan leaves began to shimmer.",
+          "te": "అయ్యో! పెద్ద మర్రి ఆకులు మెరియడం చూసి, నెమ్మదిగా పారే నది కూడా ఒక్క క్షణం ఆగి వినసాగింది."
+        },
+        "gentle_sadness": {
+          "en": "When unkind words lingered in the clearing, even the warm breeze grew quiet and the little flowers drooped.",
+          "te": "కఠినమైన మాటలు అడవిలో వినిపించినప్పుడు, చల్లని గాలి కూడా మౌనమై చిన్న పూలు వాలిపోయాయి."
+        },
+        "excited": {
+          "en": "Soon, laughter echoed happily from riverbank to hilltop as every friend discovered the joy of listening!",
+          "te": "వెంటనే నది ఒడ్డు నుండి కొండ శిఖరం వరకు నవ్వులు ప్రతిధ్వనించాయి—వినడంలో ఉన్న ఆనందం అందరికీ తెలిసింది!"
+        },
+        "calm_conversation": {
+          "en": "And so the forest reminded them gently: true strength shines brightest through kindness and patience.",
+          "te": "అలాగే అడవి వారికి నెమ్మదిగా గుర్తుచేసింది: నిజమైన బలం దయలో, ఓపికలోనే మెరుస్తుంది."
+        }
+      }
+    },
+    {
+      "speaker_id": "gajju_elephant",
+      "voice_id": "achird",
+      "voice_profiles": {"en": "gajju_gemini_en", "te": "gajju_gemini_te"},
+      "compatible_models": {"en": "gemini-2.5-flash-preview-tts", "te": "gemini-2.5-flash-preview-tts"},
+      "delivery_target": "Calm, warm, supportive young elephant—friendly, slightly deep, innocent, never harsh.",
+      "auditions": {
+        "happy": {
+          "en": "Good morning, friends! Walking slowly together along this soft grassy path makes my whole day bright.",
+          "te": "శుభోదయం నేస్తాలారా! ఇలా పచ్చని దారిలో అందరం నెమ్మదిగా నడుస్తుంటే నా మనసంతా ఆనందంగా ఉంది."
+        },
+        "curious": {
+          "en": "Hmm, Chikki, listen closely—why do the bamboo leaves sound like they are humming a soft song?",
+          "te": "హ్మ్ చిక్కీ, కాస్త జాగ్రత్తగా విను—ఆ వెదురు ఆకులు మెల్లగా పాట పాడుతున్నట్లు ఎందుకు వినిపిస్తున్నాయి?"
+        },
+        "surprised": {
+          "en": "Oh! Look at the clear river pebbles sparkling underneath the morning ripples—I never noticed them before!",
+          "te": "అరే! ఉదయపు అలల కింద మెరుస్తున్న నది గులకరాళ్లను చూడు—నేను ఇంతకుముందు వాటిని గమనించనేలేదు!"
+        },
+        "gentle_sadness": {
+          "en": "Oh dear, I did not mean to boast or hurt your feelings. Forgive me, little friend, let us talk calmly.",
+          "te": "అయ్యో, గర్వంగా మాట్లాడి నీ మనసు నొప్పించాలని అనుకోలేదు. నన్ను క్షమించు నేస్తం, నెమ్మదిగా మాట్లాడుకుందాం."
+        },
+        "excited": {
+          "en": "Hurray! Let us sit on the sunset hill together and watch the sky turn warm gold and rose!",
+          "te": "భలే! అందరం కలిసి సూర్యాస్తమయ కొండపై కూర్చుని బంగారు ఆకాశాన్ని చూద్దాం పదండి!"
+        },
+        "calm_conversation": {
+          "en": "Every creature in our forest brings a gentle gift, whether big like my ears or swift like your paws.",
+          "te": "మన అడవిలో ఉన్న ప్రతి ప్రాణికి ఒక ప్రత్యేకమైన మంచి గుణం ఉంటుంది—పెద్దవైనా, చిన్నవైనా అన్నీ ముఖ్యమే."
+        }
+      }
+    },
+    {
+      "speaker_id": "chikki_squirrel",
+      "voice_id": "leda",
+      "voice_profiles": {"en": "chikki_gemini_en", "te": "chikki_gemini_te"},
+      "compatible_models": {"en": "gemini-2.5-flash-preview-tts", "te": "gemini-3.1-flash-tts-preview"},
+      "delivery_target": "Cheerful, curious, bright, articulate young squirrel without shrill pitch.",
+      "auditions": {
+        "happy": {
+          "en": "What a lovely breeze! Even the tiny lotus buds near the quiet riverbank look happy to see us!",
+          "te": "ఎంత చల్లని గాలి వస్తోందో! నది ఒడ్డున ఉన్న చిన్న తామర మొగ్గలు కూడా మనల్ని చూసి నవ్వుతున్నాయి!"
+        },
+        "curious": {
+          "en": "Tell me, River, do you ever get tired of carrying fallen leaves and thirsty pebbles every single day?",
+          "te": "చెప్పు నదీ, రోజూ రాలిన ఆకులను, రాళ్లను మోసుకెళ్తూ నీకు ఎప్పుడూ అలసట రాదా?"
+        },
+        "surprised": {
+          "en": "Ooh! Look how clear the water stays even when twigs splash into the shallow edge!",
+          "te": "అయ్యో చూడండి! చిన్న కొమ్మలు నీటిలో పడినా కూడా ఆ నీరు ఎంత స్వచ్ఛంగా మెరుస్తోందో!"
+        },
+        "gentle_sadness": {
+          "en": "Oh no, when friends argue about who is greatest, the whole forest pathway feels a little lonely.",
+          "te": "అయ్యో, ఎవరు గొప్ప అని నేస్తాలు వాదించుకుంటే, ఈ అడవి దారి అంతా ఎంతో నిశ్శబ్దంగా అనిపిస్తుంది."
+        },
+        "excited": {
+          "en": "Gajju, Koko, come see! The golden sunset light is painting the whole valley like a warm storybook!",
+          "te": "గజ్జూ, కోకో, ఇటు వచ్చి చూడండి! బంగారు సాయంత్రపు వెలుగు లోయ అంతా కథల పుస్తకంలా మెరుస్తోంది!"
+        },
+        "calm_conversation": {
+          "en": "Listening patiently is just as wonderful as speaking—sometimes the quietest voice knows the wisest secret.",
+          "te": "ఓపికగా వినడం కూడా మాట్లాడటం అంతే గొప్పది—కొన్నిసార్లు మెల్లని మాటలోనే గొప్ప రహస్యం ఉంటుంది."
+        }
+      }
+    },
+    {
+      "speaker_id": "koko_monkey",
+      "voice_id": "puck",
+      "voice_profiles": {"en": "koko_gemini_en", "te": "koko_gemini_te"},
+      "compatible_models": {"en": "gemini-2.5-flash-preview-tts", "te": "gemini-2.5-flash-preview-tts"},
+      "delivery_target": "Playful, energetic, mischievous-yet-lovable young monkey with clear diction.",
+      "auditions": {
+        "happy": {
+          "en": "Haha! Walking beside good friends is way more fun than chattering all by myself!",
+          "te": "హహా! ఒంటరిగా కబుర్లు చెప్పుకోవడం కన్నా మంచి నేస్తాలతో నడవడం ఎంతో సరదాగా ఉంది!"
+        },
+        "curious": {
+          "en": "Wait—if nobody owns the forest breeze, then how does it know every bird's favorite song?",
+          "te": "ఆగండి—ఈ అడవి గాలి ఎవరిదీ కాకపోతే, ప్రతి పక్షికి ఇష్టమైన పాట దానికి ఎలా తెలుసు?"
+        },
+        "surprised": {
+          "en": "Whoa! Did you hear my own silly giggle echo right back from across the waterfall?",
+          "te": "వావ్! నా నవ్వే ఆ జలపాతం అవతలి నుంచి తిరిగి ప్రతిధ్వనించడం మీరు విన్నారా?"
+        },
+        "gentle_sadness": {
+          "en": "I boasted too fast again, didn't I? I am truly sorry, friends—even a clever monkey still has lots to learn.",
+          "te": "నేను మళ్లీ తొందరపడి గొప్పలు చెప్పుకున్నాను కదా? క్షమించండి నేస్తాలారా—తెలివైన కోతి కూడా ఇంకా నేర్చుకోవాల్సింది చాలా ఉంది."
+        },
+        "excited": {
+          "en": "Look, everyone! The sunset sky has turned bright mango-orange and purple—what a splendid evening!",
+          "te": "చూడండి అందరూ! సూర్యాస్తమయ ఆకాశం తీయని మామిడి రంగులోకి మారిపోయింది—ఎంత అందమైన సాయంత్రమో!"
+        },
+        "calm_conversation": {
+          "en": "Thank you for smiling and sharing stories with me; I promise to listen kindly before I speak.",
+          "te": "నవ్వుతూ నాతో కథలు పంచుకున్నందుకు ధన్యవాదాలు; ఇకపై మాట్లాడే ముందు ప్రేమగా వింటాను."
+        }
+      }
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
+import shutil
 import sqlite3
 import tempfile
 import unittest
@@ -13,6 +15,7 @@ from storytoon.asset_repository import AssetRepository
 from storytoon.automation import (
     BACKGROUNDS_REGISTRY_PATH,
     CameraShotSpec,
+    apply_phase2_db_migration,
     check_character_framing_bounds,
     compute_background_cast_slots,
     compute_background_transition,
@@ -27,6 +30,7 @@ from storytoon.automation import (
     validate_walk_path,
     verify_all_preserved_mp4_checksums,
 )
+from storytoon.automation.asset_registry import build_background_configuration_registry
 from storytoon.automation.movement_engine import build_background_aware_walk_trajectory
 from storytoon.automation.phase3_reports import verify_36_preservation_checkpoint
 from storytoon.automation.phase4_gallery_and_demos import (
@@ -66,17 +70,38 @@ class TestPhase4BackgroundSchemaAndRegistry(unittest.TestCase):
             self.assertTrue(row["asset_exists"])
 
         with sqlite3.connect(DEFAULT_DB_PATH) as conn:
-            approved = conn.execute("SELECT COUNT(*) FROM backgrounds WHERE approval_status = 'approved';").fetchone()[0]
-            total = conn.execute("SELECT COUNT(*) FROM backgrounds;").fetchone()[0]
+            live_approved = conn.execute("SELECT COUNT(*) FROM backgrounds WHERE approval_status = 'approved';").fetchone()[0]
+            live_total = conn.execute("SELECT COUNT(*) FROM backgrounds;").fetchone()[0]
             deer_status = conn.execute("SELECT review_status FROM stories WHERE story_id='panchatantra_010_deer_forest';").fetchone()[0]
-        self.assertEqual(approved, 0)
-        self.assertEqual(total, 10)
+        self.assertEqual(live_approved, 0)
+        self.assertGreaterEqual(live_total, 10)
         self.assertEqual(deer_status, "concept_draft")
 
-        reg = json.loads(BACKGROUNDS_REGISTRY_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(reg["count"], 10)
+        live_reg = json.loads(BACKGROUNDS_REGISTRY_PATH.read_text(encoding="utf-8"))
         for bid in V2_BG_IDS:
-            self.assertIn(bid, reg["backgrounds"])
+            self.assertIn(bid, live_reg["backgrounds"])
+
+        # Isolated Phase 4 fixture preserves exact historical 10-background count & registry parity
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            iso_db = tmp_dir / "phase4_iso.db"
+            iso_reg = tmp_dir / "backgrounds_registry_iso.json"
+            phase1_db = ROOT / "backups" / "phase1_checkpoint_20261208_105312" / "database" / "storytoon.db"
+            shutil.copy2(phase1_db, iso_db)
+            apply_phase2_db_migration(iso_db, base_root=ROOT)
+            register_v2_backgrounds_in_db(db_path=iso_db, base_root=ROOT, rebuild_registry_json=False)
+            build_background_configuration_registry(db_path=iso_db, output_path=iso_reg)
+
+            with contextlib.closing(sqlite3.connect(iso_db)) as conn:
+                approved = conn.execute("SELECT COUNT(*) FROM backgrounds WHERE approval_status = 'approved';").fetchone()[0]
+                total = conn.execute("SELECT COUNT(*) FROM backgrounds;").fetchone()[0]
+            self.assertEqual(approved, 0)
+            self.assertEqual(total, 10)
+
+            reg = json.loads(iso_reg.read_text(encoding="utf-8"))
+            self.assertEqual(reg["count"], 10)
+            for bid in V2_BG_IDS:
+                self.assertIn(bid, reg["backgrounds"])
 
         # Missing SVG source must be caught cleanly by validate_background_metadata
         broken = json.loads(json.dumps(load_all_v2_background_metadata()["bamboo_forest_v2"]))

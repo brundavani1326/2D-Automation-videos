@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from storytoon.asset_database import ROOT, compute_sha256, utc_now_iso
+from storytoon.automation.fs_safety import atomic_write_text
 from storytoon.scene_video_encoder import validate_video
 
 PHASE7_DIR = ROOT / "output" / "automation_phase7"
@@ -58,6 +59,7 @@ def partition_timeline_segments(
     *,
     selected_scenes: list[str] | tuple[str, ...] | None = None,
     max_frames: int | None = None,
+    scene_frame_offsets: dict[str, int] | None = None,
 ) -> list[dict[str, Any]]:
     """Partition master_timeline frames cleanly into deterministic contiguous scene render segments."""
     fps = int(master_timeline.get("fps", 30))
@@ -78,11 +80,15 @@ def partition_timeline_segments(
 
     selected_set = set(selected_scenes) if selected_scenes else None
     remaining_cap = int(max_frames) if max_frames is not None else None
+    offsets = dict(scene_frame_offsets or {})
     segments: list[dict[str, Any]] = []
     seg_idx = 0
     for sid, f0, f1 in raw_spans:
         if selected_set is not None and sid not in selected_set:
             continue
+        if sid in offsets:
+            off = max(0, int(offsets[sid]))
+            f0 = min(f1, f0 + off)
         if remaining_cap is not None:
             if remaining_cap <= 0:
                 break
@@ -138,7 +144,7 @@ def load_or_init_checkpoint(
         ],
     }
     checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
-    checkpoint_path.write_text(json.dumps(fresh, indent=2), encoding="utf-8")
+    atomic_write_text(checkpoint_path, json.dumps(fresh, indent=2), encoding="utf-8")
     return fresh
 
 
@@ -187,4 +193,4 @@ def mark_segment_completed(
             seg["decoded_frames"] = int(decoded_frames)
             break
     checkpoint["updated_at"] = utc_now_iso()
-    checkpoint_path.write_text(json.dumps(checkpoint, indent=2), encoding="utf-8")
+    atomic_write_text(checkpoint_path, json.dumps(checkpoint, indent=2), encoding="utf-8")

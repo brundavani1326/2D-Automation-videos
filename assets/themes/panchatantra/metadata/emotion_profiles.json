@@ -66,6 +66,26 @@
         "base_pause_seconds": 0.70,
         "voice_approval_status": "pending_review"
       }
+    },
+    "meenu_deer": {
+      "en": {
+        "voice_profile_id": "meenu_gemini_te",
+        "voice_id": "aoede",
+        "base_rate_pct": -2,
+        "base_pitch_hz": 2,
+        "base_volume_pct": 0,
+        "base_pause_seconds": 0.55,
+        "voice_approval_status": "pending_review"
+      },
+      "te": {
+        "voice_profile_id": "meenu_gemini_te",
+        "voice_id": "aoede",
+        "base_rate_pct": -3,
+        "base_pitch_hz": 2,
+        "base_volume_pct": 0,
+        "base_pause_seconds": 0.55,
+        "voice_approval_status": "pending_review"
+      }
     }
   },
   "emotions": {
@@ -252,6 +272,20 @@
         "excited": { "speed_pct": 7, "pitch_hz": 7 },
         "sad": { "speed_pct": -10, "pitch_hz": -6, "volume_pct": -5 },
         "angry": { "speed_pct": 4, "pitch_hz": -3, "volume_pct": 3 }
+      }
+    },
+    "meenu_deer": {
+      "rig_category": "quadruped",
+      "speed_delta_scale": 0.92,
+      "pitch_delta_scale": 0.90,
+      "rate_clamp_pct": [-16, 14],
+      "pitch_clamp_hz": [-10, 12],
+      "volume_clamp_pct": [-8, 8],
+      "emotion_overrides": {
+        "excited": { "speaking_motion_quadruped": "ear_movement", "volume_pct": 3 },
+        "happy": { "speaking_motion_quadruped": "talking" },
+        "sad": { "pause_ms": 260, "volume_pct": -6 },
+        "angry": { "pitch_hz": -3, "volume_pct": 2 }
       }
     }
   },

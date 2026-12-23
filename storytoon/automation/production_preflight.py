@@ -10,6 +10,7 @@ from typing import Any
 
 from storytoon.asset_database import DEFAULT_DB_PATH, ROOT, get_connection, utc_now_iso
 from storytoon.automation.asset_resolver import resolve_blueprint_assets
+from storytoon.automation.audio_synthesis import select_tts_model_for_voice
 from storytoon.automation.config_schemas import ScriptApprovalRecord
 from storytoon.automation.human_approval_workflow import (
     DEFAULT_APPROVAL_LEDGER_PATH,
@@ -20,6 +21,7 @@ from storytoon.automation.render_checkpoint import check_disk_space
 from storytoon.automation.scene_planner import plan_story_from_script
 from storytoon.automation.speech_cache import AUTOMATION_AUDIO_CACHE_DIR, find_exact_matching_cached_gemini_audio
 from storytoon.automation.emotional_speech import build_emotional_style_direction, prepare_spoken_utterance
+from storytoon.automation.gemini_live_verifier import build_controlled_live_verification_plan
 from storytoon.config import load_settings
 from storytoon.gemini_tts_provider import (
     ALLOWED_GEMINI_TTS_MODELS,
@@ -75,63 +77,7 @@ def inspect_gemini_api_readiness(
         for r in rows
     ]
 
-    live_plan = {
-        "schema_version": "1.0",
-        "executed": False,
-        "authorization_required": "Explicit api_authorized=True AND --confirm-live-api flag",
-        "billing_enabled": False,
-        "edge_tts_fallback_allowed": False,
-        "planned_requests_count": 5,
-        "planned_requests": [
-            {
-                "step": 1,
-                "kind": "text_analysis_ping",
-                "model": text_model or "gemini-3.5-flash-lite",
-                "estimated_calls": 1,
-                "purpose": "Verify live structured JSON scene extraction schema.",
-            },
-            {
-                "step": 2,
-                "kind": "tts_sample_en",
-                "model": PRIMARY_GEMINI_TTS_MODEL,
-                "voice_id": "sulafat",
-                "language": "en",
-                "estimated_calls": 1,
-                "text": "Good morning friends, the sunlit forest path awaits.",
-            },
-            {
-                "step": 3,
-                "kind": "tts_sample_en",
-                "model": PRIMARY_GEMINI_TTS_MODEL,
-                "voice_id": "achird",
-                "language": "en",
-                "estimated_calls": 1,
-                "text": "Let us walk kindly together.",
-            },
-            {
-                "step": 4,
-                "kind": "tts_sample_te",
-                "model": PRIMARY_GEMINI_TTS_MODEL,
-                "voice_id": "leda",
-                "language": "te",
-                "estimated_calls": 1,
-                "text": "శుభోదయం మిత్రమా, ఈ అడవి దారి ఎంతో అందంగా ఉంది.",
-            },
-            {
-                "step": 5,
-                "kind": "tts_sample_te",
-                "model": PRIMARY_GEMINI_TTS_MODEL,
-                "voice_id": "puck",
-                "language": "te",
-                "estimated_calls": 1,
-                "text": "రండి, మనమంతా కలిసి ఆనందంగా నడుద్దాం!",
-            },
-        ],
-        "prepared_cli_command": (
-            ".venv\\Scripts\\python.exe -m storytoon.automation.production_preflight "
-            "live-verify-dry-plan --confirm-plan-only"
-        ),
-    }
+    live_plan = build_controlled_live_verification_plan(db_path=db_path)
 
     return {
         "generated_at": utc_now_iso(),
@@ -276,6 +222,7 @@ def run_production_preflight(
     voices = review_plan.get("selected_voices", {})
     cached_hits = 0
     cache_misses = 0
+    misses_by_speaker: dict[str, int] = {}
     for sc in review_plan.get("scenes", []):
         for ev in sc.get("dialogue_events", []):
             spk = ev["speaker_id"]
@@ -289,14 +236,17 @@ def run_production_preflight(
                 voice_name=vinfo["voice_id"],
                 language=lang,
                 emotion=ev.get("emotion", "neutral"),
-                model=PRIMARY_GEMINI_TTS_MODEL,
+                model=select_tts_model_for_voice(vinfo),
                 style_direction=style,
                 cache_dir=cache_dir,
+                compatible_models=vinfo.get("supported_models") or vinfo.get("compatible_tts_models"),
+                allow_alternate_model_cache=True,
             )
             if hit and not hit["metadata"].get("is_mocked"):
                 cached_hits += 1
             else:
                 cache_misses += 1
+                misses_by_speaker[spk] = misses_by_speaker.get(spk, 0) + 1
 
     gemini_ready = inspect_gemini_api_readiness(db_path=db_path)
     if cache_misses > 0:
@@ -347,7 +297,7 @@ def run_production_preflight(
         "mandatory_blockers_count": len(mandatory_blockers),
         "mandatory_blockers": mandatory_blockers,
         "optional_recommendations": optional_recommendations,
-        "audio_cache_coverage": {"cached_hits": cached_hits, "cache_misses": cache_misses},
+        "audio_cache_coverage": {"cached_hits": cached_hits, "cache_misses": cache_misses, "misses_by_speaker": misses_by_speaker},
         "environment": {
             "disk": disk,
             "ffmpeg_ok": ffmpeg_ok,

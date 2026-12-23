@@ -12,7 +12,11 @@ from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
 from storytoon.animal_rig import AnimalCharacterRig, SVG_NS
-from storytoon.animal_rig_schema import STANDARD_ANIMAL_EMOTIONS, STANDARD_MOUTH_SHAPES
+from storytoon.animal_rig_schema import (
+    EXTENDED_ANIMAL_EMOTIONS,
+    STANDARD_ANIMAL_EMOTIONS,
+    STANDARD_MOUTH_SHAPES,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 PANCHATANTRA_CHARS_DIR = ROOT / "assets" / "themes" / "panchatantra" / "characters"
@@ -278,6 +282,19 @@ def _mouth_svg_elements(mouth_cfg: dict[str, Any], shape: str) -> list[tuple[str
                 },
             )
         ]
+    if shape == "shy":
+        return [
+            (
+                "path",
+                {
+                    "d": f"M {cx - w*0.62:.1f} {cy + 2:.1f} Q {cx:.1f} {cy + 10:.1f} {cx + w*0.68:.1f} {cy + 1:.1f}",
+                    "fill": "none",
+                    "stroke": stroke,
+                    "stroke-width": sw,
+                    "stroke-linecap": "round",
+                },
+            )
+        ]
     if shape == "excited":
         return [
             (
@@ -350,6 +367,7 @@ def _apply_eyebrows(
         "scared": ((0, -2, 0, -9, 0, -12), (0, -12, 0, -9, 0, -2)),
         "curious": ((0, -8, 0, -13, 0, -7), (0, 2, 0, 1, 0, 2)),
         "excited": ((0, -5, 0, -9, 0, -4), (0, -4, 0, -9, 0, -5)),
+        "shy": ((0, 3, 0, -2, 0, -5), (0, -5, 0, -2, 0, 3)),
     }[emotion]
 
     _clear_group(brows_group)
@@ -450,6 +468,21 @@ def _apply_eye_expression(
             )
         elif emotion == "curious" and eye_id == "right_eye":
             eye_g.attrib["transform"] = f"translate({cx:.1f} {cy:.1f}) scale(0.95 0.90) translate({-cx:.1f} {-cy:.1f})"
+        elif emotion == "shy":
+            # Gentle bashful downward glance + soft rosy cheek blush on outer cheek
+            eye_g.attrib["transform"] = f"translate({cx:.1f} {cy + 1.5:.1f}) scale(0.96 0.94) translate({-cx:.1f} {-cy:.1f})"
+            if eye_id == "left_eye":
+                _add_el(
+                    eye_g,
+                    "ellipse",
+                    cx=f"{cx - rx*0.65:.1f}",
+                    cy=f"{cy + ry*1.45:.1f}",
+                    rx=f"{rx*0.85:.1f}",
+                    ry=f"{ry*0.35:.1f}",
+                    fill="#F08A84",
+                    opacity="0.62",
+                    **{"data-expr-overlay": "1"},
+                )
 
 
 def apply_expression_to_svg_root(
@@ -457,10 +490,10 @@ def apply_expression_to_svg_root(
     rig_metadata: dict[str, Any],
     emotion: str,
 ) -> None:
-    """Apply one of the 8 standard animal emotions using rig_metadata configs."""
-    if emotion not in STANDARD_ANIMAL_EMOTIONS:
+    """Apply supported animal emotions using rig_metadata configs."""
+    if emotion not in EXTENDED_ANIMAL_EMOTIONS:
         raise ValueError(
-            f"Unsupported emotion {emotion!r}; expected one of {STANDARD_ANIMAL_EMOTIONS}"
+            f"Unsupported emotion {emotion!r}; expected one of {EXTENDED_ANIMAL_EMOTIONS}"
         )
     _apply_eyebrows(svg_root, rig_metadata, emotion)
     _apply_eye_expression(svg_root, rig_metadata, emotion)
@@ -471,15 +504,25 @@ def apply_expression_to_svg_root(
             _add_el(mouth_group, tag, **attrs)
 
 
-def generate_expression_assets(character_id: str) -> dict[str, list[str]]:
-    """Export 8 emotion SVGs and 6 mouth viseme SVGs under expressions/ for a character."""
+def generate_expression_assets(
+    character_id: str,
+    emotions: tuple[str, ...] | list[str] | None = None,
+) -> dict[str, list[str]]:
+    """Export emotion SVGs (per rig supported_emotions or standard 8) and 6 mouth viseme SVGs."""
     char_dir = PANCHATANTRA_CHARS_DIR / character_id
     expr_dir = char_dir / "expressions"
     expr_dir.mkdir(parents=True, exist_ok=True)
     rig = AnimalCharacterRig(char_dir)
 
+    target_emotions = tuple(
+        emotions
+        or rig.metadata.get("supported_emotions")
+        or STANDARD_ANIMAL_EMOTIONS
+    )
     emotion_files: list[str] = []
-    for emotion in STANDARD_ANIMAL_EMOTIONS:
+    for emotion in target_emotions:
+        if emotion not in EXTENDED_ANIMAL_EMOTIONS:
+            continue
         rig.reset()
         apply_expression_to_svg_root(rig.root, rig.metadata, emotion)
         out_path = expr_dir / f"{emotion}.svg"

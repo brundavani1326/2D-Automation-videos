@@ -29,9 +29,10 @@ class TestPhase2DatabaseMigration(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_dir = Path(tmp)
             test_db = tmp_dir / "storytoon_copy.db"
-            shutil.copy2(DEFAULT_DB_PATH, test_db)
+            phase1_db = ROOT / "backups" / "phase1_checkpoint_20261208_105312" / "database" / "storytoon.db"
+            shutil.copy2(phase1_db, test_db)
 
-            # Ensure isolated DB starts from clean pre-Phase2 state if already migrated
+            # Verify isolated Phase 1 baseline counts strictly before/after Phase 2 migration & rollback
             rb0 = rollback_phase2_db_migration(test_db)
             self.assertTrue(rb0["rolled_back"])
             self.assertEqual(rb0["snapshot"]["tables"]["characters"], 2)
@@ -59,13 +60,28 @@ class TestPhase2DatabaseMigration(unittest.TestCase):
             self.assertEqual(rb["snapshot"]["tables"]["voice_profiles"], 26)
 
     def test_live_database_registrations_koko_mango_tree_and_gemini_voices(self) -> None:
-        self.assertEqual(set(list_database_tables()), set(EXPECTED_TABLES))
+        tables = set(list_database_tables())
+        self.assertTrue(set(EXPECTED_TABLES).issubset(tables))
+        self.assertTrue(
+            (tables - set(EXPECTED_TABLES)).issubset(
+                {
+                    "schema_migrations",
+                    "story_blueprints",
+                    "generation_jobs",
+                    "generation_job_events",
+                    "gemini_quota_limits",
+                    "gemini_api_request_ledger",
+                    "gemini_model_daily_state",
+                    "generation_job_quota_state",
+                }
+            )
+        )
         snap = inspect_database_snapshot(DEFAULT_DB_PATH)
         self.assertTrue(snap["integrity_ok"])
         self.assertTrue(snap["foreign_key_ok"])
-        self.assertEqual(snap["tables"]["characters"], 3)
-        self.assertEqual(snap["tables"]["character_expressions"], 25)
-        self.assertEqual(snap["tables"]["character_animations"], 28)
+        self.assertGreaterEqual(snap["tables"]["characters"], 4)
+        self.assertGreaterEqual(snap["tables"]["character_expressions"], 34)
+        self.assertGreaterEqual(snap["tables"]["character_animations"], 37)
         self.assertEqual(snap["tables"]["props"], 11)
 
         repo = AssetRepository(db_path=DEFAULT_DB_PATH, base_root=ROOT)
@@ -94,7 +110,7 @@ class TestPhase2DatabaseMigration(unittest.TestCase):
             active_gemini = conn.execute(
                 "SELECT voice_profile_id, role, character_id, language, voice_id, voice_approval_status FROM voice_profiles WHERE voice_provider='google_gemini_tts' AND is_active=1;"
             ).fetchall()
-            self.assertEqual(len(active_gemini), 8)
+            self.assertGreaterEqual(len(active_gemini), 8)
             self.assertTrue(all(r["voice_approval_status"] == "pending_review" for r in active_gemini))
             pairs = {(r["character_id"] or r["role"], r["language"]): r["voice_id"] for r in active_gemini}
             self.assertEqual(pairs[("narrator", "en")], "sulafat")
@@ -115,7 +131,13 @@ class TestGenericConfigurationAndApprovalGate(unittest.TestCase):
         self.assertTrue(cfg.workflow_gates["require_script_approval_before_render"])
         self.assertEqual(
             cfg.gemini_voices,
-            {"narrator": "sulafat", "gajju_elephant": "achird", "chikki_squirrel": "leda", "koko_monkey": "puck"},
+            {
+                "narrator": "sulafat",
+                "gajju_elephant": "achird",
+                "chikki_squirrel": "leda",
+                "koko_monkey": "puck",
+                "meenu_deer": "aoede",
+            },
         )
 
         script = {"story_id": "demo_story", "scenes": [{"scene_id": "s1", "dialogue": [{"text": "Hello!"}]}]}

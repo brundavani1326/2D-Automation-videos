@@ -264,10 +264,57 @@ def eval_koko_walk(
     return joints, 0.0, round(step_lift, 2), round(tilt, 2)
 
 
+def eval_deer_walk(
+    *,
+    profile: LocomotionProfile,
+    phase: float,
+    speed_ratio: float,
+    swing_scale: float,
+    facing: str,
+    time_s: float,
+) -> tuple[dict[str, float], float, float, float]:
+    """Evaluate graceful trunkless 4-legged diagonal deer walk with ground-locked hooves."""
+    env = _smoothstep(_clamp(speed_ratio / 0.25, 0.0, 1.0))
+    amp = profile.leg_swing_deg * swing_scale * env
+    # Diagonal deer trot-walk: (front_left + back_right) alternating cleanly with (front_right + back_left)
+    s1 = math.sin(phase)
+    s2 = math.sin(phase + math.pi)
+    c1 = math.cos(phase)
+
+    fl = profile.clamp_joint("front_left_leg", s1 * amp)
+    br = profile.clamp_joint("back_right_leg", s1 * amp * 0.94)
+    fr = profile.clamp_joint("front_right_leg", s2 * amp)
+    bl = profile.clamp_joint("back_left_leg", s2 * amp * 0.94)
+
+    # Double-frequency gentle hoof-transfer lift (never drops below y=0 ground plane)
+    step_lift = -abs(s1) * profile.step_height_px * env
+    tilt = profile.body_lean_deg * env * (0.65 + 0.35 * c1)
+
+    neck = profile.clamp_joint("neck", -1.5 * env + c1 * 2.2 * env)
+    head = profile.clamp_joint("head", c1 * 2.4 * env + math.sin(time_s * 2.0) * 1.0)
+    l_ear = profile.clamp_joint("left_ear", -2.5 * env + math.sin(phase) * 4.5 * env)
+    r_ear = profile.clamp_joint("right_ear", 2.5 * env - math.sin(phase) * 3.8 * env)
+    tail = profile.clamp_joint("tail", math.sin(phase * 1.0 + 0.3) * profile.tail_sway_deg * env + math.sin(time_s * 2.2) * 2.5)
+
+    joints = {
+        "neck": round(neck, 2),
+        "head": round(head, 2),
+        "left_ear": round(l_ear, 2),
+        "right_ear": round(r_ear, 2),
+        "tail": round(tail, 2),
+        "front_left_leg": round(fl, 2),
+        "front_right_leg": round(fr, 2),
+        "back_left_leg": round(bl, 2),
+        "back_right_leg": round(br, 2),
+    }
+    return joints, 0.0, round(step_lift, 2), round(tilt, 2)
+
+
 _WALK_EVALUATORS = {
     "gajju_elephant": eval_gajju_walk,
     "chikki_squirrel": eval_chikki_walk,
     "koko_monkey": eval_koko_walk,
+    "meenu_deer": eval_deer_walk,
 }
 
 

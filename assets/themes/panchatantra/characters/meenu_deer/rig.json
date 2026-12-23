@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0",
+  "character_id": "meenu_deer",
+  "display_name": "Meenu the Spotted Deer",
+  "species": "Indian Spotted Deer (Chital)",
+  "character_category": "quadruped",
+  "rig_type": "quadruped_deer_svg",
+  "has_trunk": false,
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "source": "assets/themes/panchatantra/characters/meenu_deer/base.svg",
+  "canvas_size": {
+    "width": 680,
+    "height": 880,
+    "view_box": "0 0 680 880"
+  },
+  "character_orientation": "three_quarter_right",
+  "body_wrapper_id": "meenu_rig",
+  "ground_alignment": {
+    "anchor_x": 385,
+    "ground_y": 850
+  },
+  "default_orientation": "three_quarter_right",
+  "target_stage_height_px": 500,
+  "body_part_groups": [
+    "ground_shadow",
+    "back_left_leg",
+    "front_left_leg",
+    "tail",
+    "body",
+    "neck",
+    "head",
+    "right_ear",
+    "left_ear",
+    "eyebrows",
+    "eyes",
+    "left_eye",
+    "right_eye",
+    "mouth",
+    "back_right_leg",
+    "front_right_leg"
+  ],
+  "layer_order": [
+    "ground_shadow",
+    "back_left_leg",
+    "front_left_leg",
+    "tail",
+    "body",
+    "neck",
+    "head",
+    "right_ear",
+    "eyebrows",
+    "eyes",
+    "mouth",
+    "left_ear",
+    "back_right_leg",
+    "front_right_leg"
+  ],
+  "parent_child_relationships": {
+    "meenu_rig": [
+      "ground_shadow",
+      "back_left_leg",
+      "front_left_leg",
+      "tail",
+      "body",
+      "neck",
+      "back_right_leg",
+      "front_right_leg"
+    ],
+    "neck": ["head"],
+    "head": ["right_ear", "eyebrows", "eyes", "mouth", "left_ear"],
+    "eyes": ["left_eye", "right_eye"]
+  },
+  "joint_pivots": {
+    "meenu_rig": {"x": 385, "y": 850},
+    "body": {"x": 340, "y": 480},
+    "neck": {"x": 470, "y": 412},
+    "head": {"x": 485, "y": 308},
+    "left_ear": {"x": 418, "y": 182},
+    "right_ear": {"x": 526, "y": 162},
+    "eyes": {"x": 537, "y": 230},
+    "tail": {"x": 122, "y": 420},
+    "front_left_leg": {"x": 472, "y": 512},
+    "front_right_leg": {"x": 404, "y": 496},
+    "back_left_leg": {"x": 248, "y": 526},
+    "back_right_leg": {"x": 172, "y": 506}
+  },
+  "rotation_limits": {
+    "neck": {"min_deg": -14, "max_deg": 14},
+    "head": {"min_deg": -20, "max_deg": 20},
+    "left_ear": {"min_deg": -22, "max_deg": 22},
+    "right_ear": {"min_deg": -20, "max_deg": 20},
+    "tail": {"min_deg": -30, "max_deg": 30},
+    "front_left_leg": {"min_deg": -28, "max_deg": 28},
+    "front_right_leg": {"min_deg": -28, "max_deg": 28},
+    "back_left_leg": {"min_deg": -26, "max_deg": 26},
+    "back_right_leg": {"min_deg": -26, "max_deg": 26}
+  },
+  "supported_emotions": [
+    "neutral",
+    "happy",
+    "sad",
+    "angry",
+    "surprised",
+    "scared",
+    "curious",
+    "excited",
+    "shy"
+  ],
+  "supported_movements": [
+    "idle",
+    "walking",
+    "running",
+    "talking",
+    "blinking",
+    "head_nodding",
+    "ear_movement",
+    "tail_movement",
+    "happy_reaction"
+  ],
+  "mouth_shapes": [
+    "neutral",
+    "closed",
+    "open",
+    "wide",
+    "rounded",
+    "narrow"
+  ],
+  "mouth_config": {
+    "cx": 579,
+    "cy": 313,
+    "width": 20,
+    "color": "#2B2118",
+    "lip_fill": "#6B2420",
+    "tongue_fill": "#EA8A89",
+    "stroke_width": 3.4
+  },
+  "eye_config": {
+    "left_center": {"x": 496, "y": 236},
+    "right_center": {"x": 578, "y": 224},
+    "blink_pivot_y": 230,
+    "rx": 21,
+    "ry": 26,
+    "brow_color": "#2B2118"
+  },
+  "brow_config": {
+    "left_brow": [472, 190, 494, 176, 514, 188],
+    "right_brow": [562, 182, 576, 172, 588, 182],
+    "color": "#2B2118",
+    "stroke_width": 4.5
+  },
+  "appendages": {
+    "ears": "dual_rounded_deer_ears",
+    "trunk": false,
+    "antlers": false,
+    "tail": "upturned_spotted_deer_tail",
+    "hooves": "four_cleft_hooves"
+  },
+  "voice_personality": "Gentle, bright, innocent and warm child-friendly narrator friend",
+  "asset_version": "1.0",
+  "review_status": "pending_visual_review"
+}

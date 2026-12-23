@@ -9,6 +9,7 @@ from typing import Any
 from storytoon.asset_database import ROOT
 from storytoon.automation.animation_state_machine import VALID_ANIMATION_STATES
 from storytoon.automation.asset_registry import ACTION_CAPABILITY_REGISTRY_PATH
+from storytoon.automation.semantic_action_mapper import resolve_semantic_action
 
 _ACTION_TO_STATE: dict[str, str] = {
     "idle": "idle",
@@ -73,6 +74,13 @@ def resolve_actions_and_expressions_for_scene(
                 "text": turn["text"],
                 "emotion": emo,
                 "action": "idle",
+                "semantic_action": act,
+                "executable_action": "idle",
+                "mapping_type": "narrator",
+                "gesture": "default",
+                "look_target_landmark": None,
+                "target_partner_id": None,
+                "group_walk": False,
                 "state": "listening",
                 "animation_handler": "narrator_voice_only",
                 "action_supported": True,
@@ -110,12 +118,26 @@ def resolve_actions_and_expressions_for_scene(
             })
             continue
 
-        # Check action capability strictly — NEVER substitute unsupported actions silently!
-        mapped_state = _ACTION_TO_STATE.get(act)
-        reg_entry = cap_index.get((spk, act)) or (cap_index.get((spk, f"state_{mapped_state}")) if mapped_state else None)
-        is_supported = bool(reg_entry and reg_entry.get("implementation_status") == "implemented")
-        if not is_supported and mapped_state in VALID_ANIMATION_STATES:
-            is_supported = True
+        # Resolve semantic intent -> verified executable animation (NEVER silently fake unrepresentable physical acts!)
+        char_impl = {
+            a for (rcid, a), info in cap_index.items()
+            if rcid == spk and info.get("implementation_status") == "implemented"
+        }
+        sem = resolve_semantic_action(spk, act, implemented_actions=char_impl)
+        exe_act = sem["executable_action"] or act
+        mapped_state = sem["state"] or _ACTION_TO_STATE.get(act)
+        reg_entry = (
+            cap_index.get((spk, exe_act))
+            or (cap_index.get((spk, f"state_{mapped_state}")) if mapped_state else None)
+            or cap_index.get((spk, act))
+        )
+        is_supported = bool(
+            sem["supported"]
+            and (
+                (reg_entry and reg_entry.get("implementation_status") == "implemented")
+                or (mapped_state in VALID_ANIMATION_STATES)
+            )
+        )
 
         if not is_supported:
             blockers.append({
@@ -124,13 +146,15 @@ def resolve_actions_and_expressions_for_scene(
                 "character_id": spk,
                 "action": act,
                 "classification": "mandatory_blocker",
-                "reason": f"Unsupported animation '{act}' for {spk}; silent fallback is forbidden.",
+                "capability_gap": sem.get("capability_gap"),
+                "suggested_supported_action": sem.get("suggested_supported_action"),
+                "reason": sem.get("unrepresentable_reason") or f"Unsupported animation '{act}' for {spk}; silent fallback is forbidden.",
             })
             handler = None
         else:
             if reg_entry and reg_entry.get("animation_handler"):
                 handler = str(reg_entry["animation_handler"])
-            elif act == "walking":
+            elif mapped_state == "walking" or exe_act == "walking":
                 handler = "storytoon/automation/movement_engine.py"
             else:
                 handler = "storytoon/automation/animation_state_machine.py"
@@ -180,7 +204,14 @@ def resolve_actions_and_expressions_for_scene(
             "text": turn["text"],
             "emotion": emo,
             "expression_svg": expr_rel if expr_exists else None,
-            "action": act,
+            "action": exe_act if is_supported else act,
+            "semantic_action": sem["semantic_action"],
+            "executable_action": sem["executable_action"],
+            "mapping_type": sem["mapping_type"],
+            "gesture": sem["gesture"],
+            "look_target_landmark": sem.get("look_target_landmark"),
+            "target_partner_id": sem.get("target_partner_id"),
+            "group_walk": sem.get("group_walk", False),
             "state": mapped_state or act,
             "animation_handler": handler,
             "action_supported": is_supported and not missing_rig,

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -111,11 +112,31 @@ class StoryRepositoryError(ValueError):
 class DuplicateStoryError(StoryRepositoryError):
     """Raised when a duplicate title or script checksum is detected."""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        existing_story_id: str | None = None,
+        conflict_field: str | None = None,
+        existing_title: str | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.existing_story_id = existing_story_id
+        self.conflict_field = conflict_field
+        self.existing_title = existing_title
+
 
 def normalize_title(title: str) -> str:
-    """Normalize a story title for deterministic duplicate checks."""
-    cleaned = re.sub(r"[^a-z0-9]+", " ", str(title).strip().casefold())
-    return " ".join(cleaned.split())
+    """Normalize a Unicode story title (English/Telugu) for deterministic duplicate checks."""
+    text = unicodedata.normalize("NFKC", str(title or "")).strip().casefold()
+    kept_chars: list[str] = []
+    for ch in text:
+        cat = unicodedata.category(ch)
+        if cat[0] in ("L", "M", "N"):
+            kept_chars.append(ch)
+        else:
+            kept_chars.append(" ")
+    return " ".join("".join(kept_chars).split())
 
 
 def compute_script_checksum(script_text: str) -> str | None:
@@ -179,30 +200,41 @@ class StoryRepository:
 
         with get_connection(self.db_path) as conn:
             dup_title = conn.execute(
-                "SELECT story_id FROM stories WHERE normalized_title = ? AND story_id != ?;",
+                "SELECT story_id, title FROM stories WHERE normalized_title = ? AND story_id != ?;",
                 (norm_title, story_id),
             ).fetchone()
             if dup_title:
                 raise DuplicateStoryError(
-                    f"Duplicate story title detected (matches existing {dup_title['story_id']!r})."
+                    f"Duplicate story title detected (matches existing {dup_title['story_id']!r}).",
+                    existing_story_id=dup_title["story_id"],
+                    conflict_field="title",
+                    existing_title=dup_title["title"],
                 )
 
             if script_checksum:
                 dup_script = conn.execute(
-                    "SELECT story_id FROM stories WHERE script_checksum_sha256 = ? AND story_id != ?;",
+                    "SELECT story_id, title FROM stories WHERE script_checksum_sha256 = ? AND story_id != ?;",
                     (script_checksum, story_id),
                 ).fetchone()
                 if dup_script:
                     raise DuplicateStoryError(
-                        f"Duplicate script content detected (matches existing {dup_script['story_id']!r})."
+                        f"Duplicate script content detected (matches existing {dup_script['story_id']!r}).",
+                        existing_story_id=dup_script["story_id"],
+                        conflict_field="script",
+                        existing_title=dup_script["title"],
                     )
 
             existing = conn.execute(
-                "SELECT story_id, story_version FROM stories WHERE story_id = ?;",
+                "SELECT story_id, title, story_version FROM stories WHERE story_id = ?;",
                 (story_id,),
             ).fetchone()
             if existing and not upsert:
-                raise DuplicateStoryError(f"Story {story_id!r} already exists.")
+                raise DuplicateStoryError(
+                    f"Story {story_id!r} already exists.",
+                    existing_story_id=existing["story_id"],
+                    conflict_field="story_id",
+                    existing_title=existing["title"],
+                )
 
             if existing:
                 next_ver = int(existing["story_version"]) + 1

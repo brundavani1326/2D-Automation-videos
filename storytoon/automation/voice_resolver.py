@@ -9,6 +9,7 @@ from typing import Any
 from storytoon.asset_database import DEFAULT_DB_PATH, get_connection
 from storytoon.automation.asset_scoring import score_voice_candidate
 from storytoon.automation.db_sync import VERIFIED_GEMINI_MODELS
+from storytoon.gemini_tts_provider import ALLOWED_GEMINI_TTS_MODELS, PRIMARY_GEMINI_TTS_MODEL
 
 
 def resolve_gemini_voices_for_blueprint(
@@ -29,14 +30,22 @@ def resolve_gemini_voices_for_blueprint(
         rd = dict(r)
         prov = rd.get("voice_provider") if "voice_provider" in cols else "edge_tts"
         is_active = int(rd.get("is_active", 0)) if "is_active" in cols else 1
-        models_raw = rd.get("model_compatibility_json") if "model_compatibility_json" in cols else "[]"
+        models_raw = (
+            rd.get("supported_models_json")
+            if "supported_models_json" in cols
+            else (rd.get("model_compatibility_json") if "model_compatibility_json" in cols else "[]")
+        )
         models = json.loads(models_raw or "[]")
+        compat_models = [m for m in models if m in ALLOWED_GEMINI_TTS_MODELS]
+        preferred_model = compat_models[0] if compat_models else PRIMARY_GEMINI_TTS_MODEL
         candidates.append({
             **rd,
             "voice_provider": prov,
             "is_active": is_active,
             "supported_emotions": json.loads(rd.get("supported_emotions_json") or "[]"),
             "supported_models": models,
+            "compatible_tts_models": compat_models,
+            "preferred_tts_model": preferred_model,
             "verified_model": any(m in VERIFIED_GEMINI_MODELS for m in models) or bool(prov == "google_gemini_tts"),
         })
 
@@ -80,6 +89,8 @@ def resolve_gemini_voices_for_blueprint(
             "voice_personality": best_cand["voice_personality"],
             "supported_emotions": best_cand["supported_emotions"],
             "supported_models": best_cand["supported_models"],
+            "compatible_tts_models": best_cand["compatible_tts_models"],
+            "preferred_tts_model": best_cand["preferred_tts_model"],
             "approval_status": best_cand["voice_approval_status"],
             "selection_score": best_eval["score"],
             "selection_reason": best_eval["selection_reason"],

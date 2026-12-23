@@ -67,14 +67,29 @@ class ThemeMetadataTests(unittest.TestCase):
                     self.assertFalse(item["exists_on_disk"])
 
     def test_live_database_initialized_and_original_assets_preserved(self) -> None:
-        tables = list_database_tables()
-        self.assertEqual(set(EXPECTED_TABLES), set(tables))
+        tables = set(list_database_tables())
+        self.assertTrue(set(EXPECTED_TABLES).issubset(tables))
+        self.assertTrue(
+            (tables - set(EXPECTED_TABLES)).issubset(
+                {
+                    "schema_migrations",
+                    "story_blueprints",
+                    "generation_jobs",
+                    "generation_job_events",
+                    "gemini_quota_limits",
+                    "gemini_api_request_ledger",
+                    "gemini_model_daily_state",
+                    "generation_job_quota_state",
+                }
+            )
+        )
 
         repo = AssetRepository()
         theme = repo.get_theme("panchatantra_enchanted_forest_v1")
         self.assertEqual(theme["maximum_duration_seconds"], 300.0)
         stories = StoryRepository().list_stories(theme_id="panchatantra_enchanted_forest_v1")
-        self.assertEqual(len(stories), 10)
+        seeded_concepts = [s for s in stories if s.get("origin_type") == "original_panchatantra_inspired_draft"]
+        self.assertEqual(len(seeded_concepts), 10)
         self.assertTrue(repo.validate_asset_references()["valid"])
 
         checkpoint = json.loads(CHECKPOINT_PATH.read_text(encoding="utf-8"))

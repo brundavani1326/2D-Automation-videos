@@ -347,7 +347,11 @@ async function submitReview(kind, itemType, itemId, extraChecksum, uid) {{
       const resp = await fetch(endpoint, {{ method: 'POST', headers: {{'Content-Type': 'application/json'}}, body: JSON.stringify(body) }});
       const json = await resp.json();
       if (json.ok) {{
-        outEl.innerHTML = `<span class="pill ok">Saved to SQLite &amp; Ledger as ${{statusVal}}</span>`;
+        await syncFromApprovalApi();
+        const refreshedOut = document.getElementById('out_' + uid);
+        if (refreshedOut) {{
+          refreshedOut.innerHTML = `<span class="pill ok">Saved to SQLite &amp; Ledger as ${{statusVal}}</span>`;
+        }}
         return;
       }}
       outEl.innerHTML = `<span class="pill err">${{json.error}}</span>`;
@@ -357,6 +361,7 @@ async function submitReview(kind, itemType, itemId, extraChecksum, uid) {{
   outEl.innerHTML = `<span class="pill warn">Run explicit PowerShell command to persist:</span><br><code>${{cliCmd}}</code>`;
 }}
 
+function renderAllTabs() {{
 // 1. Overview & Blockers
 document.getElementById('tab-overview').innerHTML = `
   <div class="grid">
@@ -483,6 +488,51 @@ document.getElementById('tab-perf').innerHTML = `
     </div>
   </div>
 `;
+}}
+
+async function syncFromApprovalApi() {{
+  if (!IS_HTTP) return;
+  const badge = document.getElementById('serverModeBadge');
+  try {{
+    const resp = await fetch('/api/approvals', {{ cache: 'no-store' }});
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const payload = await resp.json();
+    const inv = payload.inventory || {{}};
+    if (inv.summary_counts) DATA.inventory_counts = inv.summary_counts;
+    if (typeof inv.total_assets === 'number') DATA.total_assets = inv.total_assets;
+    const byKey = {{}};
+    (inv.items || []).forEach(it => {{ byKey[it.asset_type + '::' + it.asset_id] = it; }});
+    (DATA.characters || []).forEach(c => {{
+      const liveC = byKey['character::' + c.asset_id];
+      if (liveC) c.effective_status = liveC.effective_status;
+      if (c.walk_item) {{
+        const liveW = byKey[c.walk_item.asset_type + '::' + c.walk_item.asset_id];
+        if (liveW) c.walk_item.effective_status = liveW.effective_status;
+      }}
+    }});
+    (DATA.backgrounds_v2 || []).forEach(b => {{
+      const liveB = byKey['background::' + b.asset_id];
+      if (liveB) b.effective_status = liveB.effective_status;
+    }});
+    (DATA.voices || []).forEach(v => {{
+      const liveV = byKey['voice_profile::' + v.asset_id];
+      if (liveV) v.effective_status = liveV.effective_status;
+    }});
+    const scripts = payload.scripts || {{}};
+    (DATA.scripts || []).forEach(sc => {{
+      if (scripts[sc.story_id]) sc.stage_status = scripts[sc.story_id].stage_status;
+    }});
+    renderAllTabs();
+    badge.textContent = `LIVE LOCAL APPROVAL API (${{DATA.total_assets}} ASSETS)`;
+    badge.className = 'pill ok';
+  }} catch (err) {{
+    badge.textContent = 'LOCAL API UNREACHABLE';
+    badge.className = 'pill err';
+  }}
+}}
+
+renderAllTabs();
+if (IS_HTTP) syncFromApprovalApi();
 </script>
 </body>
 </html>

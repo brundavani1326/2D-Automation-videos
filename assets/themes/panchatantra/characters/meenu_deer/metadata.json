@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "character_id": "meenu_deer",
+  "display_name": "Meenu the Deer",
+  "character_name": "Meenu",
+  "species": "Indian spotted deer (Chital)",
+  "personality": [
+    "gentle",
+    "innocent",
+    "curious",
+    "cheerful",
+    "friendly"
+  ],
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "approval_status": "pending_review",
+  "registered_in_sqlite": true,
+  "rig_implemented": true,
+  "animations_implemented": true,
+  "generation_provenance": {
+    "provider": "image-generator-subagent",
+    "source_artifact": "C:/Users/SAI TEJA/.gemini/antigravity/brain/a63be50e-aace-449d-bd1d-1c2ea71e91df/meenu_the_deer_1797582453931.jpg",
+    "style_references": [
+      "assets/themes/panchatantra/characters/gajju_elephant/base.svg",
+      "assets/themes/panchatantra/characters/chikki_squirrel/base.svg",
+      "assets/themes/panchatantra/characters/koko_monkey/base.svg",
+      "assets/themes/panchatantra/previews/character_style_comparison.png"
+    ]
+  },
+  "visual_traits": {
+    "coat_color": "warm_cinnamon_brown_with_cream_white_spots",
+    "chest_and_belly": "soft_cream",
+    "eyes": "large_expressive_dark_brown_with_white_catchlights",
+    "ears": "cute_rounded_deer_ears_with_soft_pink_inner",
+    "antlers": false,
+    "legs": "four_clearly_separated_legs_with_dark_hooves",
+    "pose": "full_body_neutral_standing_three_quarter_right",
+    "outline_style": "clean_dark_brown_vector_cartoon"
+  },
+  "assets": {
+    "original_high_res": {
+      "path": "assets/themes/panchatantra/characters/meenu_deer/meenu_deer_original.jpg",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGB",
+      "sha256": "0f83e593536be71a650d27dd20a79c3d1341cc79fb5854d3e0c04e9ecc3d67dd"
+    },
+    "transparent_png": {
+      "path": "assets/themes/panchatantra/characters/meenu_deer/meenu_deer_transparent.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "sha256": "278fd1be1a4d4f6b7db70bb63344db44334c95c6a9d3b3ce0bb1e2c5d7da00f9"
+    },
+    "cropped_transparent_png": {
+      "path": "assets/themes/panchatantra/characters/meenu_deer/meenu_deer_cropped_transparent.png",
+      "width": 648,
+      "height": 875,
+      "mode": "RGBA",
+      "tight_alpha_bbox": [204, 91, 819, 933],
+      "padding_px": 16,
+      "sha256": "d5c420bfe80ad20b07e1b68caf9fb19d172e8a3c14a57cbf851457bf5f4bba9c"
+    },
+    "preview_png": {
+      "path": "assets/themes/panchatantra/characters/meenu_deer/meenu_deer_preview.png",
+      "sha256": "d581eefb9af53dcf6d0c128fac6a299b988b8004bf138072deb2e21b79b59339"
+    },
+    "preview_html": {
+      "path": "assets/themes/panchatantra/characters/meenu_deer/meenu_deer_preview.html"
+    }
+  },
+  "recommended_stage_placement": {
+    "character_orientation": "three_quarter_right",
+    "recommended_stage_height_px_1080p": 500,
+    "proportion_ratio_vs_gajju": 0.714,
+    "cropped_ground_anchor": {
+      "anchor_x": 388,
+      "ground_y": 858
+    }
+  },
+  "rigging_recommendation": {
+    "pipeline_compatibility_note": "Current scene_composer.py and AnimalCharacterRig require a multi-joint hierarchical SVG puppet (base.svg, rig.json, expressions/*.svg, and mouth_config visemes). Raster PNGs are not directly animatable per limb or viseme.",
+    "recommended_approach": "Post-approval segmented SVG puppet rig modeled after gajju_elephant, adding a trunkless quadruped category/rule in animal_rig_schema.py (groups: tail, back_left_leg, back_right_leg, body, front_left_leg, front_right_leg, head, neck_or_head_pivot, left_ear, right_ear, eyebrows, eyes, mouth) plus 9 expression SVGs and walking leg cycle in animal_animation.py."
+  }
+}

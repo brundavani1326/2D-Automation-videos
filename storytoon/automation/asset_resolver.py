@@ -160,7 +160,7 @@ def resolve_blueprint_assets(
         bg_meta = None
         if bg_sel.get("resolved"):
             try:
-                _, bg_meta = load_background(bg_sel["background_id"], base_root=base_root)
+                _, bg_meta = load_background(bg_sel["background_id"], base_root=base_root, db_path=db_path)
             except Exception:
                 bg_meta = None
 
@@ -209,16 +209,48 @@ def resolve_blueprint_assets(
                 char_positions[cid] = {"start_x": p["x"], "ground_y": p["y"], "scale": 0.65}
                 facing_targets[cid] = p["initial_facing"]
 
-        # Align speaker->listener facing on dialogue turns dynamically from computed positions
+        # Resolve speaker->listener & scenic-landmark orientation dynamically per dialogue beat
+        bid_sel = bg_sel.get("background_id", "") if bg_sel.get("resolved") else ""
+        landmark_coords: dict[str, tuple[float, float]] = {
+            "water": (960.0, 725.0) if "riverbank" in bid_sel else (1465.0, 780.0),
+            "waterfall": (1465.0, 640.0),
+            "horizon_view": (1350.0, 600.0) if "sunset" in bid_sel else (1420.0, 640.0),
+        }
+        if bg_meta and isinstance(bg_meta.get("landmarks"), dict):
+            for lkey, lval in bg_meta["landmarks"].items():
+                if isinstance(lval, dict) and "x" in lval and "y" in lval:
+                    landmark_coords[lkey] = (float(lval["x"]), float(lval["y"]))
+                elif isinstance(lval, (list, tuple)) and len(lval) >= 2:
+                    landmark_coords[lkey] = (float(lval[0]), float(lval[1]))
         for ev in act_out["dialogue_events"]:
             spk = ev["speaker_id"]
+            lm = ev.get("look_target_landmark")
+            if lm and lm in landmark_coords:
+                ev["look_target_point"] = list(landmark_coords[lm])
             if spk in char_positions and ev["listeners"]:
-                primary_listener = next((l for l in ev["listeners"] if l in char_positions), None)
+                explicit_partner = ev.get("target_partner_id")
+                primary_listener = (
+                    explicit_partner
+                    if explicit_partner and explicit_partner in char_positions and explicit_partner != spk
+                    else next((l for l in ev["listeners"] if l in char_positions), None)
+                )
                 if primary_listener:
                     fmap: dict[str, str] = {}
                     sx = float(char_positions[spk]["start_x"])
                     lx = float(char_positions[primary_listener]["start_x"])
-                    fmap[spk] = compute_facing_direction(actor_x=sx, partner_x=lx)
+                    partner_dir = compute_facing_direction(actor_x=sx, partner_x=lx)
+                    if lm and lm in landmark_coords:
+                        lm_x = landmark_coords[lm][0]
+                        lm_dir = "right" if lm_x > sx + 20.0 else ("left" if lm_x < sx - 20.0 else partner_dir)
+                        # Only orient toward landmark if at least one partner lies on that side (respects speaker-facing gate)
+                        has_partner_that_way = any(
+                            compute_facing_direction(actor_x=sx, partner_x=float(char_positions[p]["start_x"])) == lm_dir
+                            for p in ev["listeners"]
+                            if p in char_positions
+                        )
+                        fmap[spk] = lm_dir if has_partner_that_way else partner_dir
+                    else:
+                        fmap[spk] = partner_dir
                     for lcid in ev["listeners"]:
                         if lcid in char_positions:
                             fmap[lcid] = compute_facing_direction(actor_x=float(char_positions[lcid]["start_x"]), partner_x=sx)
@@ -282,6 +314,13 @@ def resolve_blueprint_assets(
         *[f"OPTIONAL: {o['reason']}" for o in missing_report["optional_missing_capabilities"]],
     ]
 
+    from storytoon.automation.background_relevance import audit_story_backgrounds_relevance
+
+    bg_relevance = audit_story_backgrounds_relevance(
+        bg_res["selected_background_ids"],
+        base_root=base_root,
+        db_path=db_path,
+    )
     resolved_plan: dict[str, Any] = {
         "schema_version": "1.0",
         "story_id": bp["story_id"],
@@ -295,6 +334,7 @@ def resolve_blueprint_assets(
         "selected_characters": char_res["resolved_characters"],
         "selected_voices": voice_res["selected_voices"],
         "selected_background_ids": bg_res["selected_background_ids"],
+        "background_relevance": bg_relevance,
         "asset_checksums": asset_checksums,
         "asset_review_status": asset_review_status,
         "missing_capability_warnings": warnings,

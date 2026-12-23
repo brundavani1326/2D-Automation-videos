@@ -8,15 +8,17 @@ from storytoon.gemini_tts_provider import (
     sanitize_spoken_text,
 )
 
-# Extend Koko character style alongside Gajju, Chikki, and Narrator cleanly
+# Extend Koko and Meenu character styles alongside Gajju, Chikki, and Narrator cleanly
 AUTOMATION_STYLE_PREFIX: dict[str, dict[str, str]] = {
     "en": {
         **CHARACTER_STYLE_PREFIX["en"],
         "koko_monkey": "Lively, playful, expressive little monkey speaking crisp natural Indian English for children",
+        "meenu_deer": "Gentle, sweet, cheerful young spotted deer speaking clear warm Indian English for children with natural conversational rhythm",
     },
     "te": {
         **CHARACTER_STYLE_PREFIX["te"],
         "koko_monkey": "Lively, playful, warm little monkey speaking natural expressive Telugu for children",
+        "meenu_deer": "Gentle, sweet, cheerful young spotted deer speaking clear natural expressive Telugu for children, warm conversational rhythm with gentle pauses, neither robotic nor overly high-pitched",
     },
 }
 

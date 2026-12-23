@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "phase": "10C",
+  "art_direction": {
+    "style": "Premium 2D children's storybook cartoon illustration, Indian tropical forest world, clean rounded dark-umber outlines (#2B2118), soft painterly gouache/cel shading, bright natural daylight, warm harmonious colors",
+    "aspect_ratio": "16:9",
+    "preferred_resolution": "3840x2160",
+    "minimum_resolution": "1920x1080",
+    "negative_prompt": "3D render, photorealistic, harsh shadows, neon colors, text, signature, watermark, logo, embedded characters, animals, humans, cluttered foreground obstacles, extreme perspective distortion, dark horror tones"
+  },
+  "backgrounds": [
+    {
+      "id": "forest_clearing_magnific",
+      "location_type": "forest_clearing",
+      "suggested_asset_id": "magnific_forest_clearing_v1",
+      "ground_alignment_y": 935,
+      "time_of_day": "morning",
+      "prompt": "Wide 16:9 2D children's cartoon storybook background of a sunlit Indian forest clearing beneath a majestic spreading banyan tree with soft hanging aerial roots, lush emerald grass carpet in the foreground leaving a wide flat open walkable grassy center meadow along the lower third, gentle dappled golden morning sunbeams, warm pastel wildflowers at the edges only, distant misty green forest hills, clean cel-shaded storybook painting with crisp soft dark-umber outlines, calm welcoming mood, zero animals, zero people, zero text, no watermark.",
+      "negative_prompt": "animals, characters, people, text, watermark, logo, fences, rocks blocking center ground, dark shadows, 3D CGI"
+    },
+    {
+      "id": "forest_pathway_magnific",
+      "location_type": "forest_pathway",
+      "suggested_asset_id": "magnific_forest_pathway_v1",
+      "ground_alignment_y": 942,
+      "time_of_day": "morning",
+      "prompt": "Wide 16:9 2D children's cartoon storybook background of a gentle winding warm sandstone forest pathway through vibrant tropical Indian trees and flowering bushes, wide smooth level earthen trail spanning horizontally across the lower third for character walking, soft morning sunbeams slanting across leaves, receding layered woodland depth, clean harmonious cel-shaded illustration style with gentle brush texture, zero characters, zero animals, zero text.",
+      "negative_prompt": "characters, animals, vehicles, text, watermark, steep stairs, deep ruts, dark forest, photorealistic"
+    },
+    {
+      "id": "bamboo_forest_magnific",
+      "location_type": "bamboo_forest",
+      "suggested_asset_id": "magnific_bamboo_forest_v1",
+      "ground_alignment_y": 935,
+      "time_of_day": "morning",
+      "prompt": "Wide 16:9 2D children's cartoon storybook background of an enchanting emerald Indian bamboo grove, tall graceful segmented bamboo stalks framing the left and right edges while leaving a bright open moss-and-dirt clearing across the entire center lower third for characters to walk and talk, golden morning mist and soft glowing sunbeams filtering down through bamboo leaves, serene peaceful atmosphere, clean 2D animation background art, zero characters, zero text.",
+      "negative_prompt": "animals, panda, monkey, squirrel, elephant, bamboo blocking the center path, text, watermark, 3D CGI"
+    },
+    {
+      "id": "peaceful_riverbank_magnific",
+      "location_type": "riverbank",
+      "suggested_asset_id": "magnific_peaceful_riverbank_v1",
+      "ground_alignment_y": 950,
+      "time_of_day": "day",
+      "prompt": "Wide 16:9 2D children's cartoon storybook background of a peaceful Indian forest riverbank, calm shimmering teal water gently flowing horizontally behind a wide flat grassy and warm sandy bank spanning the entire foreground lower third, blooming pink lotus flowers floating quietly near the far reed bank, distant gentle green hills under clear warm sky, open uncluttered foreground for character conversations, clean 2D animated film background style, zero animals, zero text.",
+      "negative_prompt": "animals, boats, people, splashing waves blocking foreground, steep cliff, text, watermark, dark murky water"
+    },
+    {
+      "id": "forest_waterfall_magnific",
+      "location_type": "forest_waterfall",
+      "suggested_asset_id": "magnific_forest_waterfall_v1",
+      "ground_alignment_y": 935,
+      "time_of_day": "day",
+      "prompt": "Wide 16:9 2D children's cartoon storybook background of an enchanting sunlit Indian forest waterfall in the upper middle distance cascading softly over moss-covered rounded rocks into a crystal teal pool, while the lower foreground features a wide flat lush green meadow bank completely clear and dry for characters to stand and converse safely, subtle mist sparkle, vibrant storybook 2D cel art style, zero characters, zero text.",
+      "negative_prompt": "characters, animals, water flooding the lower foreground, dark cave, text, watermark, photorealistic"
+    },
+    {
+      "id": "sunset_hill_magnific",
+      "location_type": "sunset_hill",
+      "suggested_asset_id": "magnific_sunset_hill_v1",
+      "ground_alignment_y": 932,
+      "time_of_day": "sunset",
+      "prompt": "Wide 16:9 2D children's cartoon storybook background of a peaceful golden sunset hill viewpoint overlooking layered emerald valleys and distant winding river, warm peach-gold and lavender sunset sky with soft glowing sun near the horizon, wide gentle flat grassy crest across the lower third for three characters to sit and converse calmly, warm comforting twilight glow, clean 2D animation art style, zero characters, zero text.",
+      "negative_prompt": "characters, animals, silhouettes of people, text, watermark, harsh red neon sky, cliff drop in center"
+    }
+  ],
+  "characters": [
+    {
+      "character_id": "gajju_elephant",
+      "display_name": "Gajju the Young Indian Elephant",
+      "colors": "Warm soft slate-blue (#7C90A0) body, pale cream-ivory highlights, warm pastel pink inner ears, dark glossy expressive eyes",
+      "prompt": "Clean 2D children's cartoon character reference turnaround sheet of a cute friendly young Indian elephant named Gajju, showing front view and three-quarter right view on a pure plain white background, warm soft slate-blue skin, large gentle flapping ears with soft pastel pink inner lining, expressive big kind eyes, adorable curved trunk, small rounded cheerful tusks, clean consistent dark-umber (#2B2118) cartoon outlines, smooth flat cel colors, zero clothes, zero hats, zero props, clear separated silhouette for 2D vector rigging.",
+      "rig_compatibility_requirements": [
+        "Preserve 11 animated SVG groups: shadow, back_ear, tail, back_leg_far, back_leg_near, body, front_leg_far, front_leg_near, head, eyes, trunk, mouth, front_ear",
+        "Preserve all 8 facial expressions (neutral, happy, excited, sad, angry, scared, curious, surprised) and 7 mouth visemes",
+        "Keep static Magnific sheets as artist reference only until segmented into valid rig.json SVG layers"
+      ]
+    },
+    {
+      "character_id": "chikki_squirrel",
+      "display_name": "Chikki the Indian Palm Squirrel",
+      "colors": "Warm golden-cinnamon fur (#B56727), cream belly (#F6E2B3), three crisp dark-brown palm squirrel back stripes (#4A2C18)",
+      "prompt": "Clean 2D children's cartoon character reference turnaround sheet of a cute cheerful young Indian palm squirrel named Chikki, showing front view and three-quarter right view on a pure plain white background, warm golden-cinnamon fur, creamy soft chest, fluffy curled striped tail, three subtle cream and espresso palm squirrel back stripes, bright sparkling expressive eyes, friendly tiny paws, clean consistent dark-umber (#2B2118) outlines, smooth cel shading, zero clothes, zero props, clear pose for 2D animation rigging.",
+      "rig_compatibility_requirements": [
+        "Preserve separated SVG groups: shadow, tail, back_leg_far, body, back_leg_near, head, eyes, mouth, arm_far, arm_near",
+        "Preserve grounded walking leg stride (no continuous hopping) and all 8 facial expressions + 7 mouth visemes"
+      ]
+    },
+    {
+      "character_id": "koko_monkey",
+      "display_name": "Koko the Playful Indian Monkey",
+      "colors": "Warm caramel-brown fur (#A46434), soft peach-tan face/ears/belly (#F2CFA5), curly expressive tail",
+      "prompt": "Clean 2D children's cartoon character reference turnaround sheet of a playful friendly young Indian rhesus monkey named Koko, showing front view and three-quarter right view on a pure plain white background, warm caramel-brown fur, soft warm peach face mask and belly, rounded cute ears, bright lively expressive eyes, cute curled tail, clean consistent dark-umber (#2B2118) outlines, flat cel shading, zero accessories, zero hats, clear limb separation for 2D SVG animation rigging.",
+      "rig_compatibility_requirements": [
+        "Preserve Koko's v2 dedicated walking rig: leg_far, leg_near, arm_far, arm_near, head, tail, eyes, mouth",
+        "Preserve all 9 facial expressions (neutral, happy, excited, sad, angry, scared, curious, surprised, selfish) + 7 visemes"
+      ]
+    }
+  ]
+}

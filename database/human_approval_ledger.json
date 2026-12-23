@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-23T06:30:56+00:00",
+  "assets": {},
+  "scripts": {
+    "secret_of_true_friendship_te": {
+      "story_id": "secret_of_true_friendship_te",
+      "language": "te",
+      "script_version": 1,
+      "script_checksum": "786793b4ae552ecf281ca41fec3884a44355f350747f3075dcbbf6a1a45dfb75",
+      "stage_status": "approved",
+      "reviewer": "Cognysys",
+      "reviewed_at": "2026-12-23T06:30:56+00:00",
+      "comments": "Reviewed the Telugu script and moral. Dialogue-focused storytelling, simple actions, four characters and three relevant backgrounds approved.",
+      "revision_history": [
+        {
+          "story_id": "secret_of_true_friendship_te",
+          "language": "te",
+          "script_version": 1,
+          "script_checksum": "786793b4ae552ecf281ca41fec3884a44355f350747f3075dcbbf6a1a45dfb75",
+          "stage_status": "approved",
+          "reviewer": "Cognysys",
+          "reviewed_at": "2026-12-23T06:30:56+00:00",
+          "comments": "Reviewed the Telugu script and moral. Dialogue-focused storytelling, simple actions, four characters and three relevant backgrounds approved."
+        }
+      ]
+    }
+  }
+}

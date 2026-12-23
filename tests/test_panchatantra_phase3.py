@@ -207,7 +207,21 @@ class PanchatantraPhase3Tests(unittest.TestCase):
         conn = sqlite3.connect(DEFAULT_DB_PATH)
         try:
             tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name != 'sqlite_sequence'").fetchall()}
-            self.assertEqual(set(EXPECTED_TABLES), tables)
+            self.assertTrue(set(EXPECTED_TABLES).issubset(tables))
+            self.assertTrue(
+                (tables - set(EXPECTED_TABLES)).issubset(
+                    {
+                        "schema_migrations",
+                        "story_blueprints",
+                        "generation_jobs",
+                        "generation_job_events",
+                        "gemini_quota_limits",
+                        "gemini_api_request_ledger",
+                        "gemini_model_daily_state",
+                        "generation_job_quota_state",
+                    }
+                )
+            )
             proj_cnt = conn.execute(
                 "SELECT COUNT(*) FROM projects WHERE story_id='panchatantra_001_elephant_strength'"
             ).fetchone()[0]

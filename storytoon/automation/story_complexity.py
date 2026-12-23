@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from storytoon.automation.semantic_action_mapper import SEMANTIC_ACTION_SPECS
+
 SIMPLE_PREFERRED_ACTIONS: frozenset[str] = frozenset({
     "idle",
     "walking",
@@ -51,7 +53,7 @@ def evaluate_story_complexity(
         for ln in turns:
             total_beats += 1
             act = str(ln.get("action") or "talking").strip().lower()
-            if act in SIMPLE_PREFERRED_ACTIONS:
+            if act in SIMPLE_PREFERRED_ACTIONS or act in SEMANTIC_ACTION_SPECS:
                 simple_beats += 1
             else:
                 complicated_actions.append({

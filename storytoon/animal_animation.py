@@ -55,7 +55,13 @@ def get_animal_animation_state(
     cid = str(rig_metadata["character_id"])
     category = str(rig_metadata.get("character_category", "quadruped"))
     wrapper_id = str(rig_metadata["body_wrapper_id"])
+    parts_set = set(rig_metadata.get("body_part_groups") or [])
+    has_trunk = {"trunk_base", "trunk_mid", "trunk_tip"}.issubset(parts_set)
+    has_neck = "neck" in parts_set
     t = max(0.0, float(time_seconds))
+
+    if animation == "trunk_movement" and not has_trunk:
+        raise ValueError(f"{cid} is a trunkless rig and does not support 'trunk_movement'.")
 
     parts: dict[str, dict[str, float]] = {}
 
@@ -90,9 +96,12 @@ def get_animal_animation_state(
         if category == "quadruped":
             _set("left_ear", rotation=math.sin(t * 1.6) * 3.5)
             _set("right_ear", rotation=-math.sin(t * 1.6) * 2.5)
-            _set("trunk_base", rotation=math.sin(t * 1.5) * 4.5)
-            _set("trunk_mid", rotation=math.sin(t * 1.5 - 0.5) * 5.0)
-            _set("trunk_tip", rotation=math.sin(t * 1.5 - 1.0) * 6.0)
+            if has_neck:
+                _set("neck", rotation=math.sin(t * 1.2) * 1.4)
+            if has_trunk:
+                _set("trunk_base", rotation=math.sin(t * 1.5) * 4.5)
+                _set("trunk_mid", rotation=math.sin(t * 1.5 - 0.5) * 5.0)
+                _set("trunk_tip", rotation=math.sin(t * 1.5 - 1.0) * 6.0)
         else:
             _set("tail_tip", rotation=math.sin(t * 2.2 - 0.5) * 6.5)
             _set("right_foreleg", rotation=math.sin(t * 1.8) * 3.0)
@@ -113,9 +122,12 @@ def get_animal_animation_state(
         if category == "quadruped":
             _set("left_ear", rotation=math.sin(t * 3.2) * 5.5)
             _set("right_ear", rotation=-math.sin(t * 3.2) * 4.0)
-            _set("trunk_base", rotation=-5.0 + math.sin(t * 3.6) * 5.5)
-            _set("trunk_mid", rotation=math.sin(t * 3.6 - 0.4) * 6.0)
-            _set("trunk_tip", rotation=math.sin(t * 3.6 - 0.8) * 7.0)
+            if has_neck:
+                _set("neck", rotation=math.sin(t * 2.4) * 2.4)
+            if has_trunk:
+                _set("trunk_base", rotation=-5.0 + math.sin(t * 3.6) * 5.5)
+                _set("trunk_mid", rotation=math.sin(t * 3.6 - 0.4) * 6.0)
+                _set("trunk_tip", rotation=math.sin(t * 3.6 - 0.8) * 7.0)
         else:
             _set("tail_tip", rotation=math.sin(t * 3.2 - 0.5) * 8.0)
             _set("right_foreleg", rotation=-14.0 + math.sin(t * 5.2) * 10.0)
@@ -143,9 +155,12 @@ def get_animal_animation_state(
             _set("back_right_leg", rotation=-s * leg_amp)
             _set("left_ear", rotation=abs(s) * (10.0 if is_run else 5.5))
             _set("right_ear", rotation=-abs(s) * (8.0 if is_run else 4.5))
-            _set("trunk_base", rotation=s * 7.0)
-            _set("trunk_mid", rotation=math.sin(t * freq - 0.5) * 8.0)
-            _set("trunk_tip", rotation=math.sin(t * freq - 1.0) * 10.0)
+            if has_neck:
+                _set("neck", rotation=math.cos(t * freq) * (3.2 if is_run else 1.8))
+            if has_trunk:
+                _set("trunk_base", rotation=s * 7.0)
+                _set("trunk_mid", rotation=math.sin(t * freq - 0.5) * 8.0)
+                _set("trunk_tip", rotation=math.sin(t * freq - 1.0) * 10.0)
         else:
             # Energetic squirrel trot/hop
             _set("right_hindleg", rotation=s * leg_amp)
@@ -161,7 +176,10 @@ def get_animal_animation_state(
         _set("head", rotation=-3.0 + math.sin(t * 4.4) * 9.0)
         _set("left_ear", rotation=math.sin(t * 4.4 - 0.3) * 6.0)
         _set("right_ear", rotation=-math.sin(t * 4.4 - 0.3) * 4.5)
-        _set("trunk_base", rotation=math.sin(t * 4.4 - 0.4) * 6.5)
+        if has_neck:
+            _set("neck", rotation=math.sin(t * 4.4) * 2.5)
+        if has_trunk:
+            _set("trunk_base", rotation=math.sin(t * 4.4 - 0.4) * 6.5)
 
     elif animation == "ear_movement":
         _set("body", sy=1.0 + breath)
@@ -197,9 +215,12 @@ def get_animal_animation_state(
         if category == "quadruped":
             _set("left_ear", rotation=6.0 + math.sin(t * 7.0) * 11.0)
             _set("right_ear", rotation=-6.0 - math.sin(t * 7.0) * 9.0)
-            _set("trunk_base", rotation=-18.0 + math.sin(t * 6.0) * 9.0)
-            _set("trunk_mid", rotation=-14.0 + math.sin(t * 6.0 - 0.4) * 10.0)
-            _set("trunk_tip", rotation=-12.0 + math.sin(t * 6.0 - 0.8) * 12.0)
+            if has_neck:
+                _set("neck", rotation=-2.5 + math.sin(t * 6.0) * 2.8)
+            if has_trunk:
+                _set("trunk_base", rotation=-18.0 + math.sin(t * 6.0) * 9.0)
+                _set("trunk_mid", rotation=-14.0 + math.sin(t * 6.0 - 0.4) * 10.0)
+                _set("trunk_tip", rotation=-12.0 + math.sin(t * 6.0 - 0.8) * 12.0)
         else:
             _set("tail_tip", rotation=math.sin(t * 7.5 - 0.5) * 14.0)
             _set("right_foreleg", rotation=-26.0 + math.sin(t * 7.0) * 10.0)

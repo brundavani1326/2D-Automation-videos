@@ -6,9 +6,12 @@ import argparse
 import hashlib
 import http.server
 import json
-import socketserver
+import posixpath
+import signal
+import sys
 import threading
 import time
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
@@ -420,6 +423,73 @@ def verify_script_review_validity(
     return {"approved": True, "status": "approved", "reason": "Approved script checksum matches.", "record": rec}
 
 
+_ALLOWED_LOOPBACK_HOSTS: frozenset[str] = frozenset({"127.0.0.1", "localhost", "::1"})
+_ALLOWED_STATIC_ROOT_DIRS: frozenset[str] = frozenset({"assets", "output"})
+_BLOCKED_STATIC_EXTENSIONS: frozenset[str] = frozenset({
+    ".env",
+    ".py",
+    ".pyc",
+    ".pyo",
+    ".db",
+    ".sqlite",
+    ".sqlite3",
+    ".key",
+    ".pem",
+    ".p12",
+    ".pfx",
+    ".ps1",
+    ".bat",
+    ".cmd",
+    ".sh",
+})
+
+
+class _ReusableThreadingHTTPServer(http.server.ThreadingHTTPServer):
+    """Multi-threaded loopback HTTP server with fast socket reuse and non-blocking cleanup."""
+
+    allow_reuse_address = True
+    daemon_threads = True
+
+
+def _classify_static_request_path(raw_target: str, base_root: Path) -> tuple[str, Path | None]:
+    """Validate HTTP static file request against a strict allowlist (never serving .env/DB/source)."""
+    parsed = urllib.parse.urlparse(raw_target)
+    unquoted = urllib.parse.unquote(parsed.path or "/")
+    if "\x00" in unquoted or "\\" in unquoted:
+        return "forbidden", None
+
+    rel = unquoted.lstrip("/")
+    if not rel:
+        return "root_redirect", None
+    if rel == "favicon.ico":
+        return "no_content", None
+
+    parts = [p for p in rel.split("/") if p]
+    if not parts or any(p in (".", "..") or p.startswith(".") for p in parts):
+        return "forbidden", None
+
+    top_dir = parts[0].lower()
+    if top_dir not in _ALLOWED_STATIC_ROOT_DIRS:
+        return "forbidden", None
+
+    ext = Path(parts[-1]).suffix.lower()
+    if ext in _BLOCKED_STATIC_EXTENSIONS or parts[-1].lower().startswith(".env"):
+        return "forbidden", None
+
+    clean_rel = posixpath.normpath("/".join(parts))
+    allowed_base = (base_root / top_dir).resolve()
+    candidate = (base_root / clean_rel).resolve()
+    try:
+        if not candidate.is_relative_to(allowed_base):
+            return "forbidden", None
+    except ValueError:
+        return "forbidden", None
+
+    if not candidate.is_file():
+        return "not_found", None
+    return "ok", candidate
+
+
 def start_local_approval_server(
     *,
     host: str = "127.0.0.1",
@@ -427,34 +497,119 @@ def start_local_approval_server(
     db_path: Path | str = DEFAULT_DB_PATH,
     ledger_path: Path = DEFAULT_APPROVAL_LEDGER_PATH,
     base_root: Path = ROOT,
-) -> tuple[socketserver.TCPServer, int]:
-    """Serve workspace static previews + JSON /api/review endpoints for explicit human approval clicks."""
+) -> tuple[http.server.ThreadingHTTPServer, int]:
+    """Serve allowlisted studio previews + JSON /api/approvals & /api/review endpoints on loopback only."""
+    if host not in _ALLOWED_LOOPBACK_HOSTS:
+        raise ValueError(f"Refusing non-loopback bind host {host!r}; allowed: {sorted(_ALLOWED_LOOPBACK_HOSTS)}")
+
+    root_resolved = Path(base_root).resolve()
+    studio_rel = "/assets/themes/panchatantra/previews/production_readiness_studio.html"
+
     class _ApprovalHandler(http.server.SimpleHTTPRequestHandler):
+        protocol_version = "HTTP/1.1"
+
         def __init__(self, *args: Any, **kwargs: Any) -> None:
-            super().__init__(*args, directory=str(base_root), **kwargs)
+            super().__init__(*args, directory=str(root_resolved), **kwargs)
 
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
             return
 
+        def _send_json(self, status_code: int, payload: Any) -> None:
+            body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(status_code)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def handle_one_request(self) -> None:
+            try:
+                super().handle_one_request()
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                self.close_connection = True
+
+        def finish(self) -> None:
+            try:
+                super().finish()
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                pass
+
+        def copyfile(self, source: Any, outputfile: Any) -> None:
+            try:
+                super().copyfile(source, outputfile)
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                pass
+
         def do_GET(self) -> None:  # noqa: N802
-            if self.path == "/api/approvals":
-                inv = build_asset_approval_inventory(db_path=db_path, ledger_path=ledger_path, base_root=base_root)
-                led = load_approval_ledger(ledger_path)
-                body = json.dumps({"inventory": inv, "scripts": led.get("scripts", {})}).encode("utf-8")
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
+            req_path = urllib.parse.urlparse(self.path).path
+            if req_path == "/api/health":
+                studio_file = root_resolved / studio_rel.lstrip("/")
+                self._send_json(
+                    200,
+                    {
+                        "ok": True,
+                        "host": host,
+                        "port": self.server.server_address[1],
+                        "studio_html_exists": studio_file.is_file(),
+                    },
+                )
                 return
+            if req_path == "/api/approvals":
+                inv = build_asset_approval_inventory(db_path=db_path, ledger_path=ledger_path, base_root=root_resolved)
+                led = load_approval_ledger(ledger_path)
+                self._send_json(200, {"inventory": inv, "scripts": led.get("scripts", {})})
+                return
+
+            kind, safe_file = _classify_static_request_path(self.path, root_resolved)
+            if kind == "root_redirect":
+                self.send_response(302)
+                self.send_header("Location", studio_rel)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if kind == "no_content":
+                self.send_response(204)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            if kind == "forbidden":
+                self.send_error(403, "Access denied: path outside allowlisted preview directories")
+                return
+            if kind == "not_found" or safe_file is None:
+                self.send_error(404, "Preview asset not found")
+                return
+
+            # Normalize self.path cleanly to safe allowlisted relative path (query stripped)
+            rel_url = "/" + safe_file.relative_to(root_resolved).as_posix()
+            self.path = rel_url
             super().do_GET()
 
+        def do_HEAD(self) -> None:  # noqa: N802
+            req_path = urllib.parse.urlparse(self.path).path
+            if req_path in ("/api/health", "/api/approvals"):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            kind, safe_file = _classify_static_request_path(self.path, root_resolved)
+            if kind == "forbidden":
+                self.send_error(403, "Access denied")
+                return
+            if kind == "not_found" or safe_file is None:
+                self.send_error(404, "Not found")
+                return
+            self.path = "/" + safe_file.relative_to(root_resolved).as_posix()
+            super().do_HEAD()
+
         def do_POST(self) -> None:  # noqa: N802
+            req_path = urllib.parse.urlparse(self.path).path
             ln = int(self.headers.get("Content-Length", "0"))
             raw = self.rfile.read(ln) if ln > 0 else b"{}"
             try:
                 payload = json.loads(raw.decode("utf-8"))
-                if self.path == "/api/review-asset":
+                if req_path == "/api/review-asset":
                     out = record_asset_review(
                         asset_type=payload["asset_type"],
                         asset_id=payload["asset_id"],
@@ -464,9 +619,9 @@ def start_local_approval_server(
                         explicit_user_action=True,
                         db_path=db_path,
                         ledger_path=ledger_path,
-                        base_root=base_root,
+                        base_root=root_resolved,
                     )
-                elif self.path == "/api/review-script":
+                elif req_path == "/api/review-script":
                     out = record_script_review(
                         story_id=payload["story_id"],
                         script_checksum=payload["script_checksum"],
@@ -480,25 +635,25 @@ def start_local_approval_server(
                         ledger_path=ledger_path,
                     )
                 else:
-                    self.send_error(404, "Unknown endpoint")
+                    self._send_json(404, {"ok": False, "error": "Unknown endpoint"})
                     return
-                body = json.dumps({"ok": True, "record": out}).encode("utf-8")
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
+                self._send_json(200, {"ok": True, "record": out})
             except Exception as exc:
-                err_b = json.dumps({"ok": False, "error": str(exc)}).encode("utf-8")
-                self.send_response(400)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Content-Length", str(len(err_b)))
-                self.end_headers()
-                self.wfile.write(err_b)
+                self._send_json(400, {"ok": False, "error": str(exc)})
 
-    httpd = socketserver.TCPServer((host, port), _ApprovalHandler)
-    actual_port = httpd.server_address[1]
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    httpd = _ReusableThreadingHTTPServer((host, port), _ApprovalHandler)
+    actual_port = int(httpd.server_address[1])
+    httpd._startup_error = None  # type: ignore[attr-defined]
+
+    def _serve_loop() -> None:
+        try:
+            httpd.serve_forever(poll_interval=0.25)
+        except Exception as exc:  # noqa: BLE001
+            httpd._startup_error = exc  # type: ignore[attr-defined]
+
+    srv_thread = threading.Thread(target=_serve_loop, name=f"approval-http-{actual_port}", daemon=True)
+    srv_thread.start()
+    httpd._serve_thread = srv_thread  # type: ignore[attr-defined]
     return httpd, actual_port
 
 
@@ -526,6 +681,7 @@ def main(argv: list[str] | None = None) -> int:
     ps.add_argument("--confirm-human-review", action="store_true")
 
     pv = sub.add_parser("serve", help="Serve local Production Readiness Review Studio + live approval API.")
+    pv.add_argument("--host", default="127.0.0.1")
     pv.add_argument("--port", type=int, default=8765)
 
     args = parser.parse_args(argv)
@@ -554,13 +710,42 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return 0
     if args.command == "serve":
-        httpd, port = start_local_approval_server(port=args.port)
-        url = f"http://127.0.0.1:{port}/assets/themes/panchatantra/previews/production_readiness_studio.html"
-        print(f"Serving Production Readiness Studio & Approval API at {url} (Ctrl+C to stop)")
         try:
-            while True:
-                time.sleep(1.0)
+            httpd, port = start_local_approval_server(host=args.host, port=args.port)
+        except OSError as exc:
+            print(
+                f"ERROR: Could not bind approval studio server to http://{args.host}:{args.port} ({exc}). "
+                f"Another process may already be using port {args.port}.",
+                file=sys.stderr,
+                flush=True,
+            )
+            return 2
+
+        url = f"http://{args.host}:{port}/assets/themes/panchatantra/previews/production_readiness_studio.html"
+        stop_event = threading.Event()
+
+        def _request_stop(_signum: int, _frame: Any) -> None:
+            stop_event.set()
+
+        for sig in (getattr(signal, "SIGINT", None), getattr(signal, "SIGTERM", None)):
+            if sig is not None:
+                try:
+                    signal.signal(sig, _request_stop)
+                except (ValueError, OSError):
+                    pass
+
+        print(f"Serving Production Readiness Studio & Approval API at {url} (Ctrl+C to stop)", flush=True)
+        try:
+            srv_thread = getattr(httpd, "_serve_thread", None)
+            while not stop_event.is_set():
+                if srv_thread is not None and not srv_thread.is_alive():
+                    err = getattr(httpd, "_startup_error", None)
+                    print(f"ERROR: Approval server thread exited unexpectedly: {err}", file=sys.stderr, flush=True)
+                    return 3
+                stop_event.wait(0.5)
         except KeyboardInterrupt:
+            pass
+        finally:
             httpd.shutdown()
             httpd.server_close()
         return 0

@@ -22,6 +22,10 @@ _SPECIES_ALIASES: dict[str, str] = {
     "indian monkey": "koko_monkey",
     "rhesus macaque": "koko_monkey",
     "monkey": "koko_monkey",
+    "indian spotted deer": "meenu_deer",
+    "spotted deer": "meenu_deer",
+    "chital": "meenu_deer",
+    "deer": "meenu_deer",
 }
 
 

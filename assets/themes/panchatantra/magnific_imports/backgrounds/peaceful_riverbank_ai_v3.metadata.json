@@ -1,0 +1,228 @@
+{
+  "schema_version": "2.0",
+  "background_id": "peaceful_riverbank_ai_v3",
+  "display_name": "Peaceful Forest Riverbank (AI V3)",
+  "theme_id": "panchatantra_enchanted_forest_v1",
+  "location_type": "riverbank",
+  "location_type_alias": "peaceful_riverbank",
+  "environment_type": "riverbank",
+  "asset_format": "raster",
+  "source": "assets/themes/panchatantra/magnific_imports/backgrounds/peaceful_riverbank_morning_1920x1080.png",
+  "optional_4k_asset_path": "assets/themes/panchatantra/magnific_imports/backgrounds/peaceful_riverbank_morning_3840x2160.png",
+  "generation_provider": "image-generator-subagent",
+  "source_attribution": "Generated via StoryToon image-generator subagent (pending human review); not Magnific AI.",
+  "scene_description": "Peaceful Indian tropical forest riverbank with turquoise flowing water, gentle ripples, floating leaves, pink lotus blossoms, shallow underwater stones, mossy bank boulders, and a dry sandy/grassy foreground.",
+  "time_of_day": "morning",
+  "lighting": "soft_morning_sunlight",
+  "narrative_tags": [
+    "riverbank",
+    "peaceful_riverbank",
+    "conversation",
+    "walkable"
+  ],
+  "environmental_features": [
+    "water_surface",
+    "flowing_water_ripples",
+    "floating_leaves_and_lotus_flowers",
+    "underwater_stones",
+    "dry_foreground"
+  ],
+  "landmarks": {
+    "water": {
+      "x": 960.0,
+      "y": 710.0,
+      "preferred_tall_character_side": "right"
+    }
+  },
+  "style_consistency": {
+    "art_style": "2d_hand_painted_children_storybook",
+    "line_work": "warm_dark_brown_ink_clean_outlines",
+    "shading": "soft_cel_shading",
+    "palette": "rich_balanced_indian_tropical_forest",
+    "perspective": "16_9_side_view_animation_friendly",
+    "style_reference": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_pathway_morning_1920x1080.png",
+    "no_embedded_characters_or_text": true
+  },
+  "verified_visual_inspection": {
+    "visually_inspected": true,
+    "style_consistent_with_reference": true,
+    "zero_characters_or_text": true,
+    "verified_features": [
+      "water_surface",
+      "flowing_water_ripples",
+      "floating_leaves_and_lotus_flowers",
+      "underwater_stones",
+      "dry_foreground"
+    ],
+    "human_approval_required": true
+  },
+  "walkable": true,
+  "conversation_suitability": {
+    "two_characters": true,
+    "three_characters": true,
+    "recommended_zones": [
+      "left",
+      "center",
+      "right"
+    ]
+  },
+  "resolution": {
+    "width": 1920,
+    "height": 1080,
+    "view_box": "0 0 1920 1080",
+    "source_width": 1920,
+    "source_height": 1080
+  },
+  "foreground_layer_path": null,
+  "ground_anchors": {
+    "default_y": 950.0,
+    "left": {
+      "x": 550.4,
+      "y": 950.0
+    },
+    "center": {
+      "x": 960.0,
+      "y": 950.0
+    },
+    "right": {
+      "x": 1369.6,
+      "y": 950.0
+    }
+  },
+  "ground_profile": {
+    "type": "flat_plane",
+    "default_y": 950.0,
+    "y_min": 925,
+    "y_max": 975
+  },
+  "placement_zones": {
+    "left": {
+      "x": 550.4,
+      "y": 950.0,
+      "perspective_scale": 0.98,
+      "safe_height_px": 705,
+      "depth_order": "mid"
+    },
+    "center": {
+      "x": 960.0,
+      "y": 950.0,
+      "perspective_scale": 1.0,
+      "safe_height_px": 715,
+      "depth_order": "mid"
+    },
+    "right": {
+      "x": 1369.6,
+      "y": 950.0,
+      "perspective_scale": 0.98,
+      "safe_height_px": 705,
+      "depth_order": "mid"
+    }
+  },
+  "walkable_area": {
+    "x_min": 320,
+    "x_max": 1600,
+    "y_min": 925,
+    "y_max": 975
+  },
+  "obstacle_areas": [
+    {
+      "id": "river_channel_and_shore",
+      "x_min": 0,
+      "x_max": 1920,
+      "y_min": 580,
+      "y_max": 850,
+      "reason": "Turquoise river channel and mossy shoreline"
+    },
+    {
+      "id": "left_banyan_trunk",
+      "x_min": 0,
+      "x_max": 310,
+      "y_min": 650,
+      "y_max": 1000,
+      "reason": "Left banyan trunk & boulders"
+    },
+    {
+      "id": "right_banyan_trunk",
+      "x_min": 1610,
+      "x_max": 1920,
+      "y_min": 650,
+      "y_max": 1000,
+      "reason": "Right banyan trunk & boulders"
+    }
+  ],
+  "character_scaling": {
+    "gajju_elephant": {
+      "base_stage_height_px": 700,
+      "min_scale": 0.68,
+      "max_scale": 1.18
+    },
+    "meenu_deer": {
+      "base_stage_height_px": 500,
+      "min_scale": 0.68,
+      "max_scale": 1.18
+    },
+    "chikki_squirrel": {
+      "base_stage_height_px": 270,
+      "min_scale": 0.68,
+      "max_scale": 1.18
+    },
+    "koko_monkey": {
+      "base_stage_height_px": 410,
+      "min_scale": 0.68,
+      "max_scale": 1.18
+    },
+    "ratio_gajju_to_chikki": 2.593,
+    "ratio_gajju_to_meenu": 1.4
+  },
+  "environmental_animations": {
+    "sunbeam_pulse": {
+      "target_id": "lighting",
+      "min_opacity": 0.85,
+      "max_opacity": 1.0,
+      "period_s": 8.0
+    }
+  },
+  "camera_limits": {
+    "min_zoom": 1.0,
+    "max_zoom": 1.25,
+    "max_pan_x": 100,
+    "max_pan_y": 60
+  },
+  "camera_safe_bounds": {
+    "x_min": 140,
+    "x_max": 1780,
+    "y_top_min": 75,
+    "y_bottom_max": 1035
+  },
+  "lighting_presets": {
+    "morning": {
+      "label": "Soft Morning Sunlight",
+      "sky_tint": "#FFF1C9",
+      "sky_tint_opacity": 0.1,
+      "beam_color": "#FFF6CE",
+      "beam_opacity": 0.22,
+      "ambient_tint": "#FFEBC2",
+      "ambient_opacity": 0.06
+    },
+    "day": {
+      "label": "Bright Enchanted Day",
+      "sky_tint": "#E3F6FF",
+      "sky_tint_opacity": 0.05,
+      "beam_color": "#FFFBEB",
+      "beam_opacity": 0.16,
+      "ambient_tint": "#FFFFFF",
+      "ambient_opacity": 0.02
+    },
+    "sunset": {
+      "label": "Golden Forest Sunset",
+      "sky_tint": "#FF9E64",
+      "sky_tint_opacity": 0.24,
+      "beam_color": "#FFD180",
+      "beam_opacity": 0.24,
+      "ambient_tint": "#EA7B4A",
+      "ambient_opacity": 0.1
+    }
+  },
+  "review_status": "pending_review",
+  "version": 3
+}

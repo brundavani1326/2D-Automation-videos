@@ -52,7 +52,7 @@ def compose_scene_assets_payload(
 
     # Cache character SVGs, rigs, expressions & all 7 viseme mouth SVG primitives
     characters_payload: dict[str, Any] = {}
-    extra_emotions = ("selfish", "nervous", "thinking", "determined", "surprised")
+    extra_emotions = ("selfish", "nervous", "thinking", "determined", "surprised", "shy")
     for cid in sorted(char_ids):
         c_dir = chars_dir / cid
         if not (c_dir / "rig.json").is_file():
@@ -561,12 +561,14 @@ function renderFrameObj(f) {{
       gajju_elephant: isTe ? 'గజ్జు' : 'Gajju',
       chikki_squirrel: isTe ? 'చిక్కీ' : 'Chikki',
       koko_monkey: isTe ? 'కోకో' : 'Koko',
+      meenu_deer: isTe ? 'మీనూ' : 'Meenu',
     }};
     const colors = {{
       narrator: '#475569',
       gajju_elephant: '#2563eb',
       chikki_squirrel: '#d97706',
       koko_monkey: '#b45309',
+      meenu_deer: '#c2410c',
     }};
     badge.textContent = names[f.spk] || f.spk || '';
     badge.style.background = colors[f.spk] || '#334155';

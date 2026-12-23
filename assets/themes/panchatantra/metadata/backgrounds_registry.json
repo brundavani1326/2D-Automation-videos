@@ -1,8 +1,237 @@
 {
   "schema_version": "1.0",
   "theme_id": "panchatantra_enchanted_forest_v1",
-  "count": 10,
+  "count": 15,
   "backgrounds": {
+    "bamboo_forest_ai_v3": {
+      "background_id": "bamboo_forest_ai_v3",
+      "version": 3,
+      "theme_id": "panchatantra_enchanted_forest_v1",
+      "display_name": "Sunlit Emerald Bamboo Forest (AI V3)",
+      "location_type": "bamboo_forest",
+      "environment_type": "bamboo_forest",
+      "replaces_v1": null,
+      "time_of_day": "day",
+      "lighting": "filtered_canopy_daylight",
+      "weather": "clear",
+      "narrative_tags": [
+        "bamboo_forest",
+        "conversation",
+        "walkable"
+      ],
+      "walkable": true,
+      "conversation_suitability": {
+        "two_characters": true,
+        "three_characters": true,
+        "recommended_zones": [
+          "left",
+          "center",
+          "right"
+        ]
+      },
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "ground_alignment_y": 940,
+      "ground_profile": {
+        "type": "flat_plane",
+        "default_y": 940.0,
+        "y_min": 910,
+        "y_max": 965
+      },
+      "placement_zones": {
+        "ground_anchors": {
+          "default_y": 940.0,
+          "left": {
+            "x": 563.2,
+            "y": 940.0
+          },
+          "center": {
+            "x": 960.0,
+            "y": 940.0
+          },
+          "right": {
+            "x": 1356.8,
+            "y": 940.0
+          }
+        },
+        "ground_profile": {
+          "type": "flat_plane",
+          "default_y": 940.0,
+          "y_min": 910,
+          "y_max": 965
+        },
+        "placement_zones": {
+          "left": {
+            "x": 563.2,
+            "y": 940.0,
+            "perspective_scale": 0.98,
+            "safe_height_px": 705,
+            "depth_order": "mid"
+          },
+          "center": {
+            "x": 960.0,
+            "y": 940.0,
+            "perspective_scale": 1.0,
+            "safe_height_px": 715,
+            "depth_order": "mid"
+          },
+          "right": {
+            "x": 1356.8,
+            "y": 940.0,
+            "perspective_scale": 0.98,
+            "safe_height_px": 705,
+            "depth_order": "mid"
+          }
+        },
+        "walkable_area": {
+          "x_min": 340,
+          "x_max": 1580,
+          "y_min": 910,
+          "y_max": 965
+        },
+        "obstacle_areas": [
+          {
+            "id": "left_bamboo_grove",
+            "x_min": 0,
+            "x_max": 330,
+            "y_min": 0,
+            "y_max": 1020,
+            "reason": "Dense left bamboo stalks & ferns"
+          },
+          {
+            "id": "right_bamboo_grove",
+            "x_min": 1590,
+            "x_max": 1920,
+            "y_min": 0,
+            "y_max": 1020,
+            "reason": "Dense right bamboo stalks & ferns"
+          }
+        ],
+        "location_type_alias": "bamboo_forest",
+        "environmental_features": [
+          "bamboo_groves",
+          "visible_walking_path",
+          "fallen_bamboo_leaves",
+          "small_fallen_twig_detail"
+        ],
+        "landmarks": {
+          "bamboo_trail": {
+            "x": 960.0,
+            "y": 780.0,
+            "preferred_tall_character_side": "either"
+          }
+        },
+        "style_consistency": {
+          "art_style": "2d_hand_painted_children_storybook",
+          "line_work": "warm_dark_brown_ink_clean_outlines",
+          "shading": "soft_cel_shading",
+          "palette": "rich_balanced_indian_tropical_forest",
+          "perspective": "16_9_side_view_animation_friendly",
+          "style_reference": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_pathway_morning_1920x1080.png",
+          "no_embedded_characters_or_text": true
+        },
+        "verified_visual_inspection": {
+          "visually_inspected": true,
+          "style_consistent_with_reference": true,
+          "zero_characters_or_text": true,
+          "verified_features": [
+            "bamboo_groves",
+            "visible_walking_path",
+            "fallen_bamboo_leaves",
+            "small_fallen_twig_detail"
+          ],
+          "human_approval_required": true
+        },
+        "optional_4k_asset_path": "assets/themes/panchatantra/magnific_imports/backgrounds/bamboo_forest_day_3840x2160.png",
+        "generation_provider": "image-generator-subagent",
+        "narrative_tags": [
+          "bamboo_forest",
+          "conversation",
+          "walkable"
+        ],
+        "character_scaling": {
+          "gajju_elephant": {
+            "base_stage_height_px": 700,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "chikki_squirrel": {
+            "base_stage_height_px": 270,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "koko_monkey": {
+            "base_stage_height_px": 410,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "ratio_gajju_to_chikki": 2.593
+        },
+        "camera_safe_bounds": {
+          "x_min": 140,
+          "x_max": 1780,
+          "y_top_min": 75,
+          "y_bottom_max": 1035
+        },
+        "conversation_suitability": {
+          "two_characters": true,
+          "three_characters": true,
+          "recommended_zones": [
+            "left",
+            "center",
+            "right"
+          ]
+        }
+      },
+      "obstacle_areas": [
+        {
+          "id": "left_bamboo_grove",
+          "x_min": 0,
+          "x_max": 330,
+          "y_min": 0,
+          "y_max": 1020,
+          "reason": "Dense left bamboo stalks & ferns"
+        },
+        {
+          "id": "right_bamboo_grove",
+          "x_min": 1590,
+          "x_max": 1920,
+          "y_min": 0,
+          "y_max": 1020,
+          "reason": "Dense right bamboo stalks & ferns"
+        }
+      ],
+      "camera_limits": {
+        "min_zoom": 1.0,
+        "max_zoom": 1.25,
+        "max_pan_x": 100,
+        "max_pan_y": 60
+      },
+      "camera_safe_bounds": {
+        "x_min": 140,
+        "x_max": 1780,
+        "y_top_min": 75,
+        "y_bottom_max": 1035
+      },
+      "layers": [],
+      "parallax_factors": {},
+      "environmental_animations": {
+        "sunbeam_pulse": {
+          "target_id": "lighting",
+          "min_opacity": 0.85,
+          "max_opacity": 1.0,
+          "period_s": 8.0
+        }
+      },
+      "layered_svg_path": "assets/themes/panchatantra/magnific_imports/backgrounds/bamboo_forest_day_1920x1080.png",
+      "preview_path": "",
+      "animated_layers": [
+        "sunbeam_pulse"
+      ],
+      "approval_status": "pending_review"
+    },
     "bamboo_forest_v2": {
       "background_id": "bamboo_forest_v2",
       "version": 2,
@@ -1213,6 +1442,237 @@
       ],
       "approval_status": "pending_review"
     },
+    "forest_pathway_ai_v3": {
+      "background_id": "forest_pathway_ai_v3",
+      "version": 3,
+      "theme_id": "panchatantra_enchanted_forest_v1",
+      "display_name": "Sunlit Indian Forest Pathway (AI V3)",
+      "location_type": "forest_pathway",
+      "environment_type": "forest_pathway",
+      "replaces_v1": null,
+      "time_of_day": "morning",
+      "lighting": "soft_morning_sunlight",
+      "weather": "clear",
+      "narrative_tags": [
+        "forest_pathway",
+        "conversation",
+        "walkable"
+      ],
+      "walkable": true,
+      "conversation_suitability": {
+        "two_characters": true,
+        "three_characters": true,
+        "recommended_zones": [
+          "left",
+          "center",
+          "right"
+        ]
+      },
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "ground_alignment_y": 940,
+      "ground_profile": {
+        "type": "flat_plane",
+        "default_y": 940.0,
+        "y_min": 910,
+        "y_max": 965
+      },
+      "placement_zones": {
+        "ground_anchors": {
+          "default_y": 940.0,
+          "left": {
+            "x": 550.4,
+            "y": 940.0
+          },
+          "center": {
+            "x": 960.0,
+            "y": 940.0
+          },
+          "right": {
+            "x": 1369.6,
+            "y": 940.0
+          }
+        },
+        "ground_profile": {
+          "type": "flat_plane",
+          "default_y": 940.0,
+          "y_min": 910,
+          "y_max": 965
+        },
+        "placement_zones": {
+          "left": {
+            "x": 550.4,
+            "y": 940.0,
+            "perspective_scale": 0.98,
+            "safe_height_px": 705,
+            "depth_order": "mid"
+          },
+          "center": {
+            "x": 960.0,
+            "y": 940.0,
+            "perspective_scale": 1.0,
+            "safe_height_px": 715,
+            "depth_order": "mid"
+          },
+          "right": {
+            "x": 1369.6,
+            "y": 940.0,
+            "perspective_scale": 0.98,
+            "safe_height_px": 705,
+            "depth_order": "mid"
+          }
+        },
+        "walkable_area": {
+          "x_min": 320,
+          "x_max": 1600,
+          "y_min": 910,
+          "y_max": 965
+        },
+        "obstacle_areas": [
+          {
+            "id": "left_banyan_trunk",
+            "x_min": 0,
+            "x_max": 310,
+            "y_min": 650,
+            "y_max": 1000,
+            "reason": "Left banyan trunk & roots"
+          },
+          {
+            "id": "right_banyan_trunk",
+            "x_min": 1610,
+            "x_max": 1920,
+            "y_min": 650,
+            "y_max": 1000,
+            "reason": "Right banyan trunk & roots"
+          }
+        ],
+        "location_type_alias": "forest_pathway",
+        "environmental_features": [
+          "visible_pathway",
+          "small_stones_on_path",
+          "fallen_leaves_on_path",
+          "tropical_forest",
+          "morning_sunlight"
+        ],
+        "landmarks": {
+          "pathway": {
+            "x": 960.0,
+            "y": 780.0,
+            "preferred_tall_character_side": "either"
+          }
+        },
+        "style_consistency": {
+          "art_style": "2d_hand_painted_children_storybook",
+          "line_work": "warm_dark_brown_ink_clean_outlines",
+          "shading": "soft_cel_shading",
+          "palette": "rich_balanced_indian_tropical_forest",
+          "perspective": "16_9_side_view_animation_friendly",
+          "style_reference": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_pathway_morning_1920x1080.png",
+          "no_embedded_characters_or_text": true
+        },
+        "verified_visual_inspection": {
+          "visually_inspected": true,
+          "style_consistent_with_reference": true,
+          "zero_characters_or_text": true,
+          "verified_features": [
+            "visible_pathway",
+            "small_stones_on_path",
+            "fallen_leaves_on_path",
+            "tropical_forest",
+            "morning_sunlight"
+          ],
+          "human_approval_required": true
+        },
+        "optional_4k_asset_path": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_pathway_morning_3840x2160.png",
+        "generation_provider": "image-generator-subagent",
+        "narrative_tags": [
+          "forest_pathway",
+          "conversation",
+          "walkable"
+        ],
+        "character_scaling": {
+          "gajju_elephant": {
+            "base_stage_height_px": 700,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "chikki_squirrel": {
+            "base_stage_height_px": 270,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "koko_monkey": {
+            "base_stage_height_px": 410,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "ratio_gajju_to_chikki": 2.593
+        },
+        "camera_safe_bounds": {
+          "x_min": 140,
+          "x_max": 1780,
+          "y_top_min": 75,
+          "y_bottom_max": 1035
+        },
+        "conversation_suitability": {
+          "two_characters": true,
+          "three_characters": true,
+          "recommended_zones": [
+            "left",
+            "center",
+            "right"
+          ]
+        }
+      },
+      "obstacle_areas": [
+        {
+          "id": "left_banyan_trunk",
+          "x_min": 0,
+          "x_max": 310,
+          "y_min": 650,
+          "y_max": 1000,
+          "reason": "Left banyan trunk & roots"
+        },
+        {
+          "id": "right_banyan_trunk",
+          "x_min": 1610,
+          "x_max": 1920,
+          "y_min": 650,
+          "y_max": 1000,
+          "reason": "Right banyan trunk & roots"
+        }
+      ],
+      "camera_limits": {
+        "min_zoom": 1.0,
+        "max_zoom": 1.25,
+        "max_pan_x": 100,
+        "max_pan_y": 60
+      },
+      "camera_safe_bounds": {
+        "x_min": 140,
+        "x_max": 1780,
+        "y_top_min": 75,
+        "y_bottom_max": 1035
+      },
+      "layers": [],
+      "parallax_factors": {},
+      "environmental_animations": {
+        "sunbeam_pulse": {
+          "target_id": "lighting",
+          "min_opacity": 0.85,
+          "max_opacity": 1.0,
+          "period_s": 8.0
+        }
+      },
+      "layered_svg_path": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_pathway_morning_1920x1080.png",
+      "preview_path": "",
+      "animated_layers": [
+        "sunbeam_pulse"
+      ],
+      "approval_status": "pending_review"
+    },
     "forest_pathway_v2": {
       "background_id": "forest_pathway_v2",
       "version": 2,
@@ -1710,6 +2170,258 @@
       ],
       "approval_status": "pending_review"
     },
+    "forest_waterfall_ai_v3": {
+      "background_id": "forest_waterfall_ai_v3",
+      "version": 3,
+      "theme_id": "panchatantra_enchanted_forest_v1",
+      "display_name": "Forest Waterfall & Plunge Pool (AI V3)",
+      "location_type": "forest_waterfall",
+      "environment_type": "forest_waterfall",
+      "replaces_v1": null,
+      "time_of_day": "day",
+      "lighting": "soft_daylight",
+      "weather": "clear",
+      "narrative_tags": [
+        "forest_waterfall",
+        "conversation",
+        "walkable"
+      ],
+      "walkable": true,
+      "conversation_suitability": {
+        "two_characters": true,
+        "three_characters": true,
+        "recommended_zones": [
+          "left",
+          "center",
+          "right"
+        ]
+      },
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "ground_alignment_y": 940,
+      "ground_profile": {
+        "type": "flat_plane",
+        "default_y": 940.0,
+        "y_min": 910,
+        "y_max": 965
+      },
+      "placement_zones": {
+        "ground_anchors": {
+          "default_y": 940.0,
+          "left": {
+            "x": 536.0,
+            "y": 940.0
+          },
+          "center": {
+            "x": 920.0,
+            "y": 940.0
+          },
+          "right": {
+            "x": 1304.0,
+            "y": 940.0
+          }
+        },
+        "ground_profile": {
+          "type": "flat_plane",
+          "default_y": 940.0,
+          "y_min": 910,
+          "y_max": 965
+        },
+        "placement_zones": {
+          "left": {
+            "x": 536.0,
+            "y": 940.0,
+            "perspective_scale": 0.98,
+            "safe_height_px": 705,
+            "depth_order": "mid"
+          },
+          "center": {
+            "x": 920.0,
+            "y": 940.0,
+            "perspective_scale": 1.0,
+            "safe_height_px": 715,
+            "depth_order": "mid"
+          },
+          "right": {
+            "x": 1304.0,
+            "y": 940.0,
+            "perspective_scale": 0.98,
+            "safe_height_px": 705,
+            "depth_order": "mid"
+          }
+        },
+        "walkable_area": {
+          "x_min": 320,
+          "x_max": 1520,
+          "y_min": 910,
+          "y_max": 965
+        },
+        "obstacle_areas": [
+          {
+            "id": "plunge_pool_water",
+            "x_min": 520,
+            "x_max": 1820,
+            "y_min": 660,
+            "y_max": 845,
+            "reason": "Waterfall plunge pool water"
+          },
+          {
+            "id": "right_waterfall_boulders",
+            "x_min": 1540,
+            "x_max": 1920,
+            "y_min": 650,
+            "y_max": 980,
+            "reason": "Right-side shoreline boulders & cliff base"
+          },
+          {
+            "id": "left_banyan_roots",
+            "x_min": 0,
+            "x_max": 310,
+            "y_min": 650,
+            "y_max": 1000,
+            "reason": "Left banyan tree trunk & roots"
+          }
+        ],
+        "location_type_alias": "forest_waterfall",
+        "environmental_features": [
+          "waterfall_cascade",
+          "mossy_basalt_rocks",
+          "plunge_pool",
+          "mist",
+          "dry_walking_terrace"
+        ],
+        "landmarks": {
+          "waterfall": {
+            "x": 1465.0,
+            "y": 560.0,
+            "keep_tall_characters_clear": true,
+            "preferred_tall_character_side": "left"
+          },
+          "water": {
+            "x": 1120.0,
+            "y": 740.0
+          }
+        },
+        "style_consistency": {
+          "art_style": "2d_hand_painted_children_storybook",
+          "line_work": "warm_dark_brown_ink_clean_outlines",
+          "shading": "soft_cel_shading",
+          "palette": "rich_balanced_indian_tropical_forest",
+          "perspective": "16_9_side_view_animation_friendly",
+          "style_reference": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_pathway_morning_1920x1080.png",
+          "no_embedded_characters_or_text": true
+        },
+        "verified_visual_inspection": {
+          "visually_inspected": true,
+          "style_consistent_with_reference": true,
+          "zero_characters_or_text": true,
+          "verified_features": [
+            "waterfall_cascade",
+            "mossy_basalt_rocks",
+            "plunge_pool",
+            "mist",
+            "dry_walking_terrace"
+          ],
+          "human_approval_required": true
+        },
+        "optional_4k_asset_path": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_waterfall_day_3840x2160.png",
+        "generation_provider": "image-generator-subagent",
+        "narrative_tags": [
+          "forest_waterfall",
+          "conversation",
+          "walkable"
+        ],
+        "character_scaling": {
+          "gajju_elephant": {
+            "base_stage_height_px": 700,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "chikki_squirrel": {
+            "base_stage_height_px": 270,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "koko_monkey": {
+            "base_stage_height_px": 410,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "ratio_gajju_to_chikki": 2.593
+        },
+        "camera_safe_bounds": {
+          "x_min": 140,
+          "x_max": 1780,
+          "y_top_min": 75,
+          "y_bottom_max": 1035
+        },
+        "conversation_suitability": {
+          "two_characters": true,
+          "three_characters": true,
+          "recommended_zones": [
+            "left",
+            "center",
+            "right"
+          ]
+        }
+      },
+      "obstacle_areas": [
+        {
+          "id": "plunge_pool_water",
+          "x_min": 520,
+          "x_max": 1820,
+          "y_min": 660,
+          "y_max": 845,
+          "reason": "Waterfall plunge pool water"
+        },
+        {
+          "id": "right_waterfall_boulders",
+          "x_min": 1540,
+          "x_max": 1920,
+          "y_min": 650,
+          "y_max": 980,
+          "reason": "Right-side shoreline boulders & cliff base"
+        },
+        {
+          "id": "left_banyan_roots",
+          "x_min": 0,
+          "x_max": 310,
+          "y_min": 650,
+          "y_max": 1000,
+          "reason": "Left banyan tree trunk & roots"
+        }
+      ],
+      "camera_limits": {
+        "min_zoom": 1.0,
+        "max_zoom": 1.25,
+        "max_pan_x": 100,
+        "max_pan_y": 60
+      },
+      "camera_safe_bounds": {
+        "x_min": 140,
+        "x_max": 1780,
+        "y_top_min": 75,
+        "y_bottom_max": 1035
+      },
+      "layers": [],
+      "parallax_factors": {},
+      "environmental_animations": {
+        "sunbeam_pulse": {
+          "target_id": "lighting",
+          "min_opacity": 0.85,
+          "max_opacity": 1.0,
+          "period_s": 8.0
+        }
+      },
+      "layered_svg_path": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_waterfall_day_1920x1080.png",
+      "preview_path": "",
+      "animated_layers": [
+        "sunbeam_pulse"
+      ],
+      "approval_status": "pending_review"
+    },
     "forest_waterfall_v2": {
       "background_id": "forest_waterfall_v2",
       "version": 2,
@@ -2020,6 +2732,255 @@
       ],
       "approval_status": "pending_review"
     },
+    "peaceful_riverbank_ai_v3": {
+      "background_id": "peaceful_riverbank_ai_v3",
+      "version": 3,
+      "theme_id": "panchatantra_enchanted_forest_v1",
+      "display_name": "Peaceful Forest Riverbank (AI V3)",
+      "location_type": "riverbank",
+      "environment_type": "riverbank",
+      "replaces_v1": null,
+      "time_of_day": "morning",
+      "lighting": "soft_morning_sunlight",
+      "weather": "clear",
+      "narrative_tags": [
+        "riverbank",
+        "peaceful_riverbank",
+        "conversation",
+        "walkable"
+      ],
+      "walkable": true,
+      "conversation_suitability": {
+        "two_characters": true,
+        "three_characters": true,
+        "recommended_zones": [
+          "left",
+          "center",
+          "right"
+        ]
+      },
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "ground_alignment_y": 950,
+      "ground_profile": {
+        "type": "flat_plane",
+        "default_y": 950.0,
+        "y_min": 925,
+        "y_max": 975
+      },
+      "placement_zones": {
+        "ground_anchors": {
+          "default_y": 950.0,
+          "left": {
+            "x": 550.4,
+            "y": 950.0
+          },
+          "center": {
+            "x": 960.0,
+            "y": 950.0
+          },
+          "right": {
+            "x": 1369.6,
+            "y": 950.0
+          }
+        },
+        "ground_profile": {
+          "type": "flat_plane",
+          "default_y": 950.0,
+          "y_min": 925,
+          "y_max": 975
+        },
+        "placement_zones": {
+          "left": {
+            "x": 550.4,
+            "y": 950.0,
+            "perspective_scale": 0.98,
+            "safe_height_px": 705,
+            "depth_order": "mid"
+          },
+          "center": {
+            "x": 960.0,
+            "y": 950.0,
+            "perspective_scale": 1.0,
+            "safe_height_px": 715,
+            "depth_order": "mid"
+          },
+          "right": {
+            "x": 1369.6,
+            "y": 950.0,
+            "perspective_scale": 0.98,
+            "safe_height_px": 705,
+            "depth_order": "mid"
+          }
+        },
+        "walkable_area": {
+          "x_min": 320,
+          "x_max": 1600,
+          "y_min": 925,
+          "y_max": 975
+        },
+        "obstacle_areas": [
+          {
+            "id": "river_channel_and_shore",
+            "x_min": 0,
+            "x_max": 1920,
+            "y_min": 580,
+            "y_max": 850,
+            "reason": "Turquoise river channel and mossy shoreline"
+          },
+          {
+            "id": "left_banyan_trunk",
+            "x_min": 0,
+            "x_max": 310,
+            "y_min": 650,
+            "y_max": 1000,
+            "reason": "Left banyan trunk & boulders"
+          },
+          {
+            "id": "right_banyan_trunk",
+            "x_min": 1610,
+            "x_max": 1920,
+            "y_min": 650,
+            "y_max": 1000,
+            "reason": "Right banyan trunk & boulders"
+          }
+        ],
+        "location_type_alias": "peaceful_riverbank",
+        "environmental_features": [
+          "water_surface",
+          "flowing_water_ripples",
+          "floating_leaves_and_lotus_flowers",
+          "underwater_stones",
+          "dry_foreground"
+        ],
+        "landmarks": {
+          "water": {
+            "x": 960.0,
+            "y": 710.0,
+            "preferred_tall_character_side": "right"
+          }
+        },
+        "style_consistency": {
+          "art_style": "2d_hand_painted_children_storybook",
+          "line_work": "warm_dark_brown_ink_clean_outlines",
+          "shading": "soft_cel_shading",
+          "palette": "rich_balanced_indian_tropical_forest",
+          "perspective": "16_9_side_view_animation_friendly",
+          "style_reference": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_pathway_morning_1920x1080.png",
+          "no_embedded_characters_or_text": true
+        },
+        "verified_visual_inspection": {
+          "visually_inspected": true,
+          "style_consistent_with_reference": true,
+          "zero_characters_or_text": true,
+          "verified_features": [
+            "water_surface",
+            "flowing_water_ripples",
+            "floating_leaves_and_lotus_flowers",
+            "underwater_stones",
+            "dry_foreground"
+          ],
+          "human_approval_required": true
+        },
+        "optional_4k_asset_path": "assets/themes/panchatantra/magnific_imports/backgrounds/peaceful_riverbank_morning_3840x2160.png",
+        "generation_provider": "image-generator-subagent",
+        "narrative_tags": [
+          "riverbank",
+          "peaceful_riverbank",
+          "conversation",
+          "walkable"
+        ],
+        "character_scaling": {
+          "gajju_elephant": {
+            "base_stage_height_px": 700,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "chikki_squirrel": {
+            "base_stage_height_px": 270,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "koko_monkey": {
+            "base_stage_height_px": 410,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "ratio_gajju_to_chikki": 2.593
+        },
+        "camera_safe_bounds": {
+          "x_min": 140,
+          "x_max": 1780,
+          "y_top_min": 75,
+          "y_bottom_max": 1035
+        },
+        "conversation_suitability": {
+          "two_characters": true,
+          "three_characters": true,
+          "recommended_zones": [
+            "left",
+            "center",
+            "right"
+          ]
+        }
+      },
+      "obstacle_areas": [
+        {
+          "id": "river_channel_and_shore",
+          "x_min": 0,
+          "x_max": 1920,
+          "y_min": 580,
+          "y_max": 850,
+          "reason": "Turquoise river channel and mossy shoreline"
+        },
+        {
+          "id": "left_banyan_trunk",
+          "x_min": 0,
+          "x_max": 310,
+          "y_min": 650,
+          "y_max": 1000,
+          "reason": "Left banyan trunk & boulders"
+        },
+        {
+          "id": "right_banyan_trunk",
+          "x_min": 1610,
+          "x_max": 1920,
+          "y_min": 650,
+          "y_max": 1000,
+          "reason": "Right banyan trunk & boulders"
+        }
+      ],
+      "camera_limits": {
+        "min_zoom": 1.0,
+        "max_zoom": 1.25,
+        "max_pan_x": 100,
+        "max_pan_y": 60
+      },
+      "camera_safe_bounds": {
+        "x_min": 140,
+        "x_max": 1780,
+        "y_top_min": 75,
+        "y_bottom_max": 1035
+      },
+      "layers": [],
+      "parallax_factors": {},
+      "environmental_animations": {
+        "sunbeam_pulse": {
+          "target_id": "lighting",
+          "min_opacity": 0.85,
+          "max_opacity": 1.0,
+          "period_s": 8.0
+        }
+      },
+      "layered_svg_path": "assets/themes/panchatantra/magnific_imports/backgrounds/peaceful_riverbank_morning_1920x1080.png",
+      "preview_path": "",
+      "animated_layers": [
+        "sunbeam_pulse"
+      ],
+      "approval_status": "pending_review"
+    },
     "peaceful_riverbank_v2": {
       "background_id": "peaceful_riverbank_v2",
       "version": 2,
@@ -2324,6 +3285,256 @@
         "cloud_drift",
         "river_ripples",
         "canopy_sway",
+        "sunbeam_pulse"
+      ],
+      "approval_status": "pending_review"
+    },
+    "sunset_hill_ai_v3": {
+      "background_id": "sunset_hill_ai_v3",
+      "version": 3,
+      "theme_id": "panchatantra_enchanted_forest_v1",
+      "display_name": "Golden Sunset Hill Overlook (AI V3)",
+      "location_type": "sunset_hill",
+      "environment_type": "sunset_hill",
+      "replaces_v1": null,
+      "time_of_day": "sunset",
+      "lighting": "golden_hour_sunset",
+      "weather": "clear",
+      "narrative_tags": [
+        "sunset_hill",
+        "conversation",
+        "walkable"
+      ],
+      "walkable": true,
+      "conversation_suitability": {
+        "two_characters": true,
+        "three_characters": true,
+        "recommended_zones": [
+          "left",
+          "center",
+          "right"
+        ]
+      },
+      "resolution": {
+        "width": 1920,
+        "height": 1080
+      },
+      "ground_alignment_y": 935,
+      "ground_profile": {
+        "type": "flat_plane",
+        "default_y": 935.0,
+        "y_min": 905,
+        "y_max": 960
+      },
+      "placement_zones": {
+        "ground_anchors": {
+          "default_y": 935.0,
+          "left": {
+            "x": 588.8,
+            "y": 935.0
+          },
+          "center": {
+            "x": 960.0,
+            "y": 935.0
+          },
+          "right": {
+            "x": 1331.2,
+            "y": 935.0
+          }
+        },
+        "ground_profile": {
+          "type": "flat_plane",
+          "default_y": 935.0,
+          "y_min": 905,
+          "y_max": 960
+        },
+        "placement_zones": {
+          "left": {
+            "x": 588.8,
+            "y": 935.0,
+            "perspective_scale": 0.98,
+            "safe_height_px": 705,
+            "depth_order": "mid"
+          },
+          "center": {
+            "x": 960.0,
+            "y": 935.0,
+            "perspective_scale": 1.0,
+            "safe_height_px": 715,
+            "depth_order": "mid"
+          },
+          "right": {
+            "x": 1331.2,
+            "y": 935.0,
+            "perspective_scale": 0.98,
+            "safe_height_px": 705,
+            "depth_order": "mid"
+          }
+        },
+        "walkable_area": {
+          "x_min": 380,
+          "x_max": 1540,
+          "y_min": 905,
+          "y_max": 960
+        },
+        "obstacle_areas": [
+          {
+            "id": "valley_rim_drop",
+            "x_min": 0,
+            "x_max": 1920,
+            "y_min": 650,
+            "y_max": 855,
+            "reason": "Hilltop rim above distant valley"
+          },
+          {
+            "id": "left_banyan_and_stones",
+            "x_min": 0,
+            "x_max": 370,
+            "y_min": 650,
+            "y_max": 1020,
+            "reason": "Left banyan tree roots & foreground rocks"
+          },
+          {
+            "id": "right_banyan_and_shrubs",
+            "x_min": 1550,
+            "x_max": 1920,
+            "y_min": 650,
+            "y_max": 1020,
+            "reason": "Right banyan tree roots & foreground shrubs"
+          }
+        ],
+        "location_type_alias": "sunset_hill",
+        "environmental_features": [
+          "sunset_sky_and_hilltop_crest",
+          "distant_hills",
+          "distant_golden_river_view",
+          "grassy_foreground"
+        ],
+        "landmarks": {
+          "horizon_view": {
+            "x": 960.0,
+            "y": 560.0,
+            "keep_tall_characters_clear": true,
+            "preferred_tall_character_side": "right"
+          },
+          "water": {
+            "x": 960.0,
+            "y": 605.0
+          }
+        },
+        "style_consistency": {
+          "art_style": "2d_hand_painted_children_storybook",
+          "line_work": "warm_dark_brown_ink_clean_outlines",
+          "shading": "soft_cel_shading",
+          "palette": "rich_balanced_indian_tropical_forest",
+          "perspective": "16_9_side_view_animation_friendly",
+          "style_reference": "assets/themes/panchatantra/magnific_imports/backgrounds/forest_pathway_morning_1920x1080.png",
+          "no_embedded_characters_or_text": true
+        },
+        "verified_visual_inspection": {
+          "visually_inspected": true,
+          "style_consistent_with_reference": true,
+          "zero_characters_or_text": true,
+          "verified_features": [
+            "sunset_sky_and_hilltop_crest",
+            "distant_hills",
+            "distant_golden_river_view",
+            "grassy_foreground"
+          ],
+          "human_approval_required": true
+        },
+        "optional_4k_asset_path": "assets/themes/panchatantra/magnific_imports/backgrounds/sunset_hill_golden_3840x2160.png",
+        "generation_provider": "image-generator-subagent",
+        "narrative_tags": [
+          "sunset_hill",
+          "conversation",
+          "walkable"
+        ],
+        "character_scaling": {
+          "gajju_elephant": {
+            "base_stage_height_px": 700,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "chikki_squirrel": {
+            "base_stage_height_px": 270,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "koko_monkey": {
+            "base_stage_height_px": 410,
+            "min_scale": 0.68,
+            "max_scale": 1.18
+          },
+          "ratio_gajju_to_chikki": 2.593
+        },
+        "camera_safe_bounds": {
+          "x_min": 140,
+          "x_max": 1780,
+          "y_top_min": 75,
+          "y_bottom_max": 1035
+        },
+        "conversation_suitability": {
+          "two_characters": true,
+          "three_characters": true,
+          "recommended_zones": [
+            "left",
+            "center",
+            "right"
+          ]
+        }
+      },
+      "obstacle_areas": [
+        {
+          "id": "valley_rim_drop",
+          "x_min": 0,
+          "x_max": 1920,
+          "y_min": 650,
+          "y_max": 855,
+          "reason": "Hilltop rim above distant valley"
+        },
+        {
+          "id": "left_banyan_and_stones",
+          "x_min": 0,
+          "x_max": 370,
+          "y_min": 650,
+          "y_max": 1020,
+          "reason": "Left banyan tree roots & foreground rocks"
+        },
+        {
+          "id": "right_banyan_and_shrubs",
+          "x_min": 1550,
+          "x_max": 1920,
+          "y_min": 650,
+          "y_max": 1020,
+          "reason": "Right banyan tree roots & foreground shrubs"
+        }
+      ],
+      "camera_limits": {
+        "min_zoom": 1.0,
+        "max_zoom": 1.25,
+        "max_pan_x": 100,
+        "max_pan_y": 60
+      },
+      "camera_safe_bounds": {
+        "x_min": 140,
+        "x_max": 1780,
+        "y_top_min": 75,
+        "y_bottom_max": 1035
+      },
+      "layers": [],
+      "parallax_factors": {},
+      "environmental_animations": {
+        "sunbeam_pulse": {
+          "target_id": "lighting",
+          "min_opacity": 0.85,
+          "max_opacity": 1.0,
+          "period_s": 8.0
+        }
+      },
+      "layered_svg_path": "assets/themes/panchatantra/magnific_imports/backgrounds/sunset_hill_golden_1920x1080.png",
+      "preview_path": "",
+      "animated_layers": [
         "sunbeam_pulse"
       ],
       "approval_status": "pending_review"

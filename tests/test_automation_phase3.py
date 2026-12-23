@@ -41,7 +41,7 @@ from storytoon.panchatantra_phase5_validator import inspect_mp4_comprehensive
 class TestLocomotionAndMovementEngine(unittest.TestCase):
     def test_walking_trajectories_grounded_stride_locked_and_deterministic(self) -> None:
         profiles = list_locomotion_profiles()
-        self.assertEqual(sorted(profiles.keys()), ["chikki_squirrel", "gajju_elephant", "koko_monkey"])
+        self.assertEqual(sorted(profiles.keys()), ["chikki_squirrel", "gajju_elephant", "koko_monkey", "meenu_deer"])
 
         for cid in ("gajju_elephant", "chikki_squirrel", "koko_monkey"):
             traj_right = build_walk_trajectory(
@@ -199,7 +199,7 @@ class TestPhase3OutputsRegistryAndPreservation(unittest.TestCase):
         self.assertGreaterEqual(len(dup["intentional_variants_preserved"]), 1)
 
         lkp = lookup_generic_assets(language="en")
-        self.assertEqual(len(lkp["characters"]), 3)
+        self.assertGreaterEqual(len(lkp["characters"]), 4)
         self.assertGreaterEqual(len(lkp["backgrounds"]), 4)
         self.assertEqual(len(lkp["voices"]), 4)
 

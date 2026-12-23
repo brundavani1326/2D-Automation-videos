@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #0D0D17;
+    color: #F8FAFC;
+    font-family: "Inter", "Plus Jakarta Sans", "Segoe UI", "Noto Sans Telugu", "Nirmala UI", system-ui, sans-serif;
+  }
+
+  * {
+    border-color: #2B2B42;
+  }
+}
+
+.studio-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.studio-scrollbar::-webkit-scrollbar-track {
+  background: #0D0D17;
+}
+
+.studio-scrollbar::-webkit-scrollbar-thumb {
+  background: #2B2B42;
+  border-radius: 999px;
+}
+
+.studio-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}

@@ -56,7 +56,7 @@ class TestPhase6GenericAssetSelection(unittest.TestCase):
         for sc in plan_en["scenes"]:
             bg_sel = sc["selected_background"]
             self.assertTrue(bg_sel["resolved"])
-            self.assertIn(bg_sel["background_id"], ("forest_pathway_v2", "bamboo_forest_v2"))
+            self.assertIn(bg_sel["background_id"], ("forest_pathway_ai_v3", "bamboo_forest_ai_v3"))
             for ev in sc["dialogue_events"]:
                 if ev["speaker_id"] == "narrator":
                     self.assertTrue(ev["narrator_mouth_suppressed"])
@@ -71,7 +71,7 @@ class TestPhase6GenericAssetSelection(unittest.TestCase):
         self.assertTrue(validate_resolved_scene_plan(plan_te)["valid"])
         self.assertEqual(plan_te["language"], "te")
         self.assertEqual(plan_te["selected_voices"]["gajju_elephant"]["voice_profile_id"], "gajju_gemini_te")
-        self.assertEqual(plan_te["selected_background_ids"], ["forest_waterfall_v2", "sunset_hill_v2"])
+        self.assertEqual(plan_te["selected_background_ids"], ["forest_waterfall_ai_v3", "sunset_hill_ai_v3"])
         # Confirm waterfall placement stays safely clear of waterfall plunge pool obstacles
         wf_bg = plan_te["scenes"][0]["selected_background"]
         for cid, pos in plan_te["scenes"][0]["character_positions"].items():

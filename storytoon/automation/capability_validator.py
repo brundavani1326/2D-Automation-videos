@@ -13,6 +13,7 @@ from storytoon.automation.asset_registry import (
     BACKGROUNDS_REGISTRY_PATH,
     lookup_generic_assets,
 )
+from storytoon.automation.semantic_action_mapper import resolve_semantic_action
 
 
 def validate_story_capabilities(
@@ -57,25 +58,64 @@ def validate_story_capabilities(
     resolved_props = [pid for pid in req_props if pid in db_props]
     missing_props = [pid for pid in req_props if pid not in db_props]
 
-    supported_actions: list[dict[str, str]] = []
+    supported_actions: list[dict[str, Any]] = []
+    semantic_action_mappings: list[dict[str, Any]] = []
     unsupported_actions: list[dict[str, Any]] = []
+    unrepresentable_visual_requirements: list[dict[str, Any]] = []
     seen_pairs: set[tuple[str, str]] = set()
     for sc in analyzed_story.get("scenes", []):
         for t in sc.get("turns", []):
             cid = t["speaker_id"]
-            act = str(t.get("action") or "talking")
+            act = str(t.get("action") or "talking").strip().lower()
             if cid == "narrator":
                 continue
             pair = (cid, act)
             if pair in seen_pairs:
                 continue
             seen_pairs.add(pair)
-            is_reg = pair in act_map or (cid, f"state_{act}") in act_map
-            if cid in db_chars and (is_reg or act in VALID_ANIMATION_STATES):
-                supported_actions.append({"character_id": cid, "action": act})
+            char_impl = {a for (rcid, a) in act_map.keys() if rcid == cid}
+            sem = resolve_semantic_action(cid, act, implemented_actions=char_impl)
+            is_reg = (cid, act) in act_map or (cid, f"state_{act}") in act_map or (
+                sem["supported"] and sem["executable_action"] and (
+                    (cid, sem["executable_action"]) in act_map
+                    or (cid, f"state_{sem['state']}") in act_map
+                    or sem["state"] in VALID_ANIMATION_STATES
+                )
+            )
+            if cid in db_chars and sem["supported"] and is_reg:
+                supported_actions.append({
+                    "character_id": cid,
+                    "action": act,
+                    "semantic_action": sem["semantic_action"],
+                    "executable_action": sem["executable_action"],
+                    "mapping_type": sem["mapping_type"],
+                })
+                if sem["mapping_type"] == "semantic_mapped":
+                    semantic_action_mappings.append({
+                        "character_id": cid,
+                        "semantic_action": sem["semantic_action"],
+                        "executable_action": sem["executable_action"],
+                        "state": sem["state"],
+                        "gesture": sem["gesture"],
+                        "look_target_landmark": sem.get("look_target_landmark"),
+                        "target_partner_id": sem.get("target_partner_id"),
+                    })
             else:
-                reason = "missing_character" if cid not in db_chars else "unsupported_animation_capability"
-                unsupported_actions.append({"character_id": cid, "action": act, "reason": reason})
+                reason = "missing_character" if cid not in db_chars else (
+                    sem.get("unrepresentable_reason") or "unsupported_animation_capability"
+                )
+                entry = {
+                    "character_id": cid,
+                    "action": act,
+                    "reason": reason,
+                }
+                if sem.get("capability_gap"):
+                    entry["capability_gap"] = sem["capability_gap"]
+                if sem.get("suggested_supported_action"):
+                    entry["suggested_supported_action"] = sem["suggested_supported_action"]
+                unsupported_actions.append(entry)
+                if sem.get("mapping_type") == "unrepresentable_requirement":
+                    unrepresentable_visual_requirements.append(entry)
 
     # Verify active Google Gemini voice profiles (narrator + resolved characters)
     voice_lookup: dict[str, dict[str, Any]] = {}
@@ -126,7 +166,9 @@ def validate_story_capabilities(
         "resolved_props": resolved_props,
         "missing_props": missing_props,
         "supported_actions": supported_actions,
+        "semantic_action_mappings": semantic_action_mappings,
         "unsupported_actions": unsupported_actions,
+        "unrepresentable_visual_requirements": unrepresentable_visual_requirements,
         "resolved_voices": voice_lookup,
         "missing_voices": missing_voices,
         "pending_review_assets": pending_review,

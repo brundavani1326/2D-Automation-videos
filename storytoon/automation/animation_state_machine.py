@@ -102,6 +102,12 @@ def _evaluate_non_walk_state(
             joints["tail_tip"] = round(-6.0 + math.sin(time_s * 2.4 + char_seed) * 5.0, 2)
             joints["left_ear"] = round(breath * 2.2, 2)
             joints["right_ear"] = round(-breath * 1.8, 2)
+        elif cid == "meenu_deer":
+            joints["neck"] = round(breath * 1.2, 2)
+            joints["head"] = round(breath * 1.8, 2)
+            joints["left_ear"] = round(-2.0 + math.sin(time_s * 2.2 + char_seed) * 3.2, 2)
+            joints["right_ear"] = round(2.0 - math.sin(time_s * 2.2 + char_seed) * 2.6, 2)
+            joints["tail"] = round(math.sin(time_s * 2.6 + char_seed) * 5.0, 2)
         else:  # koko_monkey
             joints["head"] = round(breath * 1.8, 2)
             joints["tail"] = round(-4.0 + math.sin(time_s * 2.0 + char_seed) * 5.0, 2)
@@ -127,41 +133,64 @@ def _evaluate_non_walk_state(
             joints["trunk_base"] = round(math.sin(u * math.pi) * -6.0, 2)
             joints["front_left_leg"] = round(math.sin(u * math.pi) * 6.0, 2)
             joints["back_right_leg"] = round(math.sin(u * math.pi) * -5.0, 2)
+        elif cid == "meenu_deer":
+            joints["neck"] = round(math.sin(u * math.pi) * 3.5, 2)
+            joints["left_ear"] = round(math.sin(u * math.pi) * 5.5, 2)
+            joints["right_ear"] = round(math.sin(u * math.pi) * -4.5, 2)
+            joints["tail"] = round(math.sin(u * math.pi) * 7.5, 2)
+            joints["front_left_leg"] = round(math.sin(u * math.pi) * 7.0, 2)
+            joints["back_right_leg"] = round(math.sin(u * math.pi) * -6.0, 2)
         else:
             joints["tail"] = round(math.sin(u * math.pi) * 9.0, 2)
             joints["left_hindleg"] = round(math.sin(u * math.pi) * 6.0, 2)
 
     elif seg.state == "talking":
-        cadence = math.sin(time_s * 4.8 + char_seed) * scale
-        emphasis = math.sin(time_s * 2.6 + char_seed * 0.5) * scale
+        exe_act = str(seg.extra.get("executable_action") or "").lower()
+        gst = str(seg.gesture or "default").lower()
+        freq_mult = 0.65 if gst == "calm" else (1.15 if gst == "happy_nod" else 1.0)
+        cadence = math.sin(time_s * 4.8 * freq_mult + char_seed) * scale
+        emphasis = math.sin(time_s * 2.6 * freq_mult + char_seed * 0.5) * scale
         if cid == "gajju_elephant":
-            joints["head"] = round(3.0 * emphasis, 2)
+            trunk_boost = 1.45 if exe_act == "trunk_movement" else (0.75 if gst == "calm" else 1.0)
+            nod_bias = 2.0 if gst == "warm" else (-3.0 if gst == "sad_slump" else 0.0)
+            joints["head"] = round(nod_bias + 3.0 * emphasis, 2)
             joints["left_ear"] = round(-4.5 + cadence * 4.5, 2)
             joints["right_ear"] = round(3.5 - cadence * 3.8, 2)
-            joints["trunk_base"] = round(-8.0 * scale + cadence * 7.5, 2)
-            joints["trunk_mid"] = round(6.0 + emphasis * 6.5, 2)
-            joints["trunk_tip"] = round(8.0 - cadence * 8.0, 2)
+            joints["trunk_base"] = round(-8.0 * scale * trunk_boost + cadence * 8.5 * trunk_boost, 2)
+            joints["trunk_mid"] = round(6.0 + emphasis * 7.0 * trunk_boost, 2)
+            joints["trunk_tip"] = round(8.0 - cadence * 8.5 * trunk_boost, 2)
             joints["tail"] = round(math.sin(time_s * 2.2) * 4.0, 2)
-            body_dy = round(-abs(emphasis) * 1.6, 2)
+            body_dy = round(-abs(emphasis) * (2.4 if gst == "happy_nod" else 1.6), 2)
         elif cid == "chikki_squirrel":
-            joints["head"] = round(cadence * 5.2, 2)
-            joints["left_foreleg"] = round(-16.0 * scale + cadence * 9.5, 2)
-            joints["left_paw"] = round(-12.0 * scale + cadence * 10.0, 2)
-            joints["right_foreleg"] = round(-8.0 * scale - emphasis * 5.5, 2)
-            joints["right_paw"] = round(-6.0 - emphasis * 5.0, 2)
-            joints["tail"] = round(-7.0 + cadence * 5.5, 2)
-            joints["tail_tip"] = round(-9.0 + math.cos(time_s * 4.5) * 7.5, 2)
+            paw_boost = 1.35 if exe_act == "paw_gestures" else (0.72 if gst == "calm" else 1.0)
+            tail_boost = 1.5 if exe_act == "tail_movement" else 1.0
+            joints["head"] = round((-2.0 if gst == "warm" else 0.0) + cadence * 5.2, 2)
+            joints["left_foreleg"] = round(-16.0 * scale * paw_boost + cadence * 9.5 * paw_boost, 2)
+            joints["left_paw"] = round(-12.0 * scale * paw_boost + cadence * 10.0 * paw_boost, 2)
+            joints["right_foreleg"] = round(-8.0 * scale * paw_boost - emphasis * 5.5 * paw_boost, 2)
+            joints["right_paw"] = round(-6.0 - emphasis * 5.0 * paw_boost, 2)
+            joints["tail"] = round(-7.0 + cadence * 6.5 * tail_boost, 2)
+            joints["tail_tip"] = round(-9.0 + math.cos(time_s * 4.5) * 8.5 * tail_boost, 2)
             joints["left_ear"] = round(cadence * 3.2, 2)
             body_dy = round(-abs(cadence) * 1.4, 2)
+        elif cid == "meenu_deer":
+            nod_bias = -2.0 if gst == "warm" else (3.5 if gst == "sad_slump" else 0.0)
+            joints["neck"] = round(nod_bias * 0.4 + 2.2 * emphasis, 2)
+            joints["head"] = round(nod_bias + 3.6 * cadence, 2)
+            joints["left_ear"] = round(-2.5 + cadence * 4.5, 2)
+            joints["right_ear"] = round(2.5 - cadence * 3.8, 2)
+            joints["tail"] = round(math.sin(time_s * 3.0 + char_seed) * 5.5, 2)
+            body_dy = round(-abs(emphasis) * (2.0 if gst == "happy_nod" else 1.3), 2)
         else:  # koko_monkey
-            joints["head"] = round(cadence * 5.5, 2)
-            joints["left_foreleg"] = round(-20.0 * scale + cadence * 11.0, 2)
-            joints["left_paw"] = round(-10.0 + cadence * 9.0, 2)
-            joints["right_foreleg"] = round(-12.0 * scale - emphasis * 7.5, 2)
-            joints["right_paw"] = round(-6.0 - emphasis * 6.0, 2)
+            paw_boost = 1.35 if exe_act == "paw_gestures" else (0.72 if gst == "calm" else 1.0)
+            joints["head"] = round((4.5 if gst == "sad_slump" else 0.0) + cadence * 5.5, 2)
+            joints["left_foreleg"] = round(-20.0 * scale * paw_boost + cadence * 11.0 * paw_boost, 2)
+            joints["left_paw"] = round(-10.0 + cadence * 9.0 * paw_boost, 2)
+            joints["right_foreleg"] = round(-12.0 * scale * paw_boost - emphasis * 7.5 * paw_boost, 2)
+            joints["right_paw"] = round(-6.0 - emphasis * 6.0 * paw_boost, 2)
             joints["tail"] = round(-8.0 + cadence * 6.5, 2)
             joints["tail_tip"] = round(math.cos(time_s * 4.0) * 9.5, 2)
-            body_dy = round(-abs(cadence) * 1.5, 2)
+            body_dy = round(-abs(cadence) * (2.2 if gst == "happy_nod" else 1.5), 2)
 
     elif seg.state == "listening":
         # Natural staggered nod & micro weight settle — avoids frozen statues
@@ -180,6 +209,11 @@ def _evaluate_non_walk_state(
             joints["tail"] = round(-6.0 + nod_env * 4.5, 2)
             joints["tail_tip"] = round(-8.0 + math.cos(time_s * 2.4 + char_seed) * 5.0, 2)
             joints["left_ear"] = round(3.0 + nod_env * 2.5, 2)
+        elif cid == "meenu_deer":
+            joints["neck"] = round(1.0 + nod_env * 1.4, 2)
+            joints["left_ear"] = round(-2.0 + nod_env * 3.5, 2)
+            joints["right_ear"] = round(2.0 - nod_env * 2.8, 2)
+            joints["tail"] = round(math.sin(time_s * 2.3 + char_seed) * 4.5, 2)
         else:  # koko_monkey
             joints["left_foreleg"] = round(-7.0 + nod_env * 2.5, 2)
             joints["right_foreleg"] = round(-5.0 - nod_env * 2.0, 2)
@@ -187,15 +221,45 @@ def _evaluate_non_walk_state(
             joints["tail_tip"] = round(math.sin(time_s * 2.3 + char_seed) * 6.0, 2)
 
     elif seg.state == "reacting":
+        exe_act = str(seg.extra.get("executable_action") or "").lower()
         react_env = math.sin(u * math.pi)
         wiggle = math.sin(time_s * 6.0 + char_seed) * react_env
-        if seg.gesture == "happy_nod" or seg.emotion in ("happy", "excited"):
+        if seg.gesture == "sad_slump" or seg.emotion == "sad":
+            joints["head"] = round(9.0 * react_env, 2)
+            tilt_deg = round(-2.2 * react_env, 2)
+            if cid == "gajju_elephant":
+                joints["trunk_base"] = round(10.0 * react_env, 2)
+                joints["trunk_mid"] = round(8.0 * react_env, 2)
+                joints["left_ear"] = round(6.0 * react_env, 2)
+            elif cid == "meenu_deer":
+                joints["neck"] = round(4.5 * react_env, 2)
+                joints["left_ear"] = round(5.5 * react_env, 2)
+                joints["right_ear"] = round(-5.5 * react_env, 2)
+                joints["tail"] = round(4.0 * react_env, 2)
+            else:
+                joints["left_foreleg"] = round(8.0 * react_env, 2)
+                joints["tail"] = round(10.0 * react_env, 2)
+        elif exe_act == "tail_movement":
+            joints["head"] = round(-4.0 * react_env + wiggle * 2.5, 2)
+            joints["tail"] = round(-12.0 * react_env + math.sin(time_s * 5.2 + char_seed) * 14.0, 2)
+            if cid != "meenu_deer":
+                joints["tail_tip"] = round(math.cos(time_s * 5.8 + char_seed) * 18.0, 2)
+                joints["left_foreleg"] = round(-10.0 * react_env, 2)
+            else:
+                joints["left_ear"] = round(wiggle * 5.0, 2)
+                joints["right_ear"] = round(-wiggle * 4.5, 2)
+        elif seg.gesture == "happy_nod" or seg.emotion in ("happy", "excited"):
             joints["head"] = round(-5.0 * react_env + wiggle * 3.5, 2)
             body_dy = round(-abs(math.sin(u * math.pi * 2.0)) * 5.5, 2)
             if cid == "gajju_elephant":
                 joints["trunk_base"] = round(-14.0 * react_env, 2)
                 joints["trunk_mid"] = round(-10.0 * react_env, 2)
                 joints["left_ear"] = round(-10.0 * react_env + wiggle * 4.0, 2)
+            elif cid == "meenu_deer":
+                joints["neck"] = round(-3.5 * react_env, 2)
+                joints["left_ear"] = round(-8.0 * react_env + wiggle * 4.5, 2)
+                joints["right_ear"] = round(8.0 * react_env - wiggle * 4.0, 2)
+                joints["tail"] = round(-10.0 * react_env + wiggle * 6.5, 2)
             else:
                 joints["left_foreleg"] = round(-20.0 * react_env, 2)
                 joints["right_foreleg"] = round(-16.0 * react_env, 2)
@@ -206,6 +270,11 @@ def _evaluate_non_walk_state(
             if cid == "gajju_elephant":
                 joints["trunk_base"] = round(-6.0 * react_env, 2)
                 joints["left_ear"] = round(-8.0 * react_env, 2)
+            elif cid == "meenu_deer":
+                joints["neck"] = round(3.0 * react_env, 2)
+                joints["left_ear"] = round(-7.0 * react_env, 2)
+                joints["right_ear"] = round(7.0 * react_env, 2)
+                joints["tail"] = round(-6.0 * react_env, 2)
             else:
                 joints["left_foreleg"] = round(-12.0 * react_env, 2)
                 joints["tail"] = round(-8.0 * react_env, 2)
@@ -308,7 +377,7 @@ def evaluate_character_track(
         raise ValueError("StateSegment list must not be empty.")
     profile = get_locomotion_profile(character_id)
     eff_scale = float(profile.default_scale if scale is None else scale)
-    seed_map = {"gajju_elephant": 0.7, "chikki_squirrel": 2.3, "koko_monkey": 4.1}
+    seed_map = {"gajju_elephant": 0.7, "chikki_squirrel": 2.3, "koko_monkey": 4.1, "meenu_deer": 3.1}
     char_seed = seed_map.get(character_id, 1.3)
 
     t = float(time_s)

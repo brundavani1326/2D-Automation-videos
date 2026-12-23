@@ -112,23 +112,59 @@ def compute_background_cast_slots(
     metadata: dict[str, Any],
     character_ids: list[str] | tuple[str, ...] = ("gajju_elephant", "chikki_squirrel", "koko_monkey"),
 ) -> dict[str, dict[str, Any]]:
-    """Compute crisp, non-overlapping conversation slots aligned to ground_profile & camera_safe_bounds."""
+    """Compute crisp, non-overlapping conversation slots aligned to ground_profile & landmark visibility."""
     wa = metadata["walkable_area"]
     xmin = float(wa["x_min"])
     xmax = float(wa["x_max"])
     span = xmax - xmin
-    n = len(character_ids)
+    ordered_chars = list(character_ids)
+    n = len(ordered_chars)
+
+    # Respect background landmark framing (e.g. keep tall elephant clear of right-side waterfall)
+    pref_tall_side: str | None = None
+    for lm in (metadata.get("landmarks") or {}).values():
+        if isinstance(lm, dict) and lm.get("keep_tall_characters_clear") and lm.get("preferred_tall_character_side") in ("left", "right"):
+            pref_tall_side = str(lm["preferred_tall_character_side"])
+            break
+    if n >= 2 and "gajju_elephant" in ordered_chars and pref_tall_side in ("left", "right"):
+        others = [c for c in ordered_chars if c != "gajju_elephant"]
+        if pref_tall_side == "left":
+            ordered_chars = ["gajju_elephant", *others]
+        else:
+            ordered_chars = [*others, "gajju_elephant"]
+
+    # Compute horizontal cast positions proportional to each character's actual stage width
+    # so wide animals (like Gajju) never crowd adjacent characters.
+    pre_widths = [float(compute_character_placement(metadata, cid, slot=None)["draw_width"]) for cid in ordered_chars]
     if n == 1:
-        ratios = [0.50]
+        x_positions = [xmin + span * 0.50]
     elif n == 2:
-        ratios = [0.28, 0.72]
+        x_positions = [xmin + span * 0.28, xmin + span * 0.72]
     else:
-        ratios = [0.16 + 0.68 * (i / float(n - 1)) for i in range(n)]
+        edge_pad = min(50.0, span * 0.04)
+        usable_min = xmin + edge_pad
+        usable_max = xmax - edge_pad
+        if usable_max <= usable_min:
+            usable_min, usable_max = xmin, xmax
+        gap_weights = [
+            max(
+                160.0,
+                0.5 * (pre_widths[i] + pre_widths[i + 1])
+                + (95.0 if "gajju_elephant" in (ordered_chars[i], ordered_chars[i + 1]) else 0.0),
+            )
+            for i in range(n - 1)
+        ]
+        total_w = sum(gap_weights)
+        x_positions = [usable_min]
+        acc = 0.0
+        for gw in gap_weights:
+            acc += gw
+            x_positions.append(usable_min + (usable_max - usable_min) * (acc / total_w))
 
     slots_out: dict[str, dict[str, Any]] = {}
     placements: list[dict[str, Any]] = []
-    for idx, cid in enumerate(character_ids):
-        raw_x = xmin + span * ratios[idx]
+    for idx, cid in enumerate(ordered_chars):
+        raw_x = x_positions[idx]
         gx, gy = enforce_walkable_position(metadata, x=raw_x)
         facing = "right" if idx < (n - 1) else "left"
         pl = compute_character_placement(metadata, cid, slot=None, x=gx, y=gy)

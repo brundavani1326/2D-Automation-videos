@@ -7,7 +7,10 @@ import http.client
 import json
 import shutil
 import sqlite3
+import subprocess
+import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -161,10 +164,39 @@ class TestPhase9AApprovalWorkflowAndInvalidation(unittest.TestCase):
             self.assertEqual(chk2["status"], "revision_requested")
 
     def test_local_http_review_server_endpoint(self) -> None:
+        with self.assertRaises(ValueError):
+            start_local_approval_server(host="0.0.0.0", port=0)
+
         with tempfile.TemporaryDirectory() as tmp:
             db_copy, ledger_copy = _copy_isolated_db(Path(tmp))
             httpd, port = start_local_approval_server(port=0, db_path=db_copy, ledger_path=ledger_copy)
             try:
+                # 1. Health & Approvals API & Static HTML Preview
+                for path, exp_code in (
+                    ("/api/health", 200),
+                    ("/api/approvals", 200),
+                    ("/assets/themes/panchatantra/previews/production_readiness_studio.html", 200),
+                    ("/.env", 403),
+                    ("/.env.example", 403),
+                    ("/database/storytoon.db", 403),
+                    ("/storytoon/config.py", 403),
+                    ("/assets/../../.env", 403),
+                    ("/assets/themes/panchatantra/previews/nonexistent_preview.html", 404),
+                ):
+                    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
+                    conn.request("GET", path)
+                    resp = conn.getresponse()
+                    raw_body = resp.read()
+                    conn.close()
+                    self.assertEqual(resp.status, exp_code, f"Unexpected status for {path}: {resp.status}")
+                    if path == "/api/approvals":
+                        ap = json.loads(raw_body.decode("utf-8"))
+                        self.assertGreaterEqual(ap["inventory"]["total_assets"], 74)
+                        self.assertEqual(ap["inventory"]["summary_counts"]["approved"], 0)
+                    elif path == "/assets/themes/panchatantra/previews/production_readiness_studio.html":
+                        self.assertIn("syncFromApprovalApi", raw_body.decode("utf-8"))
+
+                # 2. Explicit POST /api/review-asset persists in isolated DB & ledger
                 conn = http.client.HTTPConnection("127.0.0.1", port, timeout=5)
                 conn.request(
                     "POST",
@@ -187,6 +219,43 @@ class TestPhase9AApprovalWorkflowAndInvalidation(unittest.TestCase):
             finally:
                 httpd.shutdown()
                 httpd.server_close()
+
+        # 3. Verify `serve` CLI subprocess stays running, prints URL, and serves HTTP cleanly before termination
+        import socket
+
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind(("127.0.0.1", 0))
+            cli_port = s.getsockname()[1]
+
+        proc = subprocess.Popen(
+            [sys.executable, "-u", "-W", "error::RuntimeWarning", "-m", "storytoon.automation.human_approval_workflow", "serve", "--port", str(cli_port)],
+            cwd=str(ROOT),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        try:
+            ok = False
+            for _ in range(30):
+                if proc.poll() is not None:
+                    break
+                try:
+                    c = http.client.HTTPConnection("127.0.0.1", cli_port, timeout=1)
+                    c.request("GET", "/api/health")
+                    r = c.getresponse()
+                    r.read()
+                    c.close()
+                    if r.status == 200:
+                        ok = True
+                        break
+                except OSError:
+                    time.sleep(0.15)
+            self.assertTrue(ok, "Approval workflow CLI serve process failed to answer /api/health")
+        finally:
+            proc.terminate()
+            out_s, err_s = proc.communicate(timeout=5)
+        self.assertNotIn("RuntimeWarning", err_s)
+        self.assertIn(f"http://127.0.0.1:{cli_port}/assets/themes/panchatantra/previews/production_readiness_studio.html", out_s)
 
 
 class TestPhase9APreflightAndGeminiReadiness(unittest.TestCase):
